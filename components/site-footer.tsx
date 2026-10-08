@@ -23,10 +23,9 @@ const groups = [
   {
     title: "For Partners",
     links: [
-      // { name: "Hire Interns", href: "#" },
-      { name: "Post a Role", href: "#" },
-      { name: "Partner With Us", href: "#" },
-      { name: "Sign In", href: "/login" },
+      { name: "Post a Role", href: "/company" },
+      { name: "Partner With Us", href: "/company" },
+      { name: "Sign In", href: "/company/login" },
     ],
   },
 ]
@@ -36,7 +35,7 @@ export function SiteFooter() {
     <footer id="contact" className="border-t border-slate-200 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
-          
+
           {/* Brand Info (2 cols on lg) */}
           <div className="sm:col-span-2 lg:col-span-2">
             <Link href="/" className="group inline-flex items-center gap-2 sm:gap-2.5 leading-none transition-opacity hover:opacity-90">
@@ -64,13 +63,13 @@ export function SiteFooter() {
             <div className="mt-6 space-y-2.5">
               <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600">
                 <Mail size={15} className="shrink-0 text-[#004aad]" />
-                <a href="mailto:support@internacademy.co.in" className="hover:text-[#004aad] transition-colors">
-                  support@internacademy.co.in
+                <a href="mailto:info@internacademy.co.in" className="hover:text-[#004aad] transition-colors">
+                  info@internacademy.co.in
                 </a>
               </div>
               <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600">
                 <Phone size={15} className="shrink-0 text-[#004aad]" />
-                <span>+91 98765 43210</span>
+                <span>+91 70289 29299</span>
               </div>
               <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600">
                 <MapPin size={15} className="shrink-0 text-[#004aad] mt-0.5" />

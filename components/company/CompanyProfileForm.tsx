@@ -304,7 +304,7 @@ export default function CompanyProfileForm() {
                 <Phone className="absolute left-3.5 top-3 size-4 text-slate-400" />
                 <input
                   type="tel"
-                  placeholder="+91 9876543210"
+                  placeholder="+91 70289 29299"
                   value={contactNumber}
                   onChange={(e) => setContactNumber(e.target.value)}
                   className="w-full text-sm pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:border-[#004aad]"

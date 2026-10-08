@@ -1,14 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // 1. Allow public auth routes through immediately
+  // 1. Allow public auth & marketing routes through immediately
   if (
     pathname === "/login" ||
     pathname === "/signup" ||
     pathname === "/admin/login" ||
+    pathname === "/company" ||
     pathname === "/company/login" ||
     pathname === "/company/signup" ||
     pathname.startsWith("/api/auth")
@@ -63,7 +64,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // 5. Protect /company/* routes
+  // 5. Protect /company/* routes (e.g. /company/dashboard)
   if (pathname.startsWith("/company")) {
     if (!token) {
       const companyLoginUrl = request.nextUrl.clone();
@@ -84,6 +85,8 @@ export async function middleware(request: NextRequest) {
 
   return NextResponse.next();
 }
+
+export default proxy;
 
 export const config = {
   matcher: [

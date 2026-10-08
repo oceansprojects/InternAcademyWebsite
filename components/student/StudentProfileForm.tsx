@@ -337,7 +337,7 @@ export default function StudentProfileForm() {
                   <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 size-4" />
                   <Input
                     required
-                    placeholder="+91 98765 43210"
+                    placeholder="+91 70289 29299"
                     value={academicForm.mobileNumber}
                     onChange={(e) => {
                       updateAcademic("mobileNumber", e.target.value);
@@ -355,7 +355,7 @@ export default function StudentProfileForm() {
                 <div className="relative">
                   <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-500 size-4" />
                   <Input
-                    placeholder="+91 98765 43210"
+                    placeholder="+91 70289 29299"
                     value={proForm.whatsappNumber ?? ""}
                     onChange={(e) => updatePro("whatsappNumber", e.target.value)}
                     className="pl-10 rounded-xl bg-slate-50 border-slate-200 focus:bg-white text-sm font-medium"

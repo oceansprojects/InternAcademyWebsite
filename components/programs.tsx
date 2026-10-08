@@ -7,7 +7,16 @@ function inr(n: number) {
 }
 
 export async function Programs() {
-  const programs = await getFeaturedPrograms();
+  let programs: any[] = [];
+  try {
+    programs = (await getFeaturedPrograms()) || [];
+  } catch (error) {
+    console.error("Failed to load programs:", error);
+  }
+
+  if (!programs.length) {
+    return null;
+  }
 
   return (
     <section

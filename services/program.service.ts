@@ -1,13 +1,19 @@
 import { sql } from "@/lib/db";
+import { programs as fallbackPrograms } from "@/lib/seed-data";
 
 export async function getPrograms() {
-  const programs = await sql`
-    SELECT *
-    FROM programs
-    ORDER BY created_at DESC;
-  `;
+  try {
+    const programs = await sql`
+      SELECT *
+      FROM programs
+      ORDER BY created_at DESC;
+    `;
 
-  return programs;
+    return programs;
+  } catch (error) {
+    console.error("Error fetching programs from database:", error);
+    return [];
+  }
 }
 
 export async function createProgram(data: {
@@ -181,41 +187,76 @@ export async function deleteProgram(id: string) {
 }
 
 export async function getProgramBySlug(slug: string) {
-  const rows = await sql`
-    SELECT *
-    FROM programs
-    WHERE slug = ${slug}
-    LIMIT 1
-  `;
+  try {
+    const rows = await sql`
+      SELECT *
+      FROM programs
+      WHERE slug = ${slug}
+      LIMIT 1
+    `;
 
-  return rows[0] ?? null;
+    return rows[0] ?? null;
+  } catch (error) {
+    console.error(`Error fetching program by slug (${slug}):`, error);
+    return null;
+  }
+}
+
+function getFallbackFeaturedPrograms() {
+  return fallbackPrograms.slice(0, 4).map((p) => ({
+    id: p.id,
+    slug: p.slug,
+    title: p.title,
+    subtitle: p.category || "Offline Cohort",
+    duration_weeks: p.duration_weeks,
+    is_popular: p.popular ?? false,
+    base_price: p.price_mrp,
+    discounted_price: p.price_selling,
+    technologies: p.skills?.map((s) => ({ label: s })) ?? [],
+  }));
 }
 
 export async function getFeaturedPrograms() {
-  const programs = await sql`
-    SELECT *
-    FROM programs
-    ORDER BY created_at DESC
-    LIMIT 4;
-  `;
+  try {
+    const programs = await sql`
+      SELECT *
+      FROM programs
+      ORDER BY created_at DESC
+      LIMIT 4;
+    `;
 
-  const result = await Promise.all(
-    programs.map(async (program: any) => {
-      const technologies = await sql`
-        SELECT
-          label,
-          icon_url
-        FROM program_technologies
-        WHERE program_id = ${program.id}
-        ORDER BY sort_order ASC;
-      `;
+    if (!programs || programs.length === 0) {
+      return getFallbackFeaturedPrograms();
+    }
 
-      return {
-        ...program,
-        technologies,
-      };
-    })
-  );
+    const result = await Promise.all(
+      programs.map(async (program: any) => {
+        try {
+          const technologies = await sql`
+            SELECT
+              label,
+              icon_url
+            FROM program_technologies
+            WHERE program_id = ${program.id}
+            ORDER BY sort_order ASC;
+          `;
 
-  return result;
+          return {
+            ...program,
+            technologies,
+          };
+        } catch {
+          return {
+            ...program,
+            technologies: [],
+          };
+        }
+      })
+    );
+
+    return result;
+  } catch (error) {
+    console.error("Error fetching featured programs from database, falling back to seed data:", error);
+    return getFallbackFeaturedPrograms();
+  }
 }

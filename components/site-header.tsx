@@ -11,6 +11,7 @@ const navLinks = [
   { label: "Courses", href: "/courses" },
   { label: "Jobs", href: "/jobs" },
   { label: "Blog", href: "/blog" },
+  { label: "For Companies", href: "/company" },
 ]
 
 export default function SiteHeader() {
@@ -96,17 +97,10 @@ export default function SiteHeader() {
             <>
               <Link
                 href="/login"
-                className="flex items-center gap-2 rounded-full border-2 border-gray-200 px-5 py-2 text-sm font-semibold text-gray-700 transition-all duration-300 hover:border-[#004aad] hover:text-[#004aad]"
+                className="flex items-center gap-2 rounded-full bg-[#004aad] px-5 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-[#003087] active:scale-95"
               >
                 For Students
                 <ArrowRight className="size-4" />
-              </Link>
-
-              <Link
-                href="/company/login"
-                className="flex items-center gap-1.5 rounded-full border-2 border-slate-200 px-5 py-2 text-sm font-semibold text-slate-600 transition-all duration-300 hover:border-[#004aad] hover:text-[#004aad]"
-              >
-                For Companies
               </Link>
             </>
           ) : (
@@ -185,17 +179,9 @@ export default function SiteHeader() {
                   <Link
                     href="/login"
                     onClick={() => setOpen(false)}
-                    className="rounded-full border-2 border-gray-200 px-6 py-2.5 text-center text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50"
+                    className="rounded-full bg-[#004aad] px-6 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#003087]"
                   >
                     For Students →
-                  </Link>
-
-                  <Link
-                    href="/company/login"
-                    onClick={() => setOpen(false)}
-                    className="rounded-full border-2 border-slate-200 px-6 py-2.5 text-center text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50"
-                  >
-                    For Companies →
                   </Link>
                 </>
               ) : (
