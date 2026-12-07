@@ -1,530 +1,1031 @@
 [
   {
-    "name": "RAJESH BHAIYYA TOPE COLLGE OF B. PHARMACY",
+    "source_record_id": "BAMU-CSN:p1-r5",
+    "source_name": "COLLEGE OF MANAGEMENT AND INFORMATION TECHNOLOGY",
     "district": "Chhatrapati Sambhajinagar",
-    "address": "NIPANI BHALGAON AURANGABD",
-    "source": "Dr. BAMU Affiliated Colleges",
-    "source_url": "https://www.bamu.ac.in/media/nphleeiw/chhatrapati-sambhajinagar.pdf",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
+    "source_taluka": "Chhatrapati Sambhajinagar",
+    "place_query": "SHENDRA",
+    "matched_geonames_id": 8477349,
+    "matched_geonames_name": "Shendra",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 59.59,
+    "distance_to_aurangabad_km": 59.59,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Shendra, id=8477349) is 59.59 km from source taluka HQ (Chhatrapati Sambhajinagar), exceeding 35 km taluka consistency threshold."
   },
   {
-    "name": "INDRARAJ ARTS,COMMERCE & SCIENCE COLLGEGE SILLOD",
+    "source_record_id": "BAMU-CSN:p8-r6",
+    "source_name": "MATOSHRI HAUSAI ATHAWALE ARTS AND SCIENCE COLLEGE",
     "district": "Chhatrapati Sambhajinagar",
-    "address": "SILLOD",
-    "source": "Dr. BAMU Affiliated Colleges",
-    "source_url": "https://www.bamu.ac.in/media/nphleeiw/chhatrapati-sambhajinagar.pdf",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
+    "source_taluka": "Chhatrapati Sambhajinagar Rural",
+    "place_query": "BALAPUR",
+    "matched_geonames_id": 10691006,
+    "matched_geonames_name": "Balapur",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 78.88,
+    "distance_to_aurangabad_km": 78.88,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Balapur, id=10691006) is 78.88 km from source taluka HQ (Chhatrapati Sambhajinagar Rural), exceeding 35 km taluka consistency threshold."
   },
   {
-    "name": "AHILYABAI HOLKAR ARTS & SCIENCE MAHAVIDHYALAYA, KAJLA, TQ. BADNAPUR, DIST. JALNA",
-    "district": "Jalna",
-    "address": "KAJLA",
-    "source": "Dr. BAMU Affiliated Colleges",
-    "source_url": "https://www.bamu.ac.in/media/xzvl2upu/jalna.pdf",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "RAJARSHI SHAHU ARTS , COMMERCE & SCIENCE",
-    "district": "Jalna",
-    "address": "PARADH BK",
-    "source": "Dr. BAMU Affiliated Colleges",
-    "source_url": "https://www.bamu.ac.in/media/xzvl2upu/jalna.pdf",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "ADARSH COMPUTER SCIENCE & MANAGEMENT",
-    "district": "Jalna",
-    "address": "JAFRABAD",
-    "source": "Dr. BAMU Affiliated Colleges",
-    "source_url": "https://www.bamu.ac.in/media/xzvl2upu/jalna.pdf",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "KAI. SUBHASHRAO DHAKNE COLLGE OF COMPUTER SCIENCE AND DATA SCIENCE, ROHANWADI,",
-    "district": "JALNA",
-    "address": "ROHANWADI, JALNA",
-    "source": "Dr. BAMU Affiliated Colleges",
-    "source_url": "https://www.bamu.ac.in/media/xzvl2upu/jalna.pdf",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "ANANDRAO DHONDE ALIAS BABAJI MAHAVIDHYALA (ARTS,COMMERCE AND SCEENCE )",
-    "district": "Beed",
-    "address": "KADA",
-    "source": "Dr. BAMU Affiliated Colleges",
-    "source_url": "https://www.bamu.ac.in/media/yd3djosk/beed.pdf",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "SURAJ ISTITUTE OF MANAGEMENT",
-    "district": "Beed",
-    "address": "BEED",
-    "source": "Dr. BAMU Affiliated Colleges",
-    "source_url": "https://www.bamu.ac.in/media/yd3djosk/beed.pdf",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "JIVAN SHIKSHAN SCIENCE COLLAGE KAIJ",
-    "district": "Beed",
-    "address": "KAIJ",
-    "source": "Dr. BAMU Affiliated Colleges",
-    "source_url": "https://www.bamu.ac.in/media/yd3djosk/beed.pdf",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "NATH NANGE BABA MULTI PURPOSE MANDAL",
-    "district": "Jalgaon",
-    "address": "AT POST- WAGHARE  TAL.- PAROLA, DIST.-JALGAON",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "DEPARTMENT OF CHEMICAL TECHNOLOGY",
+    "source_record_id": "BAMU-CSN:p8-r9",
+    "source_name": "PEOPLES COLLEGE OF FORENSIC SCIENCE AND CYBER SECURITY",
     "district": "Chhatrapati Sambhajinagar",
-    "address": "DR. BABASAHEB AMBEDKAR MARATHWADA UNIVERSITY",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
+    "source_taluka": "Chhatrapati Sambhajinagar Rural",
+    "place_query": "SHENDRA",
+    "matched_geonames_id": 8477349,
+    "matched_geonames_name": "Shendra",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 59.59,
+    "distance_to_aurangabad_km": 59.59,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Shendra, id=8477349) is 59.59 km from source taluka HQ (Chhatrapati Sambhajinagar Rural), exceeding 35 km taluka consistency threshold."
   },
   {
-    "name": "MAULANA MUKHTAR AHMAD NADVI TECHNICAL CAMPUS",
-    "district": "Nashik",
-    "address": "MANSOORA, MALEGAON-MANMAD ROAD,         P.O.BOX 144,",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
+    "source_record_id": "BAMU-CSN:p9-r4",
+    "source_name": "GURUKUL ARTS, COMMERCE AND SCIENCE COLLEGE",
+    "district": "Chhatrapati Sambhajinagar",
+    "source_taluka": "Gangapur",
+    "place_query": "RANJANGAON",
+    "matched_geonames_id": 11056028,
+    "matched_geonames_name": "Ranjangaon",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 59.52,
+    "distance_to_aurangabad_km": 31.7,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Ranjangaon, id=11056028) is 59.52 km from source taluka HQ (Gangapur), exceeding 35 km taluka consistency threshold."
   },
   {
-    "name": "MITTHULALJI SARDA INSTITUTE OF TECHNOLOGY",
+    "source_record_id": "BAMU-CSN:p9-r15",
+    "source_name": "ARTS COMMERCE AND SCIENCE COLLEGE, CHIKALTHAN",
+    "district": "Chhatrapati Sambhajinagar",
+    "source_taluka": "Kannad",
+    "place_query": "CHIKALTHAN",
+    "matched_geonames_id": 1274246,
+    "matched_geonames_name": "Chikalthan",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "1274246(20.19673,75.20208)",
+      "1274247(19.87934,75.38235)"
+    ],
+    "distance_to_taluka_hq_km": 7.48,
+    "distance_to_aurangabad_km": 38.39,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"CHIKALTHAN\" within Chhatrapati Sambhajinagar district."
+  },
+  {
+    "source_record_id": "BAMU-CSN:p11-r17",
+    "source_name": "SHREE GORAKSHA COLLEGE OF PHARMACY AND RESEARCH CENTER",
+    "district": "Chhatrapati Sambhajinagar",
+    "source_taluka": "Phulambri",
+    "place_query": "KHAMGAON",
+    "matched_geonames_id": 10704695,
+    "matched_geonames_name": "Khamgaon",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "10704695(20.14834,74.94898)",
+      "10707701(20.18411,75.49227)"
+    ],
+    "distance_to_taluka_hq_km": 57.45,
+    "distance_to_aurangabad_km": 50.94,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"KHAMGAON\" within Chhatrapati Sambhajinagar district."
+  },
+  {
+    "source_record_id": "BAMU-CSN:p11-r18",
+    "source_name": "SHRI GORAKSHA ARTS COMMERCE AND SCIENCE SENIOR COLLEGE",
+    "district": "Chhatrapati Sambhajinagar",
+    "source_taluka": "Phulambri",
+    "place_query": "KHAMGAON",
+    "matched_geonames_id": 10704695,
+    "matched_geonames_name": "Khamgaon",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "10704695(20.14834,74.94898)",
+      "10707701(20.18411,75.49227)"
+    ],
+    "distance_to_taluka_hq_km": 57.45,
+    "distance_to_aurangabad_km": 50.94,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"KHAMGAON\" within Chhatrapati Sambhajinagar district."
+  },
+  {
+    "source_record_id": "BAMU-CSN:p12-r1",
+    "source_name": "DR. A. P. J. ABDUL KALAM ARTS AND SCIENCE COLLEGE SAROLA",
+    "district": "Chhatrapati Sambhajinagar",
+    "source_taluka": "Sillod",
+    "place_query": "SAROLA",
+    "matched_geonames_id": 10690955,
+    "matched_geonames_name": "Sarola",
+    "candidate_count": 3,
+    "candidate_ids": [
+      "10690955(20.30885,75.28536)",
+      "10690972(20.29414,75.40544)",
+      "10691804(20.39118,75.73269)"
+    ],
+    "distance_to_taluka_hq_km": 34.65,
+    "distance_to_aurangabad_km": 48.32,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (3) match \"SAROLA\" within Chhatrapati Sambhajinagar district."
+  },
+  {
+    "source_record_id": "BAMU-CSN:p12-r3",
+    "source_name": "GAJANAN ARTS & SCIENCE COLLEGE",
+    "district": "Chhatrapati Sambhajinagar",
+    "source_taluka": "Sillod",
+    "place_query": "GOLEGAON",
+    "matched_geonames_id": 1271036,
+    "matched_geonames_name": "Golegaon Buzurg",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "1271036(20.44243,75.70784)",
+      "10707659(20.02008,75.26909)"
+    ],
+    "distance_to_taluka_hq_km": 13.37,
+    "distance_to_aurangabad_km": 73.49,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"GOLEGAON\" within Chhatrapati Sambhajinagar district."
+  },
+  {
+    "source_record_id": "BAMU-CSN:p12-r7",
+    "source_name": "NATIONAL ARTS AND SCIENCE COLLEGE",
+    "district": "Chhatrapati Sambhajinagar",
+    "source_taluka": "Sillod",
+    "place_query": "ANDHARI",
+    "matched_geonames_id": 1278638,
+    "matched_geonames_name": "Andhari",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "1278638(20.26624,75.48957)",
+      "11057249(20.50553,75.76099)"
+    ],
+    "distance_to_taluka_hq_km": 16.67,
+    "distance_to_aurangabad_km": 45.87,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"ANDHARI\" within Chhatrapati Sambhajinagar district."
+  },
+  {
+    "source_record_id": "BAMU-CSN:p12-r18",
+    "source_name": "NATIONAL ARTS & SCIENCE COLLEGE PALASKHEDA",
+    "district": "Chhatrapati Sambhajinagar",
+    "source_taluka": "Soegaon",
+    "place_query": "PALASKHEDA",
+    "matched_geonames_id": 10690818,
+    "matched_geonames_name": "Palaskheda",
+    "candidate_count": 3,
+    "candidate_ids": [
+      "10690818(20.12533,75.0318)",
+      "11033725(20.63904,75.68537)",
+      "11057318(20.55934,75.94405)"
+    ],
+    "distance_to_taluka_hq_km": 55.7,
+    "distance_to_aurangabad_km": 42.56,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (3) match \"PALASKHEDA\" within Chhatrapati Sambhajinagar district."
+  },
+  {
+    "source_record_id": "BAMU-CSN:p12-r20",
+    "source_name": "RAJKUNWAR COLLEGE PIMPLA",
+    "district": "Chhatrapati Sambhajinagar",
+    "source_taluka": "Soegaon",
+    "place_query": "PIMPLA",
+    "matched_geonames_id": 11057291,
+    "matched_geonames_name": "Pimpla",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 56.29,
+    "distance_to_aurangabad_km": 96.97,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Pimpla, id=11057291) is 56.29 km from source taluka HQ (Soegaon), exceeding 35 km taluka consistency threshold."
+  },
+  {
+    "source_record_id": "BAMU-CSN:p13-r2",
+    "source_name": "SENIOR ARTS COLLEGE GONDEGAON TAL SOEGAON DIST AURANGABAD",
+    "district": "Chhatrapati Sambhajinagar",
+    "source_taluka": "Soegaon",
+    "place_query": "GONDEGAON",
+    "matched_geonames_id": 10690779,
+    "matched_geonames_name": "Gondegaon",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "10690779(20.5616,75.34647)",
+      "10690826(20.10993,75.06982)"
+    ],
+    "distance_to_taluka_hq_km": 3.42,
+    "distance_to_aurangabad_km": 76.06,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"GONDEGAON\" within Chhatrapati Sambhajinagar district."
+  },
+  {
+    "source_record_id": "BAMU-CSN:p13-r12",
+    "source_name": "YASHODEEP ARTS, COMMERCE AND SCIENCE COLLEGE",
+    "district": "Chhatrapati Sambhajinagar",
+    "source_taluka": "Vaijapur",
+    "place_query": "LONI",
+    "matched_geonames_id": 1264775,
+    "matched_geonames_name": "Loni",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "1264775(20.15026,74.8222)",
+      "10690880(20.15337,75.24292)"
+    ],
+    "distance_to_taluka_hq_km": 22.52,
+    "distance_to_aurangabad_km": 62.22,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"LONI\" within Chhatrapati Sambhajinagar district."
+  },
+  {
+    "source_record_id": "BAMU-CSN:p13-r13",
+    "source_name": "RAMKRUSHNA SENIOR COLLEGE",
+    "district": "Chhatrapati Sambhajinagar",
+    "source_taluka": "Vaijapur",
+    "place_query": "DAHEGAON",
+    "matched_geonames_id": 10690947,
+    "matched_geonames_name": "Dahegaon",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 74.9,
+    "distance_to_aurangabad_km": 53.4,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Dahegaon, id=10690947) is 74.9 km from source taluka HQ (Vaijapur), exceeding 35 km taluka consistency threshold."
+  },
+  {
+    "source_record_id": "BAMU-BEED:p1-r24",
+    "source_name": "JANATA ARTS COMMERCE AND SCIENCE COLLEGE DHANORA",
     "district": "Beed",
-    "address": "NALWANDI ROAD SERVE NO. 123  BAHIRWADI",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
+    "source_taluka": "Ashti",
+    "place_query": "DHANORA",
+    "matched_geonames_id": 10432766,
+    "matched_geonames_name": "Dhanora",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 114.19,
+    "distance_to_aurangabad_km": 124.37,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Dhanora, id=10432766) is 114.19 km from source taluka HQ (Ashti), exceeding 35 km taluka consistency threshold."
   },
   {
-    "name": "ANAND CHARITABLE SANSTA'S  DIPLOMA IN ENGINEERING & TECHNOLOGY",
+    "source_record_id": "BAMU-BEED:p2-r4",
+    "source_name": "SSPMS ARTS COMMERCE SCIENCE SR COLLEGE DHANORA",
     "district": "Beed",
-    "address": "GANGAI NAGAR, MURSHADPUR, TQ-ASHTI,DIST-BEED.",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
+    "source_taluka": "Ashti",
+    "place_query": "DHANORA",
+    "matched_geonames_id": 10432766,
+    "matched_geonames_name": "Dhanora",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 114.19,
+    "distance_to_aurangabad_km": 124.37,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Dhanora, id=10432766) is 114.19 km from source taluka HQ (Ashti), exceeding 35 km taluka consistency threshold."
   },
   {
-    "name": "AGASTI INSTITUTE OF MANAGEMENT, COMPUTER APPLICATION AND RESEARCH",
-    "district": "Ahilyanagar",
-    "address": "AT POST AKOLE, TALUKA AKOLE, KOLHAT GHOTI ROAD, AKOLE",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
+    "source_record_id": "BAMU-BEED:p2-r17",
+    "source_name": "GAJANAN VARIST MAHAVIDYALAYA, KADA",
+    "district": "Beed",
+    "source_taluka": "BEED",
+    "place_query": "ASHTI",
+    "matched_geonames_id": 1278291,
+    "matched_geonames_name": "Ashti",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 60.97,
+    "distance_to_aurangabad_km": 120.52,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Ashti, id=1278291) is 60.97 km from source taluka HQ (BEED), exceeding 35 km taluka consistency threshold."
   },
   {
-    "name": "SHRI CHHATRAPATI SHIVAJI MAHARAJ COLLEGE OF ENGINEERING",
-    "district": "Ahilyanagar",
-    "address": "SURVEY NO. 162 & 163, NAGAR KALYAN ROAD,",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
+    "source_record_id": "BAMU-BEED:p3-r12",
+    "source_name": "VIGHNE LAW COLLEGE, ANANDGAON",
+    "district": "Beed",
+    "source_taluka": "BEED",
+    "place_query": "ANANDGAON",
+    "matched_geonames_id": 10433296,
+    "matched_geonames_name": "Anandgaon",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "10433296(19.10021,76.26891)",
+      "10434160(18.66325,76.15905)"
+    ],
+    "distance_to_taluka_hq_km": 59.2,
+    "distance_to_aurangabad_km": 130.03,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"ANANDGAON\" within Beed district."
   },
   {
-    "name": "BRAHMA VALLEY COLLEGE OF TECHNICAL EDUCATION",
-    "district": "Nashik",
-    "address": "G.NO. 592/B, VILLAGE-ANJANERI, TAL. TRIMBAKESHWAR",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
+    "source_record_id": "BAMU-BEED:p4-r16",
+    "source_name": "JAWAHARLAL NEHRU ARTS COMMERCE AND SCIENCE COLLEGE PARLI V",
+    "district": "Beed",
+    "source_taluka": "Parali(Vaijnath)",
+    "place_query": "PARALI V",
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Beed district from address \"PARALI V\"."
   },
   {
-    "name": "TRIMURTI INSTITUTE OF TECHNOLOGY",
-    "district": "Jalgaon",
-    "address": "SURVEY NO. 227/2, PALDHI BK. , NEAR NORTH MAHARASHTRA UNIVERSITY, OPP. HOTEL GOVIND,",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
+    "source_record_id": "BAMU-BEED:p4-r19",
+    "source_name": "NAGNATHAPPA HALGE COLLEGE OF ENGINEERING",
+    "district": "Beed",
+    "source_taluka": "Parali(Vaijnath)",
+    "place_query": "AT BRAHMAWADI",
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Beed district from address \"AT BRAHMAWADI\"."
   },
   {
-    "name": "GOVERNMENT POLYTECHNICAL JALGAON",
-    "district": "Jalgaon",
-    "address": "NATIONAL HIGHWAY NO 6 JILHAPETH JALGAON",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
+    "source_record_id": "BAMU-BEED:p4-r26",
+    "source_name": "J.B.S.P.MS ARTS & SCIENCE COLLEGE PATODA",
+    "district": "Beed",
+    "source_taluka": "Patoda",
+    "place_query": "PATODA",
+    "matched_geonames_id": 1260077,
+    "matched_geonames_name": "Patoda",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "1260077(18.8013,75.48335)",
+      "10436359(18.60737,76.3324)"
+    ],
+    "distance_to_taluka_hq_km": 7.09,
+    "distance_to_aurangabad_km": 120.59,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"PATODA\" within Beed district."
   },
   {
-    "name": "LOKNETE MADHUKARRAO PICHAD POLYTECHNIC COLLEGE, AKOLE",
-    "district": "Ahilyanagar",
-    "address": "K G ROAD, AKOLE",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
+    "source_record_id": "BAMU-BEED:p4-r28",
+    "source_name": "VASANTDADA PATIL ARTS, COMMERCE & SCIENCE COLLEGE PATODA",
+    "district": "Beed",
+    "source_taluka": "Patoda",
+    "place_query": "PATODA",
+    "matched_geonames_id": 1260077,
+    "matched_geonames_name": "Patoda",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "1260077(18.8013,75.48335)",
+      "10436359(18.60737,76.3324)"
+    ],
+    "distance_to_taluka_hq_km": 7.09,
+    "distance_to_aurangabad_km": 120.59,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"PATODA\" within Beed district."
   },
   {
-    "name": "SANDIP FOUNDATION'S, SANDIP POLYTECHNIC",
-    "district": "Nashik",
-    "address": "AT. POST MAHIRAVANI, TRIMBAK ROAD",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
+    "source_record_id": "BAMU-BEED:p5-r8",
+    "source_name": "SHRI GURU VIRUPAKSHA SHIVACHARYA MAHARAJ ARTS COLLEGE MANUR",
+    "district": "Beed",
+    "source_taluka": "Shirur Kasar",
+    "place_query": "MANUR",
+    "matched_geonames_id": 1263598,
+    "matched_geonames_name": "Manur",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "1263598(19.07406,75.30764)",
+      "10432791(19.16914,76.23551)"
+    ],
+    "distance_to_taluka_hq_km": 14.17,
+    "distance_to_aurangabad_km": 89.42,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"MANUR\" within Beed district."
   },
   {
-    "name": "NIT'S LATE ANNASAHEB PATIL POLYTECHNIC",
-    "district": "Nashik",
-    "address": "SVR. NO.155 /1A , HIRAWADI , BEHIND HYDRO DIVISION ,CANOL ROAD ,PANCHAVATI",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "SIDDHIVINAYAK TECHNICAL CAMPUS",
+    "source_record_id": "DTE:01119",
+    "source_name": "ANURADHA COLLEGE OF ENGINEERING & TECHNOLOGY",
     "district": "Buldhana",
-    "address": "GAT NO.133,134,140                                                   SHEGAON-KHAMGAON ROAD,                                                    SHIRASGAON NILE, TQ:- SHEGAON",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 117,
+    "reason": "Could not resolve village or taluka coordinates within Buldhana district from address \"Anuradhha Nagar, Sakegaon Road, Chikhali Dist. Buldhana 444201\"."
   },
   {
-    "name": "SAMRAT ASHOK INSTITUTE OF COMPUTER & MANAGEMENT STUDIES,",
-    "district": "Jalgaon",
-    "address": "SR NO. 410/01, DERABARDI, DHULE ROAD,",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "YASHODEEP KNOWLEDGE HUB",
-    "district": "Chhatrapati Sambhajinagar",
-    "address": "GUT NO.114 BEED ROAD AURANGABAD.",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "SANDIP INSTITUE OF ENGINEERING & MANAGEMENT",
-    "district": "Nashik",
-    "address": "TRIMBAK ROAD, MAHIRAVANI",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "MULA EDUCATION SOCIETYS ARTS COMMERCE  AND SCIENCE COLLEGE SONAI",
-    "district": "Ahilyanagar",
-    "address": "SONAI  RAHURI ROAD",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "KVN NAIK ARTS COMMERCE AND SCIENCE COLLEGE",
-    "district": "Nashik",
-    "address": "DONGARE VASATIGRUH PARISAR, CANADA CORNER",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "SAHAKAR MAHARSHI BHAUSAHEB SANTUJI THORAT ARTS SCIENCE AND COMMERCE COLLEGE",
-    "district": "Ahilyanagar",
-    "address": "NASHIK ROAD NEAR WATER TANK",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "SSBTS ARTS COMMERCE AND SCIENCE COLLEGE",
-    "district": "Jalgaon",
-    "address": "PB NO - 94 BAMBHORI",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "NATIONAL SENIOR COLLEGE",
-    "district": "Nashik",
-    "address": "NATIONAL CAMPUS, MAULANA AZAD ROAD, SARDA CIRCLE",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "ABHINAV EDUCATION SOCIETY'S INSTITTUTE OF MANAGEMENT & BUSINESS ADMINISTRATION, AKOLE",
-    "district": "Ahilyanagar",
-    "address": "DHAMANGAON AWARI ROAD, AKOLE TAL.: AKOLE DIST.: AHMEDNAGAR",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "GOKHALE EDUCATION SOCIETY'S R. H. SAPAT COLLEGE OF ENGINEERING, MANAGEMENT STUDIES & RESEARCH",
-    "district": "Nashik",
-    "address": "PRIN. T. A. KULKARNI VIDYANAGAR, COLLEGE ROAD",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "BRAHMA VALLEY COLLEGE OF ENGINEERING  AND REASERACH INSTITUTE",
-    "district": "Nashik",
-    "address": "BRAHMA VALLEY CAMPUS,ANJANERI, TRIMBAKESHWAR.",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "MET'S INSTITUTE OF ENGINEERING",
-    "district": "Nashik",
-    "address": "BHUJBAL KNOWLEDGE CITY, ADGAON",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "SNJBS LATE SAU. KANTABAI BHAVARLALJI JAIN COLLEGE OF ENGINEERING",
-    "district": "Nashik",
-    "address": "NEMINAGAR,JAIN GURUKUL, CHANDWAD",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "AMRUTVAHINI INSTITUTE OF MANAGEMENT & BUSINESS ADMINSTRAION",
-    "district": "Ahilyanagar",
-    "address": "AMRUTNAGAR,",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "EVEREST EDUCATIONAL SOCIETYS GROUP OF INSTITUTIONS",
-    "district": "Chhatrapati Sambhajinagar",
-    "address": "GUT NO. 187 & 189 OHAR, JATWADA ROAD AURANGABAD",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "HON.SHRI BABANRAO PACHPUTE VICHARDHARA TRUST'S GROUP OF INSTITUTIONS",
-    "district": "Ahilyanagar",
-    "address": "A/P KASHTI, TAL: SHRIGONDA DIST: AHMEDNAGAR MAHARASHTRA - 414701",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "ADSUL'S TECHNICAL CAMPUS",
-    "district": "Ahilyanagar",
-    "address": "AT-CHAS, CHAS-NIMBLAK BYPASS ROAD, AHMEDNAGAR",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "INDO GERMAN TOOL ROOM",
-    "district": "Chhatrapati Sambhajinagar",
-    "address": "P-31, MIDC, CHIKALTHANA INDUSTRIAL AREA,",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "SHREE SAMARTH POLYTECHNIC",
-    "district": "Ahilyanagar",
-    "address": "VIDYANAGAR MHASANE PHATA",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "GODAVARI COLLEGE OF ENGINEERING",
-    "district": "Jalgaon",
-    "address": "PLOT NO. P-51, ADDL MIDC, BHUSAWAL ROAD, DR. ULHAS PATIL NAGAR,",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "INDIRA POLYTECHNIC COLLEGE",
-    "district": "Ahilyanagar",
-    "address": "A/P â SAKAT",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "TATYASAHEB A B CHAUDHARI COLLEGE OF ENGINEERING AND TECHNOLOGY",
-    "district": "Jalgaon",
-    "address": "A/P ANTURLI - KASODA, TAL. ERANDOL",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "SHRI DHOKESHWAR COLLEGE TAKALI DHOKESHWAR",
-    "district": "Ahilyanagar",
-    "address": "BEHIND LAXAMI HOTEL NEAR NAGAR KALAYAN HIGHWAY TAKALI DHOKESWAR",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "ADITYA INSTITUTE OF BCA BBA AND BMS",
-    "district": "Beed",
-    "address": "SUY. NO. 121, TARAF BOBADE",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "YOGESHWARI MAHAVIDYALAYA",
-    "district": "Beed",
-    "address": "PARLI ROAD",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "DR ABDUL KALAM COMPUTER SCIENCE AND INFORMATION TECHNOLOGY",
-    "district": "Beed",
-    "address": "HOMKAR COMPLEX BEED ROAD NEKNOOR",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "MARATHA VIDYA PRASARAK SAMAJS",
-    "district": "Nashik",
-    "address": "105/2/B, ANKWADE SHIWAR, YEOLA ROAD, MANMAD",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "MARATHA VIDYA PRASARAK SAMAJ'S S V K T ARTS SCIENCE AND COMMERCE COLLEGE",
-    "district": "Nashik",
-    "address": "DEOLALI CAMP",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "UTKARSHA FOUNDATION",
+    "source_record_id": "DTE:01305",
+    "source_name": "Cambridge College of Pharmacy, Yelgaon Dist. Buldhana",
     "district": "Buldhana",
-    "address": "SINDKHED RAJA",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 117,
+    "reason": "Could not resolve village or taluka coordinates within Buldhana district from address \"Survey No 448, Yelgaon Vilage Tal & Dist. Buldhana\"."
   },
   {
-    "name": "GURUKUL INSTITUTE OF TECHNOLOGY",
-    "district": "Jalna",
-    "address": "AT KSHIRSAGAR",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
+    "source_record_id": "DTE:02120",
+    "source_name": "Dnyanopasak Shikshan Mandal's Institute of Information Technology & Management, Parbhani.",
+    "district": "Parbhani",
+    "source_taluka": "Jintur",
+    "place_query": "Parbhani.",
+    "matched_geonames_id": 1260341,
+    "matched_geonames_name": "Parbhani",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 38.94,
+    "distance_to_aurangabad_km": 164.27,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Parbhani, id=1260341) is 38.94 km from source taluka HQ (Jintur), exceeding 35 km taluka consistency threshold."
   },
   {
-    "name": "COMMERCE MANAGEMENT AND COMPUTER SCIENCE COLLEGE",
-    "district": "Nashik",
-    "address": "690/A B/3 UDOJI MARATHA BOARDING CAMPUS, GANGAPUR ROAD",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "VAMANRAO ITHAPE COLLEGE OF ENGINEERING AND MANAGEMENT",
-    "district": "Ahilyanagar",
-    "address": "VELHALE, P.O. RAJAPUR",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "MATOSHRI EDUCATION SOCIETY",
-    "district": "Nashik",
-    "address": "MATOSHRI COLLEGE OF SCIENCE NASHIK-AURANGABAD HIGHWAY NEAR ODHAGAON EKLAHARE SHIWAR NASHIK",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "KCES MOOLJI JAITHA COLLEGE",
-    "district": "Jalgaon",
-    "address": "MJ COLLEGE CAMPUS, SHIVRAM NAGAR",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "HON.SHRI BABANRAO PACHPUTE VICHARDHARA TRUST'S GROUP OF INSTITUTIONS",
-    "district": "Ahilyanagar",
-    "address": "SURVEY NO.1184,A/P KASHTI, TAL: SHRIGONDA DIST: AHILYANAGAR MAHARASHTRA - 414701",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
-  },
-  {
-    "name": "SHRI NAGESHWAR POLYTECHNIC AND MANAGEMENT INSTITUTE",
-    "district": "Ahilyanagar",
-    "address": "BHANDGAON",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "EAGLEWOOD MANAGEMENT INSTITUTE",
-    "district": "Beed",
-    "address": "SUNANDA NAGAR, PHULEPIMPALGAON",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
-  },
-  {
-    "name": "BAZM E KHAWATEEN FOUNDATION",
+    "source_record_id": "DTE:02586",
+    "source_name": "Shri. Goraksha College of Pharmacy & Research Centre, Khamgaon, Aurangabad",
     "district": "Chhatrapati Sambhajinagar",
-    "address": "APEX INSTITUTE OF MANAGEMENT. NEXT TO NANDRABAD Z P SCHOOL  NANDRABAD. TALUKA . KHULDABAD DISTRICT AURANGABAD.",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
+    "source_taluka": "Phulambi",
+    "place_query": "Khamgaon",
+    "matched_geonames_id": 10704695,
+    "matched_geonames_name": "Khamgaon",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "10704695(20.14834,74.94898)",
+      "10707701(20.18411,75.49227)"
+    ],
+    "distance_to_taluka_hq_km": 57.45,
+    "distance_to_aurangabad_km": 50.94,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"Khamgaon\" within Chhatrapati Sambhajinagar district."
   },
   {
-    "name": "INSPIREEL INSTITUTE OF MANAGEMENT",
-    "district": "Beed",
-    "address": "TALWADA PHATA, BAGPIMPALGAON",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
+    "source_record_id": "DTE:02638",
+    "source_name": "Dnyansadhana Pratishthan Educational Institution, Parbhani",
+    "district": "Parbhani",
+    "source_taluka": "Jintur",
+    "place_query": "Parbhani",
+    "matched_geonames_id": 1260341,
+    "matched_geonames_name": "Parbhani",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 38.94,
+    "distance_to_aurangabad_km": 164.27,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Parbhani, id=1260341) is 38.94 km from source taluka HQ (Jintur), exceeding 35 km taluka consistency threshold."
   },
   {
-    "name": "K NARKHEDE COLLEGE BHUSAVAL",
+    "source_record_id": "DTE:05120",
+    "source_name": "MET's Institute of Management, Adgaon, Nashik",
+    "district": "Nashik",
+    "source_taluka": "Nashik",
+    "place_query": "Adgaon",
+    "matched_geonames_id": 10699787,
+    "matched_geonames_name": "Adgaon",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 56.42,
+    "distance_to_aurangabad_km": 132.48,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Adgaon, id=10699787) is 56.42 km from source taluka HQ (Nashik), exceeding 35 km taluka consistency threshold."
+  },
+  {
+    "source_record_id": "DTE:05122",
+    "source_name": "Matoshri College of Management and Research Centre, Eklahare, Nashik",
+    "district": "Nashik",
+    "source_taluka": "Nashik",
+    "place_query": "Eklahare",
+    "matched_geonames_id": 10699741,
+    "matched_geonames_name": "Eklahare",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "10699741(20.49634,74.01298)",
+      "13353658(19.98013,73.88231)"
+    ],
+    "distance_to_taluka_hq_km": 62.61,
+    "distance_to_aurangabad_km": 154.85,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"Eklahare\" within Nashik district."
+  },
+  {
+    "source_record_id": "DTE:05129",
+    "source_name": "Shri.Dattakrupa Shaikshnik & Krushi GramVikas Pratisthan's Sai Krupa Institute of Management Science, Ghargaon, Ahmednagar",
+    "district": "Ahilyanagar",
+    "source_taluka": "Shrigonda",
+    "place_query": "Ghargaon",
+    "matched_geonames_id": 1271362,
+    "matched_geonames_name": "Ghargaon",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "1271362(19.31667,74.18333)",
+      "8442446(18.74709,74.63799)"
+    ],
+    "distance_to_taluka_hq_km": 86.09,
+    "distance_to_aurangabad_km": 136.49,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"Ghargaon\" within Ahilyanagar district."
+  },
+  {
+    "source_record_id": "DTE:05151",
+    "source_name": "MET Bhujbal Knowledge City MET League's Engineering College, Adgaon, Nashik.",
+    "district": "Nashik",
+    "source_taluka": "Nashik",
+    "place_query": "Adgaon",
+    "matched_geonames_id": 10699787,
+    "matched_geonames_name": "Adgaon",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 56.42,
+    "distance_to_aurangabad_km": 132.48,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Adgaon, id=10699787) is 56.42 km from source taluka HQ (Nashik), exceeding 35 km taluka consistency threshold."
+  },
+  {
+    "source_record_id": "DTE:05177",
+    "source_name": "Matoshri College of Engineering and Research Centre, Eklahare, Nashik",
+    "district": "Nashik",
+    "source_taluka": "Nashik",
+    "place_query": "Eklahare",
+    "matched_geonames_id": 10699741,
+    "matched_geonames_name": "Eklahare",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "10699741(20.49634,74.01298)",
+      "13353658(19.98013,73.88231)"
+    ],
+    "distance_to_taluka_hq_km": 62.61,
+    "distance_to_aurangabad_km": 154.85,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"Eklahare\" within Nashik district."
+  },
+  {
+    "source_record_id": "DTE:05207",
+    "source_name": "MET's, Institute of Pharmacy,Bhujbal Knowledge City, Metleague Colleges, Adgaon, Nashik",
+    "district": "Nashik",
+    "source_taluka": "Nashik",
+    "place_query": "Adgaon",
+    "matched_geonames_id": 10699787,
+    "matched_geonames_name": "Adgaon",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 56.42,
+    "distance_to_aurangabad_km": 132.48,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Adgaon, id=10699787) is 56.42 km from source taluka HQ (Nashik), exceeding 35 km taluka consistency threshold."
+  },
+  {
+    "source_record_id": "DTE:05274",
+    "source_name": "Nashik District Maratha Vidya Prasarak Samaj's Institute Of Pharmaceutical Sciences, Adgaon, Nashik",
+    "district": "Nashik",
+    "source_taluka": "Nashik",
+    "place_query": "Adgaon",
+    "matched_geonames_id": 10699787,
+    "matched_geonames_name": "Adgaon",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 56.42,
+    "distance_to_aurangabad_km": 132.48,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Adgaon, id=10699787) is 56.42 km from source taluka HQ (Nashik), exceeding 35 km taluka consistency threshold."
+  },
+  {
+    "source_record_id": "DTE:05405",
+    "source_name": "Matoshri College of Pharmacy, Eklahare, Nashik",
+    "district": "Nashik",
+    "source_taluka": "Nashik",
+    "place_query": "Eklahare",
+    "matched_geonames_id": 10699741,
+    "matched_geonames_name": "Eklahare",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "10699741(20.49634,74.01298)",
+      "13353658(19.98013,73.88231)"
+    ],
+    "distance_to_taluka_hq_km": 62.61,
+    "distance_to_aurangabad_km": 154.85,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"Eklahare\" within Nashik district."
+  },
+  {
+    "source_record_id": "DTE:05421",
+    "source_name": "Pravara Rural Education Society's College of PHarmacy (D.Pharm), Chincholi",
+    "district": "Nashik",
+    "source_taluka": "Sinnar",
+    "place_query": "Chincholi",
+    "matched_geonames_id": 10699779,
+    "matched_geonames_name": "Chincholi",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 53.98,
+    "distance_to_aurangabad_km": 130.58,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Chincholi, id=10699779) is 53.98 km from source taluka HQ (Sinnar), exceeding 35 km taluka consistency threshold."
+  },
+  {
+    "source_record_id": "DTE:05442",
+    "source_name": "MET's Institute of D. Pharmacy, Adgaon, Nashik",
+    "district": "Nashik",
+    "source_taluka": "Nashik",
+    "place_query": "Adgaon",
+    "matched_geonames_id": 10699787,
+    "matched_geonames_name": "Adgaon",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 56.42,
+    "distance_to_aurangabad_km": 132.48,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Adgaon, id=10699787) is 56.42 km from source taluka HQ (Nashik), exceeding 35 km taluka consistency threshold."
+  },
+  {
+    "source_record_id": "DTE:05455",
+    "source_name": "Shram Sadhana Bombay Trust's Institute of Pharmacy, Bambhori, Jalgaon",
     "district": "Jalgaon",
-    "address": "SHARDA NAGAR ,BEHIND  TECHNICAL  HIGH SCHOOL BHUSAVAL",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
+    "source_taluka": "Dharangaon",
+    "place_query": "Bambhori",
+    "matched_geonames_id": 10690561,
+    "matched_geonames_name": "Bambhori",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "10690561(20.98527,75.29654)",
+      "10690600(20.83987,75.29734)"
+    ],
+    "distance_to_taluka_hq_km": 9.65,
+    "distance_to_aurangabad_km": 123.26,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"Bambhori\" within Jalgaon district."
   },
   {
-    "name": "LOKNETE SUHAS DWARKANATH KANDE COLLEGE OF ENGINEERING MANAGEMENT AND RESEARCH",
-    "district": "Nashik",
-    "address": "PHULE NAGAR",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
+    "source_record_id": "DTE:05484",
+    "source_name": "Shri Swami Samarth Institute Of Pharmacy, Malwadi, Bota",
+    "district": "Ahilyanagar",
+    "source_taluka": "Sangmner",
+    "place_query": "Bota",
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"Malwadi Post Bota Tal Sangmner Dist Ahmednagar\"."
   },
   {
-    "name": "MATOSHRI ARTS SCIENCE AND COMPUTER SCIENCE",
-    "district": "Nashik",
-    "address": "AT POST DHANORE TAL YEOLA DIST NASHIK",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Incomplete upstream institution name (society/trust name only, missing college name)"
+    "source_record_id": "DTE:05517",
+    "source_name": "Sakeshwar College of Pharmacy",
+    "district": "Ahilyanagar",
+    "source_taluka": "and",
+    "place_query": null,
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"Chas, Chas-Nimblak road, Taluka and District Ahmednagar\"."
   },
   {
-    "name": "MET'S INSTITUTE OF TECHNOLOGY-POLYTECHNIC",
+    "source_record_id": "DTE:05522",
+    "source_name": "Adsul College of Pharmacy",
+    "district": "Ahilyanagar",
+    "source_taluka": "and",
+    "place_query": null,
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"Chas - Nimbalak Bypass road, Chas, Taluka and District Ahmednagar\"."
+  },
+  {
+    "source_record_id": "DTE:05593",
+    "source_name": "SANTOSH COLLEGE OF MANAGEMENT AND COMPUTER SCIENCE",
     "district": "Nashik",
-    "address": "BHUJBAL KNOWLEDGE CITY GAT NO.1071 ADGAON",
-    "source": "AICTE Approved Institutes (2026-27)",
-    "source_url": "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php#!/approved",
-    "reason": "Could not unambiguously resolve town/village coordinates in GeoNames India within Maharashtra"
+    "source_taluka": "DIST",
+    "place_query": "MHASRUL",
+    "district_hq_approx_km": 165,
+    "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"AT POST MHASRUL, TAL. DIST. NASHIK\"."
+  },
+  {
+    "source_record_id": "DTE:05677",
+    "source_name": "Biyani Pharmacy College, Bhusawal",
+    "district": "Jalgaon",
+    "source_taluka": "Jamner",
+    "place_query": "Bhusawal",
+    "matched_geonames_id": 1275778,
+    "matched_geonames_name": "Bhusawal",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 35.11,
+    "distance_to_aurangabad_km": 137.62,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Bhusawal, id=1275778) is 35.11 km from source taluka HQ (Jamner), exceeding 35 km taluka consistency threshold."
+  },
+  {
+    "source_record_id": "AICTE:1-474113981",
+    "source_name": "DR. N. J. PAULBUDHE INSTITUTE OF TECHNOLOGY",
+    "district": "Ahilyanagar",
+    "source_taluka": null,
+    "place_query": "NARAYANDOHO",
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"SURVEY NO. 479, A/P- NARAYANDOHO, TAL, DIST- AHMEDNAGAR\"."
+  },
+  {
+    "source_record_id": "AICTE:1-473977601",
+    "source_name": "RAJ LAXMI FOUNDATION'S SAHAKAR MAHARSHI RAJARAM BAPU PATIL POLYTECHNIC INSTITUTE",
+    "district": "Ahilyanagar",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"GAT NO. 190/2 , MADADGAON (TAKALI-KAJI), TAL & DIST AHMEDNAGAR.\"."
+  },
+  {
+    "source_record_id": "AICTE:1-484758993",
+    "source_name": "POTDAR FOUNDATION TALODA,POTDAR POLYTECHNIC, PATNE, MALEGAON, NASHIK",
+    "district": "Nashik",
+    "source_taluka": "ODA",
+    "place_query": "NASHIK",
+    "matched_geonames_id": 1261731,
+    "matched_geonames_name": "Nashik",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 104.31,
+    "distance_to_aurangabad_km": 162.7,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Nashik, id=1261731) is 104.31 km from source taluka HQ (ODA), exceeding 35 km taluka consistency threshold."
+  },
+  {
+    "source_record_id": "AICTE:1-509138261",
+    "source_name": "MITTHULALJI SARDA INSTITUTE OF TECHNOLOGY",
+    "district": "Beed",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Beed district from address \"NALWANDI ROAD SERVE NO. 123 BAHIRWADI\"."
+  },
+  {
+    "source_record_id": "AICTE:1-493065731",
+    "source_name": "GOVERNMENT POLYTECHNIC,KHAMGAON",
+    "district": "Buldhana",
+    "source_taluka": "Khamgaon",
+    "place_query": "KHAMGAON",
+    "matched_geonames_id": 1267084,
+    "matched_geonames_name": "Khamgaon",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "1267084(20.70738,76.56827)",
+      "10432199(19.89999,76.1631)"
+    ],
+    "distance_to_taluka_hq_km": 7.07,
+    "distance_to_aurangabad_km": 157.68,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"KHAMGAON\" within Buldhana district."
+  },
+  {
+    "source_record_id": "AICTE:1-477920101",
+    "source_name": "TRIMURTI INSTITUTE OF TECHNOLOGY",
+    "district": "Jalgaon",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 125,
+    "reason": "Could not resolve village or taluka coordinates within Jalgaon district from address \"SURVEY NO. 227/2, PALDHI BK. , NEAR NORTH MAHARASHTRA UNIVERSITY, OPP. HOTEL GOVIND,\"."
+  },
+  {
+    "source_record_id": "AICTE:1-431327121",
+    "source_name": "NIT'S LATE ANNASAHEB PATIL POLYTECHNIC",
+    "district": "Nashik",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 165,
+    "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"SVR. NO.155 /1A , HIRAWADI , BEHIND HYDRO DIVISION ,CANOL ROAD ,PANCHAVATI\"."
+  },
+  {
+    "source_record_id": "AICTE:1-478264351",
+    "source_name": "SHRI SHIVAJI POLYTECHNIC INSTITUTE",
+    "district": "Parbhani",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 165,
+    "reason": "Could not resolve village or taluka coordinates within Parbhani district from address \"WASMAT ROAD\"."
+  },
+  {
+    "source_record_id": "AICTE:1-1677312",
+    "source_name": "SAMRAT ASHOK INSTITUTE OF COMPUTER & MANAGEMENT STUDIES,",
+    "district": "Jalgaon",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 125,
+    "reason": "Could not resolve village or taluka coordinates within Jalgaon district from address \"SR NO. 410/01, DERABARDI, DHULE ROAD,\"."
+  },
+  {
+    "source_record_id": "AICTE:1-3929271",
+    "source_name": "SHRI SHIVAJI INSTITUTE OF ENGINEERING AND MANAGEMENT STUDIES",
+    "district": "Parbhani",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 165,
+    "reason": "Could not resolve village or taluka coordinates within Parbhani district from address \"VASMAT ROAD\"."
+  },
+  {
+    "source_record_id": "AICTE:1-1545691",
+    "source_name": "SANDIP INSTITUE OF ENGINEERING & MANAGEMENT",
+    "district": "Nashik",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 165,
+    "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"TRIMBAK ROAD, MAHIRAVANI\"."
+  },
+  {
+    "source_record_id": "AICTE:1-44242575733",
+    "source_name": "KVN NAIK ARTS COMMERCE AND SCIENCE COLLEGE",
+    "district": "Nashik",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 165,
+    "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"DONGARE VASATIGRUH PARISAR, CANADA CORNER\"."
+  },
+  {
+    "source_record_id": "AICTE:1-44230806157",
+    "source_name": "SAHAKAR MAHARSHI BHAUSAHEB SANTUJI THORAT ARTS SCIENCE AND COMMERCE COLLEGE",
+    "district": "Ahilyanagar",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"NASHIK ROAD NEAR WATER TANK\"."
+  },
+  {
+    "source_record_id": "AICTE:1-44315822834",
+    "source_name": "SSBTS ARTS COMMERCE AND SCIENCE COLLEGE",
+    "district": "Jalgaon",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 125,
+    "reason": "Could not resolve village or taluka coordinates within Jalgaon district from address \"PB NO - 94 BAMBHORI\"."
+  },
+  {
+    "source_record_id": "AICTE:1-44218552425",
+    "source_name": "VIDYABHARTI SHAIKSHANIK MANDAL AMARAVATI'S SANT MUKTABAI ARTS COMMERCE AND SCIENCE COLLEGE",
+    "district": "Jalgaon",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 125,
+    "reason": "Could not resolve village or taluka coordinates within Jalgaon district from address \"AURANGABAD BURHANPUR ROAD MUKTAINAGAR\"."
+  },
+  {
+    "source_record_id": "AICTE:1-44239362805",
+    "source_name": "NATIONAL SENIOR COLLEGE",
+    "district": "Nashik",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 165,
+    "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"NATIONAL CAMPUS, MAULANA AZAD ROAD, SARDA CIRCLE\"."
+  },
+  {
+    "source_record_id": "AICTE:1-6446231",
+    "source_name": "GOKHALE EDUCATION SOCIETY'S R. H. SAPAT COLLEGE OF ENGINEERING, MANAGEMENT STUDIES & RESEARCH",
+    "district": "Nashik",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 165,
+    "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"PRIN. T. A. KULKARNI VIDYANAGAR, COLLEGE ROAD\"."
+  },
+  {
+    "source_record_id": "AICTE:1-4441835",
+    "source_name": "MET'S INSTITUTE OF ENGINEERING",
+    "district": "Nashik",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 165,
+    "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"BHUJBAL KNOWLEDGE CITY, ADGAON\"."
+  },
+  {
+    "source_record_id": "AICTE:1-19640842",
+    "source_name": "SIR VISVESVARAYA INSTITUTE OF TECHNOLOGY",
+    "district": "Nashik",
+    "source_taluka": "SINNAR",
+    "place_query": "CHINCHOLI",
+    "matched_geonames_id": 10699779,
+    "matched_geonames_name": "Chincholi",
+    "candidate_count": 1,
+    "distance_to_taluka_hq_km": 53.98,
+    "distance_to_aurangabad_km": 130.58,
+    "status": "needs_human_verification",
+    "reason": "Matched GeoNames settlement (Chincholi, id=10699779) is 53.98 km from source taluka HQ (SINNAR), exceeding 35 km taluka consistency threshold."
+  },
+  {
+    "source_record_id": "AICTE:1-5217916",
+    "source_name": "AMRUTVAHINI INSTITUTE OF MANAGEMENT & BUSINESS ADMINSTRAION",
+    "district": "Ahilyanagar",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"AMRUTNAGAR,\"."
+  },
+  {
+    "source_record_id": "AICTE:1-428165701",
+    "source_name": "THE PEOPLES EDUCATION SOCIETY'S DIPLOMA COLLEGE OF ENGINEERING & TECHNOLOGY",
+    "district": "Ahilyanagar",
+    "source_taluka": "JMAKHED",
+    "place_query": null,
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"BEHIND POLICE QUARTERS, A/P. TAL. JMAKHED DIST. AHMEDNAGAR.\"."
+  },
+  {
+    "source_record_id": "AICTE:1-489030201",
+    "source_name": "SHREE SAMARTH POLYTECHNIC",
+    "district": "Ahilyanagar",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"VIDYANAGAR MHASANE PHATA\"."
+  },
+  {
+    "source_record_id": "AICTE:1-3751124151",
+    "source_name": "INSTITUTE OF CHEMICAL TECHNOLOGY MUMBAI MARATHWADA OFF CAMPUS",
+    "district": "Jalna",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 57,
+    "reason": "Could not resolve village or taluka coordinates within Jalna district from address \"M/S BEEJ SHEETAL RESEARCH PRIVATE LIMITED, BT-5/13-1/13-2/13-3, BIOTECHNOLOGY PARK, ADDITIONAL MIDC AREA, AURANGABAD ROAD, DIST- JALNA, MAHARASHTRA, PIN - 431 203\"."
+  },
+  {
+    "source_record_id": "AICTE:1-44798637033",
+    "source_name": "INDIRA POLYTECHNIC COLLEGE",
+    "district": "Ahilyanagar",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"A/P â SAKAT\"."
+  },
+  {
+    "source_record_id": "AICTE:1-44753838270",
+    "source_name": "VIDYA NIKETAN INSTITUTE OF MANAGEMENT AND COMPUTER APPLICATIONS",
+    "district": "Ahilyanagar",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"VIDYANAGARI, PUNE-NASHIK HIGHWAY, BOTA, ALEPHATA-NEAR PUNE.\"."
+  },
+  {
+    "source_record_id": "AICTE:1-44754634913",
+    "source_name": "ADITYA INSTITUTE OF BCA BBA AND BMS",
+    "district": "Beed",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Beed district from address \"SUY. NO. 121, TARAF BOBADE\"."
+  },
+  {
+    "source_record_id": "AICTE:1-44451169514",
+    "source_name": "MARATHA VIDYA PRASARAK SAMAJ'S S V K T ARTS SCIENCE AND COMMERCE COLLEGE",
+    "district": "Nashik",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 165,
+    "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"DEOLALI CAMP\"."
+  },
+  {
+    "source_record_id": "AICTE:1-44014194360",
+    "source_name": "VAMANRAO ITHAPE COLLEGE OF ENGINEERING AND MANAGEMENT",
+    "district": "Ahilyanagar",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"VELHALE, P.O. RAJAPUR\"."
+  },
+  {
+    "source_record_id": "AICTE:1-43868334224",
+    "source_name": "SANTOSH COLLEGE OF MANAGEMENT AND COMPUTER SCIENCE",
+    "district": "Nashik",
+    "source_taluka": "DIST",
+    "place_query": "MHASRUL",
+    "district_hq_approx_km": 165,
+    "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"AT POST MHASRUL, TAL. DIST. NASHIK\"."
+  },
+  {
+    "source_record_id": "AICTE:1-43819965047",
+    "source_name": "KCES MOOLJI JAITHA COLLEGE",
+    "district": "Jalgaon",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 125,
+    "reason": "Could not resolve village or taluka coordinates within Jalgaon district from address \"MJ COLLEGE CAMPUS, SHIVRAM NAGAR\"."
+  },
+  {
+    "source_record_id": "AICTE:1-46840967073",
+    "source_name": "SHRI NAGESHWAR POLYTECHNIC AND MANAGEMENT INSTITUTE",
+    "district": "Ahilyanagar",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"BHANDGAON\"."
+  },
+  {
+    "source_record_id": "AICTE:1-47126377033",
+    "source_name": "EAGLEWOOD MANAGEMENT INSTITUTE",
+    "district": "Beed",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Beed district from address \"SUNANDA NAGAR, PHULEPIMPALGAON\"."
+  },
+  {
+    "source_record_id": "AICTE:1-47438235353",
+    "source_name": "INSPIREEL INSTITUTE OF MANAGEMENT",
+    "district": "Beed",
+    "source_taluka": "WADA PHATA",
+    "place_query": null,
+    "district_hq_approx_km": 108,
+    "reason": "Could not resolve village or taluka coordinates within Beed district from address \"TALWADA PHATA, BAGPIMPALGAON\"."
+  },
+  {
+    "source_record_id": "AICTE:1-44077578977",
+    "source_name": "K NARKHEDE COLLEGE BHUSAVAL",
+    "district": "Jalgaon",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 125,
+    "reason": "Could not resolve village or taluka coordinates within Jalgaon district from address \"SHARDA NAGAR ,BEHIND TECHNICAL HIGH SCHOOL BHUSAVAL\"."
+  },
+  {
+    "source_record_id": "AICTE:1-47449996113",
+    "source_name": "LOKNETE SUHAS DWARKANATH KANDE COLLEGE OF ENGINEERING MANAGEMENT AND RESEARCH",
+    "district": "Nashik",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 165,
+    "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"PHULE NAGAR\"."
+  },
+  {
+    "source_record_id": "AICTE:1-47421187986",
+    "source_name": "AJANTA MAHAVIDYALAY GHOSLA",
+    "district": "Chhatrapati Sambhajinagar",
+    "source_taluka": "SOYGAON",
+    "place_query": "GHOSLA",
+    "matched_geonames_id": 10690789,
+    "matched_geonames_name": "Ghosla",
+    "candidate_count": 2,
+    "candidate_ids": [
+      "10690789(20.52382,75.4378)",
+      "10690801(20.51178,75.44863)"
+    ],
+    "distance_to_taluka_hq_km": 12.95,
+    "distance_to_aurangabad_km": 72.55,
+    "status": "needs_human_verification",
+    "reason": "Multiple GeoNames candidate settlements (2) match \"GHOSLA\" within Chhatrapati Sambhajinagar district."
+  },
+  {
+    "source_record_id": "AICTE:1-435827191",
+    "source_name": "MET'S INSTITUTE OF TECHNOLOGY-POLYTECHNIC",
+    "district": "Nashik",
+    "source_taluka": null,
+    "place_query": null,
+    "district_hq_approx_km": 165,
+    "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"BHUJBAL KNOWLEDGE CITY GAT NO.1071 ADGAON\"."
   }
 ]

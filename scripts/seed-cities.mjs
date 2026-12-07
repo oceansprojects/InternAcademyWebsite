@@ -35,29 +35,81 @@ function validateCities(rows) {
       errors.push(`Row ${i}: duplicate (normalized_name, state_code) -> ${key}`);
     }
     seenKeys.add(key);
-    if (Array.isArray(r.aliases)) aliasCount += r.aliases.length;
+
+    if (Array.isArray(r.aliases)) {
+      if (r.aliases.length > 5) {
+        errors.push(`Row ${i}: ${r.name} has ${r.aliases.length} aliases (max 5)`);
+      }
+      for (const a of r.aliases) {
+        if (typeof a !== 'string' || a.length < 3 || /[()]/.test(a) || !/^[A-Za-z0-9\s.\-']+$/.test(a)) {
+          errors.push(`Row ${i}: invalid alias "${a}" on ${r.name}`);
+        }
+      }
+      aliasCount += r.aliases.length;
+    }
   }
 
   return { valid: errors.length === 0, errors, total: rows.length, uniqueKeys: seenKeys.size, aliasCount };
 }
 
+function loadDbUrlIfConfigured() {
+  if (path.basename(envFileName) === '.env' && !confirmedProd) {
+    return null;
+  }
+  const envPath = path.resolve(process.cwd(), envFileName);
+  if (!fs.existsSync(envPath)) return null;
+  const envContent = fs.readFileSync(envPath, 'utf8');
+  const envVars = Object.fromEntries(
+    envContent
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith('#'))
+      .map((line) => {
+        const [key, ...vals] = line.split('=');
+        return [key.trim(), vals.join('=').trim().replace(/^["']|["']$/g, '')];
+      })
+  );
+  return envVars.NEON_DATABASE_URL || envVars.DATABASE_URL || null;
+}
+
 const validation = validateCities(rawCities);
-console.log('Cities dataset validation:', JSON.stringify({
-  valid: validation.valid,
-  totalRows: validation.total,
-  uniqueKeys: validation.uniqueKeys,
-  totalAliases: validation.aliasCount,
-  errorCount: validation.errors.length,
-}));
+console.log(
+  'Cities dataset validation:',
+  JSON.stringify({
+    valid: validation.valid,
+    totalRows: validation.total,
+    uniqueKeys: validation.uniqueKeys,
+    totalAliases: validation.aliasCount,
+    errorCount: validation.errors.length,
+  })
+);
 
 if (!validation.valid) {
   console.error('Validation errors (first 10):', validation.errors.slice(0, 10));
   process.exit(1);
 }
 
+const activeCompositeKeys = rawCities.map((r) => `${r.normalized_name}|${r.state_code}`);
+const SOURCE_BATCH_LABEL = 'GeoNames India (CC-BY 4.0)';
+
 if (isDryRun) {
-  const aur = rawCities.find((c) => c.normalized_name === 'aurangabad' && c.state_code === 'MH');
-  console.log('Dry-run check OK. Sample Aurangabad (MH):', JSON.stringify(aur));
+  const csn = rawCities.find((c) => c.normalized_name === 'chhatrapati sambhajinagar' && c.state_code === 'MH');
+  console.log('Dry-run check OK. Sample Chhatrapati Sambhajinagar (MH):', JSON.stringify(csn));
+
+  const dbUrl = envFileArg ? loadDbUrlIfConfigured() : null;
+  if (dbUrl) {
+    const sql = neon(dbUrl);
+    const res = await sql`
+      SELECT COUNT(*)::int AS would_deactivate
+      FROM cities
+      WHERE source = ${SOURCE_BATCH_LABEL}
+        AND is_active = TRUE
+        AND NOT ((normalized_name || '|' || state_code) = ANY(${activeCompositeKeys}::text[]))
+    `;
+    console.log(`Dry-run DB comparison (${envFileName}): would_upsert=${rawCities.length}, would_deactivate=${res[0].would_deactivate}`);
+  } else {
+    console.log(`Dry-run offline summary: would_upsert=${rawCities.length}, would_deactivate=N/A (pass --env-file=... to compare against DB)`);
+  }
   console.log('Dry-run complete; 0 database writes performed.');
   process.exit(0);
 }
@@ -67,25 +119,7 @@ if (path.basename(envFileName) === '.env' && !confirmedProd) {
   process.exit(1);
 }
 
-const envPath = path.resolve(process.cwd(), envFileName);
-if (!fs.existsSync(envPath)) {
-  console.error(`Environment file not found: ${envPath}`);
-  process.exit(1);
-}
-
-const envContent = fs.readFileSync(envPath, 'utf8');
-const envVars = Object.fromEntries(
-  envContent
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line && !line.startsWith('#'))
-    .map((line) => {
-      const [key, ...vals] = line.split('=');
-      return [key.trim(), vals.join('=').trim().replace(/^["']|["']$/g, '')];
-    })
-);
-
-const url = envVars.NEON_DATABASE_URL || envVars.DATABASE_URL;
+const url = loadDbUrlIfConfigured();
 if (!url) {
   console.error(`NEON_DATABASE_URL not found or empty in ${envFileName}.`);
   process.exit(1);
@@ -149,8 +183,20 @@ async function run() {
     upserted += res.length;
   }
 
-  const totalDb = await sql`SELECT COUNT(*)::int AS count FROM cities`;
-  console.log(`✓ Cities seed complete: processed=${upserted}, total_in_db=${totalDb[0].count}`);
+  // Soft-deactivate absent rows from the same official source batch (never hard-delete)
+  const deactivated = await sql`
+    UPDATE cities
+    SET is_active = FALSE, updated_at = NOW()
+    WHERE source = ${SOURCE_BATCH_LABEL}
+      AND is_active = TRUE
+      AND NOT ((normalized_name || '|' || state_code) = ANY(${activeCompositeKeys}::text[]))
+    RETURNING id
+  `;
+
+  const totalDb = await sql`SELECT COUNT(*)::int AS count, COUNT(*) FILTER (WHERE is_active)::int AS active_count FROM cities`;
+  console.log(
+    `✓ Cities seed complete: upserted=${upserted}, soft_deactivated=${deactivated.length}, total_in_db=${totalDb[0].count}, active_in_db=${totalDb[0].active_count}`
+  );
 }
 
 run().catch((err) => {

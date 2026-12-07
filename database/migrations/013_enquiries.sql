@@ -34,6 +34,7 @@ $do$;
 CREATE TABLE IF NOT EXISTS colleges (
   id                           UUID             PRIMARY KEY DEFAULT gen_random_uuid(),
   name                         TEXT             NOT NULL,
+  source_name                  TEXT             NOT NULL,
   normalized_name              TEXT             NOT NULL,
   aliases                      TEXT[]           NOT NULL DEFAULT '{}',
   normalized_aliases           TEXT[]           NOT NULL DEFAULT '{}',
@@ -45,12 +46,18 @@ CREATE TABLE IF NOT EXISTS colleges (
   latitude                     DOUBLE PRECISION,
   longitude                    DOUBLE PRECISION,
   distance_km_from_aurangabad  NUMERIC(6, 2),
+  distance_method              TEXT             NOT NULL CHECK (distance_method IN ('haversine', 'district_hq')),
   source                       TEXT             NOT NULL,
+  source_record_id             TEXT             NOT NULL,
   source_url                   TEXT,
   verified_on                  DATE,
   is_active                    BOOLEAN          NOT NULL DEFAULT TRUE,
   created_at                   TIMESTAMPTZ      NOT NULL DEFAULT NOW(),
   updated_at                   TIMESTAMPTZ      NOT NULL DEFAULT NOW(),
+  CONSTRAINT chk_colleges_distance_method CHECK (
+    (distance_method = 'haversine' AND distance_km_from_aurangabad IS NOT NULL)
+    OR (distance_method = 'district_hq' AND distance_km_from_aurangabad IS NULL)
+  ),
   UNIQUE (normalized_name, city)
 );
 
