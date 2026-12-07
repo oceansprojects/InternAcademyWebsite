@@ -20,19 +20,9 @@
     "after": "Chitrai College, Aadgaon"
   },
   {
-    "source_record_id": "BAMU-CSN:p1-r6",
-    "before": "DEOGIRI LAW COLLEGE, CHHATRAPATI SAMBHAJINAGAR",
-    "after": "Deogiri Law College, Chhatrapati Sambhajinagar"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p1-r7",
-    "before": "DISHA COLLEGE OF SOCIAL WORK",
-    "after": "Disha College of Social Work"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p1-r9",
-    "before": "KALAVATI LAW COLLEGE, JATWADA ROAD, CHHATRAPATI SAMBHAJINAGAR",
-    "after": "Kalavati Law College, Jatwada Road, Chhatrapati Sambhajinagar"
+    "source_record_id": "BAMU-CSN:p1-r5",
+    "before": "COLLEGE OF MANAGEMENT AND INFORMATION TECHNOLOGY",
+    "after": "College of Management and Information Technology"
   },
   {
     "source_record_id": "BAMU-CSN:p1-r10",
@@ -80,11 +70,6 @@
     "after": "Arts and Science College"
   },
   {
-    "source_record_id": "BAMU-CSN:p2-r3",
-    "before": "AURANGABAD B.ED. COLLEGE",
-    "after": "Aurangabad B. Ed. College"
-  },
-  {
     "source_record_id": "BAMU-CSN:p2-r4",
     "before": "CHHATRAPATI SAMBHAJI COLLEGE OF COMPUTER SCIENCE",
     "after": "Chhatrapati Sambhaji College of Computer Science"
@@ -100,11 +85,6 @@
     "after": "College of Computer Science and Multimedia"
   },
   {
-    "source_record_id": "BAMU-CSN:p2-r7",
-    "before": "COLLEGE OF SOCIAL WORK",
-    "after": "College of Social Work"
-  },
-  {
     "source_record_id": "BAMU-CSN:p2-r8|AICTE:1-43717927257",
     "before": "DEOGIRI COLLEGE",
     "after": "Deogiri College"
@@ -115,19 +95,9 @@
     "after": "Deogiri Institute of Technology and Management Studies"
   },
   {
-    "source_record_id": "BAMU-CSN:p2-r11",
-    "before": "DR AMBEDKAR COLLEGE OF LAW, AURANGABAD",
-    "after": "Dr Ambedkar College of Law, Aurangabad"
-  },
-  {
     "source_record_id": "BAMU-CSN:p2-r12",
     "before": "DR RAFIQ ZAKARIA CENTRE FOR HIGHER LEARNING AND ADVANCED RESEARCH",
     "after": "Dr Rafiq Zakaria Centre for Higher Learning and Advanced Research"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p2-r13",
-    "before": "DR VEDPRAKASH PATIL PHARMACY COLLEGE",
-    "after": "Dr Vedprakash Patil Pharmacy College"
   },
   {
     "source_record_id": "BAMU-CSN:p2-r14",
@@ -150,24 +120,9 @@
     "after": "Dr. Sow. Indirabai Bhaskarrao Pathak Mahila Kala Mahavidyalaya"
   },
   {
-    "source_record_id": "BAMU-CSN:p3-r5",
-    "before": "FOSTER DEVELOPMENTS COLLEGE OF EDUCATION",
-    "after": "Foster Developments College of Education"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p3-r6|AICTE:1-612266911",
-    "before": "GOVERNMENT COLLEGE OF ART AND DESIGN AURANGABAD",
-    "after": "Government College of Art and Design Aurangabad"
-  },
-  {
     "source_record_id": "BAMU-CSN:p3-r8",
     "before": "GOVERNMENT INSTITUTE OF FORENSIC SCIENCE",
     "after": "Government Institute of Forensic Science"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p3-r9",
-    "before": "GOVT. COLLEGE OF EDUCATION., IASE,",
-    "after": "Govt. College of Education., Iase,"
   },
   {
     "source_record_id": "BAMU-CSN:p3-r10",
@@ -180,34 +135,14 @@
     "after": "Harsiddhi Arts, Commerce and Science College, Harsul"
   },
   {
-    "source_record_id": "BAMU-CSN:p3-r12",
-    "before": "HUDA COLLEGE OF EDUCATION B.ED AURANGABAD",
-    "after": "Huda College of Education B. Ed Aurangabad"
-  },
-  {
     "source_record_id": "BAMU-CSN:p3-r13",
     "before": "INSTITUTE OF MANAGEMENT STUDIES AND INFORMATION TECHNOLOGY",
     "after": "Institute of Management Studies and Information Technology"
   },
   {
-    "source_record_id": "BAMU-CSN:p3-r14",
-    "before": "JAYPRAKASH NARAYAN COLLEGE OF EDUCATION",
-    "after": "Jayprakash Narayan College of Education"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p4-r1",
-    "before": "KBSS COLLEGE OF EDUCATION",
-    "after": "Kbss College of Education"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p4-r2",
-    "before": "LATE M.L.C. VASANTRAOJI KALE LAW COLLEGE",
-    "after": "Late M.L.C. Vasantraoji Kale Law College"
-  },
-  {
     "source_record_id": "BAMU-CSN:p4-r3",
     "before": "LATE PANDHARINATH PATIL INSTITUTE OF MANAGEMENT OF MANAGEMENT STUDIES AND INFORMATION TECHNOLOGY",
-    "after": "Late Pandharinath Patil Institute of Management of Management Studies and Information Technology"
+    "after": "Late Pandharinath Patil Institute of Management Studies and Information Technology"
   },
   {
     "source_record_id": "BAMU-CSN:p4-r4",
@@ -225,26 +160,6 @@
     "after": "Maharashtra Institute of Technology"
   },
   {
-    "source_record_id": "BAMU-CSN:p4-r7",
-    "before": "MAHATMA GANDHI B ED COLLEGE AURANGABAD",
-    "after": "Mahatma Gandhi B Ed College Aurangabad"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p4-r8",
-    "before": "MAHATMA PHULE COLLEGE OF EDUCATION",
-    "after": "Mahatma Phule College of Education"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p4-r9",
-    "before": "MANIKCHAND PAHADE LAW COLLEGE",
-    "after": "Manikchand Pahade Law College"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p4-r10",
-    "before": "MARATHWADA COLLEGE OF EDUCATION",
-    "after": "Marathwada College of Education"
-  },
-  {
     "source_record_id": "BAMU-CSN:p4-r11",
     "before": "MARATHWADA INSTITUTE OF CAREER EDUCATION MANAGEMENT STUDIES AND RESEARCH AURANGABAD",
     "after": "Marathwada Institute of Career Education Management Studies and Research Aurangabad"
@@ -258,11 +173,6 @@
     "source_record_id": "BAMU-CSN:p4-r13|AICTE:1-421178451",
     "before": "MARATHWADA INSTITUTE OF TECHNOLOGY",
     "after": "Marathwada Institute of Technology"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p4-r14",
-    "before": "MARATHWADA SANSKRITIK MANDAL COLLEGE OF PHYSICAL EDUCATION",
-    "after": "Marathwada Sanskritik Mandal College of Physical Education"
   },
   {
     "source_record_id": "BAMU-CSN:p5-r1",
@@ -290,11 +200,6 @@
     "after": "Nagsen Arts College"
   },
   {
-    "source_record_id": "BAMU-CSN:p5-r6",
-    "before": "OYSTER COLLEGE OF ARCHITECTURE",
-    "after": "Oyster College of Architecture"
-  },
-  {
     "source_record_id": "BAMU-CSN:p5-r7",
     "before": "PADMSHREE VASANTDADA PATIL COLLEGE",
     "after": "Padmshree Vasantdada Patil College"
@@ -303,11 +208,6 @@
     "source_record_id": "BAMU-CSN:p5-r8",
     "before": "PANDIT JAWAHARLAL NEHRU MAHAVIDYALAYA",
     "after": "Pandit Jawaharlal Nehru Mahavidyalaya"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p5-r9",
-    "before": "PEOPLES EDUCATION SOCIETYS(MUMBAI) P.E.S.COLLEGE OF PHYSICAL EDUCATION NAGSENVANA AURANGABAD",
-    "after": "Peoples Education Societys(mumbai) P.E.S. College of Physical Education Nagsenvana Aurangabad"
   },
   {
     "source_record_id": "BAMU-CSN:p5-r10",
@@ -365,24 +265,19 @@
     "after": "Shreeyash College of Arts Commerce & Science"
   },
   {
-    "source_record_id": "BAMU-CSN:p6-r8",
+    "source_record_id": "BAMU-CSN:p6-r8|AICTE:1-7854956",
     "before": "SHREEYASH COLLEGE OF ENGINEERING & TECHNOLOGY",
     "after": "Shreeyash College of Engineering & Technology"
   },
   {
     "source_record_id": "BAMU-CSN:p6-r9",
     "before": "SHRI PUROGAMI SHIKSHAN SANSKRITIK KRIDA MANDAL SANCHALIT, KAI. WAMNRAO PITAMBARE COLLEGE, PADEGAON,",
-    "after": "Shri Purogami Shikshan Sanskritik Krida Mandal Sanchalit, Kai. Wamnrao Pitambare College, Padegaon,"
+    "after": "Kai. Wamanrao Pitambare College"
   },
   {
     "source_record_id": "BAMU-CSN:p6-r10",
     "before": "SHRI SAI INSTITUTE OF MANAGEMENT & RESEARCH",
     "after": "Shri Sai Institute of Management & Research"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p6-r11",
-    "before": "SIDDHARTH COLLEGE OF LIBRARY & INFORMATION SCIENCE PADEGAON AURANGABAD",
-    "after": "Siddharth College of Library & Information Science Padegaon Aurangabad"
   },
   {
     "source_record_id": "BAMU-CSN:p6-r12",
@@ -400,29 +295,14 @@
     "after": "Swa. Sai. Kai. Kamalnarayanji Jaiswal College of Arts, Commerce and Science"
   },
   {
-    "source_record_id": "BAMU-CSN:p7-r1",
-    "before": "TANZIL INSTITUTE OF EDUCATION BED",
-    "after": "Tanzil Institute of Education BED"
-  },
-  {
     "source_record_id": "BAMU-CSN:p7-r2",
     "before": "TIRUPATI SHIKSHAN PRASARAK VA SEVABHAVI SANSTHA SANCHALIT VIDYADHAN COLLEGE",
     "after": "Tirupati Shikshan Prasarak Va Sevabhavi Sanstha Sanchalit Vidyadhan College"
   },
   {
-    "source_record_id": "BAMU-CSN:p7-r3",
-    "before": "V N PATIL LAW COLLEGE",
-    "after": "V N Patil Law College"
-  },
-  {
     "source_record_id": "BAMU-CSN:p7-r4|AICTE:1-44096665563",
     "before": "VASANTRAO NAIK MAHAVIDYALAYA AURANGABAD",
     "after": "Vasantrao Naik Mahavidyalaya Aurangabad"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p7-r5",
-    "before": "VIJENDRA KABARA COLLEGE OF SOCIAL WORK AURANGABAD",
-    "after": "Vijendra Kabara College of Social Work Aurangabad"
   },
   {
     "source_record_id": "BAMU-CSN:p7-r6|AICTE:1-44756225483",
@@ -435,29 +315,14 @@
     "after": "Vivekanand Institute of Advanced Studies in Management Science and Communication"
   },
   {
-    "source_record_id": "BAMU-CSN:p7-r8",
-    "before": "Y. B. CHAVAN COLLEGE OF PHARMACY",
-    "after": "Y. B. Chavan College of Pharmacy"
-  },
-  {
     "source_record_id": "BAMU-CSN:p7-r9",
     "before": "A. K. ANWAR KHAN ARTS, COMMERCE AND SCIENCE COLLEGE",
     "after": "A. K. Anwar Khan Arts, Commerce and Science College"
   },
   {
-    "source_record_id": "BAMU-CSN:p7-r10",
-    "before": "A.E.V.P.M PADMAPANI COLLEGE OF PHY. EDUCATION",
-    "after": "A.E.V.P. M Padmapani College of Phy. Education"
-  },
-  {
     "source_record_id": "BAMU-CSN:p7-r11",
     "before": "APEX INSTITUTE OF COMPUTER AND MANAGEMENT STUDIES",
     "after": "Apex Institute of Computer and Management Studies"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p7-r12",
-    "before": "BHARATRATNA DR A P J ABDUL KALAM COLLEGE OF ARCHITECTURE",
-    "after": "Bharatratna Dr A P J Abdul Kalam College of Architecture"
   },
   {
     "source_record_id": "BAMU-CSN:p7-r13",
@@ -468,11 +333,6 @@
     "source_record_id": "BAMU-CSN:p7-r14",
     "before": "DHANESHWARI ARTS, COMMERCE AND SCIENCE COLLEGE",
     "after": "Dhaneshwari Arts, Commerce and Science College"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p8-r1",
-    "before": "DHANESHWARI POST GRADUATE COLLEGE OF EDUCATION MED",
-    "after": "Dhaneshwari Post Graduate College of Education MED"
   },
   {
     "source_record_id": "BAMU-CSN:p8-r2",
@@ -495,6 +355,11 @@
     "after": "Kala Varishta Mahavidyalaya"
   },
   {
+    "source_record_id": "BAMU-CSN:p8-r6",
+    "before": "MATOSHRI HAUSAI ATHAWALE ARTS AND SCIENCE COLLEGE",
+    "after": "Matoshri Hausai Athawale Arts and Science College"
+  },
+  {
     "source_record_id": "BAMU-CSN:p8-r7",
     "before": "NALANDA ARTS COMMERCE & SCIENCE COLLEGE",
     "after": "Nalanda Arts Commerce & Science College"
@@ -505,9 +370,9 @@
     "after": "Padmavati College of Computer Science"
   },
   {
-    "source_record_id": "BAMU-CSN:p8-r10",
-    "before": "RAJESH BHAIYYA TOPE COLLGE OF B. PHARMACY",
-    "after": "Rajesh Bhaiyya Tope College of B. Pharmacy"
+    "source_record_id": "BAMU-CSN:p8-r9",
+    "before": "PEOPLES COLLEGE OF FORENSIC SCIENCE AND CYBER SECURITY",
+    "after": "Peoples College of Forensic Science and Cyber Security"
   },
   {
     "source_record_id": "BAMU-CSN:p8-r11",
@@ -525,11 +390,6 @@
     "after": "Sant Ravidas Shikshan Sansthas Supriya Tai Sule Management Sci College"
   },
   {
-    "source_record_id": "BAMU-CSN:p8-r14",
-    "before": "SUFA EDUCATIONAL & WELFARE SOCIETY'S DSR COLLEGE OF EDUCATION (URDU MEDIUM)",
-    "after": "Sufa Educational & Welfare Society's Dsr College of Education (urdu Medium)"
-  },
-  {
     "source_record_id": "BAMU-CSN:p9-r2",
     "before": "CHHATRAPATI SHAHU ARTS COMMERCE SCIENCE COLLEGE",
     "after": "Chhatrapati Shahu Arts Commerce Science College"
@@ -538,6 +398,11 @@
     "source_record_id": "BAMU-CSN:p9-r3",
     "before": "DAGDOJIRAO DESHMUKH ARTS COMMERCE & SCIENCE COLLEGE WALUJ AURANGABAD",
     "after": "Dagdojirao Deshmukh Arts Commerce & Science College Waluj Aurangabad"
+  },
+  {
+    "source_record_id": "BAMU-CSN:p9-r4",
+    "before": "GURUKUL ARTS, COMMERCE AND SCIENCE COLLEGE",
+    "after": "Gurukul Arts, Commerce and Science College"
   },
   {
     "source_record_id": "BAMU-CSN:p9-r5",
@@ -570,11 +435,6 @@
     "after": "Rajmata Jijau Arts, Commerce and Science College"
   },
   {
-    "source_record_id": "BAMU-CSN:p9-r11",
-    "before": "SHIKSHAKNETE SHIVAJIRAO PATIL ADHYAPAK MAHAVIDYALAY",
-    "after": "Shikshaknete Shivajirao Patil Adhyapak Mahavidyalay"
-  },
-  {
     "source_record_id": "BAMU-CSN:p9-r12|AICTE:1-44753496459",
     "before": "SHRI MUKTANAND COLLEGE GANGAPUR",
     "after": "Shri Muktanand College Gangapur"
@@ -590,14 +450,19 @@
     "after": "Arts and Science College"
   },
   {
+    "source_record_id": "BAMU-CSN:p9-r15",
+    "before": "ARTS COMMERCE AND SCIENCE COLLEGE, CHIKALTHAN",
+    "after": "Arts Commerce and Science College, Chikalthan"
+  },
+  {
     "source_record_id": "BAMU-CSN:p9-r16",
     "before": "CHITRAI MAHAVIDYALAY",
-    "after": "Chitrai Mahavidyalay"
+    "after": "Chitrai Mahavidyalaya"
   },
   {
     "source_record_id": "BAMU-CSN:p9-r17",
     "before": "CHITRAI MAHAVIDYALAY",
-    "after": "Chitrai Mahavidyalay"
+    "after": "Chitrai Mahavidyalaya"
   },
   {
     "source_record_id": "BAMU-CSN:p9-r18",
@@ -670,11 +535,6 @@
     "after": "Vpspms Sant Tukaram Mahavidyalaya"
   },
   {
-    "source_record_id": "BAMU-CSN:p10-r11",
-    "before": "A. D. COLLEGE OF EDUCATION",
-    "after": "A. D. College of Education"
-  },
-  {
     "source_record_id": "BAMU-CSN:p10-r12",
     "before": "A.D.INSTITUTE OF SCIENCE AND MANAGEMENT",
     "after": "A. D. Institute of Science and Management"
@@ -685,19 +545,9 @@
     "after": "Chishtiya College of Arts, Science & Commerce"
   },
   {
-    "source_record_id": "BAMU-CSN:p10-r14",
-    "before": "DR ZAKIR HUSSAIN COLLEGE OF EDUCATION",
-    "after": "Dr Zakir Hussain College of Education"
-  },
-  {
     "source_record_id": "BAMU-CSN:p10-r15",
     "before": "DR. ABDUL KALAM URDU ARTS SENIOR COLLEGE",
     "after": "Dr. Abdul Kalam Urdu Arts Senior College"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p10-r16",
-    "before": "JANATA SHIKSHAN PRASARAK MANDALS COLLEGE OF EDUCATION",
-    "after": "Janata Shikshan Prasarak Mandals College of Education"
   },
   {
     "source_record_id": "BAMU-CSN:p10-r17",
@@ -730,11 +580,6 @@
     "after": "Swami Vivekanand College of Computer Science"
   },
   {
-    "source_record_id": "BAMU-CSN:p11-r2",
-    "before": "TALAT B.ED.COLLEGE",
-    "after": "Talat B. Ed. College"
-  },
-  {
     "source_record_id": "BAMU-CSN:p11-r3",
     "before": "ARTS AND SCIENCE COLLEGE",
     "after": "Arts and Science College"
@@ -752,7 +597,7 @@
   {
     "source_record_id": "BAMU-CSN:p11-r6",
     "before": "GODAVARI MAHAVIDYALAY",
-    "after": "Godavari Mahavidyalay"
+    "after": "Godavari Mahavidyalaya"
   },
   {
     "source_record_id": "BAMU-CSN:p11-r7",
@@ -780,11 +625,6 @@
     "after": "Shivchhatrapati Arts College"
   },
   {
-    "source_record_id": "BAMU-CSN:p11-r12",
-    "before": "SHRI NATH COLLEGE OF EDUCATION",
-    "after": "Shri Nath College of Education"
-  },
-  {
     "source_record_id": "BAMU-CSN:p11-r13",
     "before": "TARAI ARTS AND SCIENCE COLLEGE",
     "after": "Tarai Arts and Science College"
@@ -805,6 +645,11 @@
     "after": "Rajarshi Shahu Arts Commerce and Science College Pathri"
   },
   {
+    "source_record_id": "BAMU-CSN:p11-r18",
+    "before": "SHRI GORAKSHA ARTS COMMERCE AND SCIENCE SENIOR COLLEGE",
+    "after": "Shri Goraksha Arts Commerce and Science Senior College"
+  },
+  {
     "source_record_id": "BAMU-CSN:p11-r19",
     "before": "SHRI SANT SAVTA MALI GRAMIN MAHAVIDYALAYA",
     "after": "Shri Sant Savta Mali Gramin Mahavidyalaya"
@@ -820,9 +665,19 @@
     "after": "Dr. A.P.J. Abdul Kalam Arts and Science College"
   },
   {
+    "source_record_id": "BAMU-CSN:p12-r1",
+    "before": "DR. A. P. J. ABDUL KALAM ARTS AND SCIENCE COLLEGE SAROLA",
+    "after": "Dr. A.P.J. Abdul Kalam Arts and Science College Sarola"
+  },
+  {
     "source_record_id": "BAMU-CSN:p12-r2",
     "before": "DR. A. P. J. ABDUL KALAM ARTS, COMMERCE AND SCIENCE COLLEGE, UNDANGAON",
     "after": "Dr. A.P.J. Abdul Kalam Arts, Commerce and Science College, Undangaon"
+  },
+  {
+    "source_record_id": "BAMU-CSN:p12-r3",
+    "before": "GAJANAN ARTS & SCIENCE COLLEGE",
+    "after": "Gajanan Arts & Science College"
   },
   {
     "source_record_id": "BAMU-CSN:p12-r4",
@@ -838,6 +693,11 @@
     "source_record_id": "BAMU-CSN:p12-r6",
     "before": "NATIONAL ARTS & SCIENCE COLLEGE AMBHAI",
     "after": "National Arts & Science College Ambhai"
+  },
+  {
+    "source_record_id": "BAMU-CSN:p12-r7",
+    "before": "NATIONAL ARTS AND SCIENCE COLLEGE",
+    "after": "National Arts and Science College"
   },
   {
     "source_record_id": "BAMU-CSN:p12-r8",
@@ -890,9 +750,19 @@
     "after": "National Arts & Science College Fardapur"
   },
   {
+    "source_record_id": "BAMU-CSN:p12-r18",
+    "before": "NATIONAL ARTS & SCIENCE COLLEGE PALASKHEDA",
+    "after": "National Arts & Science College Palaskheda"
+  },
+  {
     "source_record_id": "BAMU-CSN:p12-r19",
     "before": "RAJKUNWAR COLLEGE DHNWAT-FARDAPUR",
     "after": "Rajkunwar College Dhnwat-Fardapur"
+  },
+  {
+    "source_record_id": "BAMU-CSN:p12-r20",
+    "before": "RAJKUNWAR COLLEGE PIMPLA",
+    "after": "Rajkunwar College Pimpla"
   },
   {
     "source_record_id": "BAMU-CSN:p12-r21",
@@ -905,9 +775,9 @@
     "after": "Sant Dnyaneshwar Mahavidyalaya, Soegaon"
   },
   {
-    "source_record_id": "BAMU-CSN:p13-r3",
-    "before": "SHIV JYOTI SHIKSHAN PRASARAK MANDAL, DYANJYOTI COLLEGE BACHELOR OF EDUCATION",
-    "after": "Shiv Jyoti Shikshan Prasarak Mandal, Dyanjyoti College Bachelor of Education"
+    "source_record_id": "BAMU-CSN:p13-r2",
+    "before": "SENIOR ARTS COLLEGE GONDEGAON TAL SOEGAON DIST AURANGABAD",
+    "after": "Senior Arts College Gondegaon Tal Soegaon Dist Aurangabad"
   },
   {
     "source_record_id": "BAMU-CSN:p13-r4",
@@ -927,17 +797,12 @@
   {
     "source_record_id": "BAMU-CSN:p13-r7",
     "before": "MAA. BALASAHEB THAKARE VARIST MAHAVIDYALYA, MALI GHOGARGAON, TQ VAIJAPUR, DIST AURANGABAD",
-    "after": "Maa. Balasaheb Thakare Varist Mahavidyalaya, Mali Ghogargaon, Tq Vaijapur, Dist Aurangabad"
-  },
-  {
-    "source_record_id": "BAMU-CSN:p13-r8",
-    "before": "PADMAVATI B.ED. COLLEGE, AGHOOR",
-    "after": "Padmavati B. Ed. College, Aghoor"
+    "after": "Maa. Balasaheb Thakare Varishth Mahavidyalaya, Mali Ghogargaon, Tq Vaijapur, Dist Aurangabad"
   },
   {
     "source_record_id": "BAMU-CSN:p13-r9",
     "before": "SHRI CHHATRAPATI VARISHTH MAHAVIDYALAY GARAJ, TQ. VAIJAPUR, DIST AURANGABAD",
-    "after": "Shri Chhatrapati Varishth Mahavidyalay Garaj, Tq. Vaijapur, Dist Aurangabad"
+    "after": "Shri Chhatrapati Varishth Mahavidyalaya Garaj"
   },
   {
     "source_record_id": "BAMU-CSN:p13-r10",
@@ -945,9 +810,19 @@
     "after": "Swa. Narayanrao Kardak SR. College"
   },
   {
-    "source_record_id": "BAMU-CSN:p13-r11",
+    "source_record_id": "BAMU-CSN:p13-r11|AICTE:1-44768619173",
     "before": "VINAYAKRAO PATIL MAHAVIDYALAYA",
     "after": "Vinayakrao Patil Mahavidyalaya"
+  },
+  {
+    "source_record_id": "BAMU-CSN:p13-r12",
+    "before": "YASHODEEP ARTS, COMMERCE AND SCIENCE COLLEGE",
+    "after": "Yashodeep Arts, Commerce and Science College"
+  },
+  {
+    "source_record_id": "BAMU-CSN:p13-r13",
+    "before": "RAMKRUSHNA SENIOR COLLEGE",
+    "after": "Ramkrushna Senior College"
   },
   {
     "source_record_id": "BAMU-JALNA:p1-r1",
@@ -965,14 +840,9 @@
     "after": "MSS Arts, Commerce & Science College, Ambad"
   },
   {
-    "source_record_id": "BAMU-JALNA:p1-r4",
-    "before": "OMSHANTI COLLEGE OF EDUCATION",
-    "after": "Omshanti College of Education"
-  },
-  {
     "source_record_id": "BAMU-JALNA:p1-r5",
     "before": "AHILYABAI HOLKAR ARTS & SCIENCE MAHAVIDHYALAYA, KAJLA, TQ. BADNAPUR, DIST. JALNA",
-    "after": "Ahilyabai Holkar Arts & Science Mahavidhyalaya, Kajla, Tq. Badnapur, Dist. Jalna"
+    "after": "Ahilyabai Holkar Arts & Science Mahavidyalaya, Kajla"
   },
   {
     "source_record_id": "BAMU-JALNA:p1-r6",
@@ -987,12 +857,7 @@
   {
     "source_record_id": "BAMU-JALNA:p1-r8",
     "before": "DR.BHIMSING CHAVAN MAHAVIDYALAY",
-    "after": "Dr. Bhimsing Chavan Mahavidyalay"
-  },
-  {
-    "source_record_id": "BAMU-JALNA:p1-r9|AICTE:1-9512037213",
-    "before": "JAY BHAVANI INSTITUTE OF MANAGEMENT",
-    "after": "Jay Bhavani Institute of Management"
+    "after": "Dr. Bhimsing Chavan Mahavidyalaya"
   },
   {
     "source_record_id": "BAMU-JALNA:p1-r10",
@@ -1000,12 +865,7 @@
     "after": "Jyotitai Chavan Arts, Commerce and Science College"
   },
   {
-    "source_record_id": "BAMU-JALNA:p1-r11",
-    "before": "MATOSHRI RAMAI COLLEGE OF SOCIAL WORK",
-    "after": "Matoshri Ramai College of Social Work"
-  },
-  {
-    "source_record_id": "BAMU-JALNA:p1-r12",
+    "source_record_id": "BAMU-JALNA:p1-r12|AICTE:1-8816651",
     "before": "NKSPT'S INSTITUTE OF MANAGEMENT BADNAPUR",
     "after": "Nkspt's Institute of Management Badnapur"
   },
@@ -1023,11 +883,6 @@
     "source_record_id": "BAMU-JALNA:p1-r15",
     "before": "RAOSAHEB PATIL DANVE ARTS, COMMERCE AND SCIENCE COLLEGE, WAKULNI",
     "after": "Raosaheb Patil Danve Arts, Commerce and Science College, Wakulni"
-  },
-  {
-    "source_record_id": "BAMU-JALNA:p1-r16",
-    "before": "RAOSAHEB PATIL DANVE COLLEGE OF PHARMACY",
-    "after": "Raosaheb Patil Danve College of Pharmacy"
   },
   {
     "source_record_id": "BAMU-JALNA:p1-r17",
@@ -1102,7 +957,7 @@
   {
     "source_record_id": "BAMU-JALNA:p2-r2",
     "before": "SHREE KSHETRA AJUBAI PRESIDENCY SENIOR & JR. COLLEGE OF SCIENCE, ARTS & COMMERCE,(MINORITY INSTITUTION)",
-    "after": "Shree Kshetra Ajubai Presidency Senior & JR. College of Science, Arts & Commerce, (minority Institution)"
+    "after": "Shree Kshetra Ajubai Presidency Senior & JR. College of Science, Arts & Commerce"
   },
   {
     "source_record_id": "BAMU-JALNA:p2-r3",
@@ -1195,24 +1050,9 @@
     "after": "Balasaheb Thakre College"
   },
   {
-    "source_record_id": "BAMU-JALNA:p2-r21",
-    "before": "BHARAT COLLEGE OF MASS COMMUNICATION & JOURNALISM",
-    "after": "Bharat College of Mass Communication & Journalism"
-  },
-  {
-    "source_record_id": "BAMU-JALNA:p2-r22",
-    "before": "BHARAT COLLEGE OF PHYSICAL EDUCATION",
-    "after": "Bharat College of Physical Education"
-  },
-  {
     "source_record_id": "BAMU-JALNA:p2-r23",
     "before": "BHAUSAHEB DESHPANDE COLLEGE OF BIOTECHNOLOGY",
     "after": "Bhausaheb Deshpande College of Biotechnology"
-  },
-  {
-    "source_record_id": "BAMU-JALNA:p2-r24",
-    "before": "C P COLLEGE OF EDUCATION",
-    "after": "C P College of Education"
   },
   {
     "source_record_id": "BAMU-JALNA:p2-r25",
@@ -1225,11 +1065,6 @@
     "after": "Devaki Mahavidyalaya"
   },
   {
-    "source_record_id": "BAMU-JALNA:p2-r27",
-    "before": "DHARTI JANSEVA PRATISHTHANS COLLEGE OF EDUCATION",
-    "after": "Dharti Janseva Pratishthans College of Education"
-  },
-  {
     "source_record_id": "BAMU-JALNA:p3-r1",
     "before": "DR. MOHAMMED BADRUDDIN URDU SENIOR COLLEGE, JALNA",
     "after": "Dr. Mohammed Badruddin Urdu Senior College, Jalna"
@@ -1240,24 +1075,9 @@
     "after": "Dr. Shivaji Madan Institute of Management"
   },
   {
-    "source_record_id": "BAMU-JALNA:p3-r3",
-    "before": "DR. SUBHASHRAO DHAKNE LAW COLLEGE",
-    "after": "Dr. Subhashrao Dhakne Law College"
-  },
-  {
-    "source_record_id": "BAMU-JALNA:p3-r4",
-    "before": "FINE ART MAHAVIDYALAYA",
-    "after": "Fine Art Mahavidyalaya"
-  },
-  {
     "source_record_id": "BAMU-JALNA:p3-r5",
     "before": "JALNA COLLEGE OF I.T. JALNA",
     "after": "Jalna College of I. T. Jalna"
-  },
-  {
-    "source_record_id": "BAMU-JALNA:p3-r6",
-    "before": "JALNA COLLEGE OF SOCIAL WORK JALNA",
-    "after": "Jalna College of Social Work Jalna"
   },
   {
     "source_record_id": "BAMU-JALNA:p3-r7",
@@ -1267,7 +1087,7 @@
   {
     "source_record_id": "BAMU-JALNA:p3-r8",
     "before": "KAI. SUBHASHRAO DHAKNE COLLGE OF COMPUTER SCIENCE AND DATA SCIENCE, ROHANWADI,",
-    "after": "Kai. Subhashrao Dhakne College of Computer Science and Data Science, Rohanwadi,"
+    "after": "Kai. Subhashrao Dhakne College of Computer Science and Data Science, Rohanwadi"
   },
   {
     "source_record_id": "BAMU-JALNA:p3-r9",
@@ -1280,34 +1100,9 @@
     "after": "Late Santukrao Khomane College Navha"
   },
   {
-    "source_record_id": "BAMU-JALNA:p3-r11",
-    "before": "MAHATMA JYOTIBA PHULE COLLEGE OF SOCIAL WORK JALNA",
-    "after": "Mahatma Jyotiba Phule College of Social Work Jalna"
-  },
-  {
-    "source_record_id": "BAMU-JALNA:p3-r12",
-    "before": "MATSYODARI SHIKSHAN SANSTHAS COLLEGE OF EDUCATION JALNA",
-    "after": "Matsyodari Shikshan Sansthas College of Education Jalna"
-  },
-  {
-    "source_record_id": "BAMU-JALNA:p3-r13|AICTE:1-18902034",
-    "before": "MATSYODARI SHIKSHAN SANSTHA'S COLLEGE OF ENGINEERING AND TECHNOLOGY",
+    "source_record_id": "DTE:02138|BAMU-JALNA:p3-r13|AICTE:1-18902034",
+    "before": "Matsyodari Shikshan Sansatha's College of Engineering and Technology, Jalna",
     "after": "Matsyodari Shikshan Sanstha's College of Engineering and Technology"
-  },
-  {
-    "source_record_id": "BAMU-JALNA:p3-r14",
-    "before": "MATSYODARI SHIKSHAN SANSTHAS COLLEGE OF PHYSICAL EDUCATION JALNA",
-    "after": "Matsyodari Shikshan Sansthas College of Physical Education Jalna"
-  },
-  {
-    "source_record_id": "BAMU-JALNA:p3-r15",
-    "before": "MAULI COLLEGE OF LIBRARY AND INFORMATION SCIENCE",
-    "after": "Mauli College of Library and Information Science"
-  },
-  {
-    "source_record_id": "BAMU-JALNA:p3-r16",
-    "before": "MSS LAW COLLEGE JALNA",
-    "after": "MSS Law College Jalna"
   },
   {
     "source_record_id": "BAMU-JALNA:p3-r17",
@@ -1317,7 +1112,7 @@
   {
     "source_record_id": "BAMU-JALNA:p3-r18",
     "before": "R.G. BAGDIA ARTS, S.B. LAKHOTIA COMMERCE AND R. BEZONJI SCIENCE COLLEGE, PLACE- JALNA CITY (MUNICIPAL CORP. AREA), TALUKA - JALNA CITY",
-    "after": "R. G. Bagdia Arts, S. B. Lakhotia Commerce and R. Bezonji Science College, Place- Jalna City (municipal Corp. Area), Taluka - Jalna City"
+    "after": "R. G. Bagdia Arts, S. B. Lakhotia Commerce and R. Bezonji Science College"
   },
   {
     "source_record_id": "BAMU-JALNA:p3-r19",
@@ -1355,19 +1150,9 @@
     "after": "Savitribai Phule Womens College"
   },
   {
-    "source_record_id": "BAMU-JALNA:p3-r26",
-    "before": "SHRI R D BHAKT COLLEGE OF PHARMACY",
-    "after": "Shri R D Bhakt College of Pharmacy"
-  },
-  {
     "source_record_id": "BAMU-JALNA:p3-r27",
     "before": "SMT. DANKUNWAR MAHILA MAHAVIDYALAYA,JALNA",
     "after": "Smt. Dankunwar Mahila Mahavidyalaya, Jalna"
-  },
-  {
-    "source_record_id": "BAMU-JALNA:p4-r1",
-    "before": "VASNTRAO NAIK COLLEGE OF EDUCATION JALNA",
-    "after": "Vasntrao Naik College of Education Jalna"
   },
   {
     "source_record_id": "BAMU-JALNA:p4-r2",
@@ -1407,12 +1192,7 @@
   {
     "source_record_id": "BAMU-BEED:p3-r19",
     "before": "JAI BHAWANI SHIKSHAN PRASARAK MANDALS,MAHILA MAHAVIDYALAYA GEORAI TQ GEORAI DIST BEED",
-    "after": "Jai Bhawani Shikshan Prasarak Mandals, Mahila Mahavidyalaya Georai Tq Georai Dist Beed"
-  },
-  {
-    "source_record_id": "BAMU-BEED:p3-r20",
-    "before": "PUNYASHLOK AHILYABAI HOLAKAR ADHYAPAK MAHAVIDYALAY SHIVAJINAGAR GADHI",
-    "after": "Punyashlok Ahilyabai Holakar Adhyapak Mahavidyalay Shivajinagar Gadhi"
+    "after": "Mahila Mahavidyalaya Georai Tq Georai Dist Beed"
   },
   {
     "source_record_id": "BAMU-BEED:p3-r21",
@@ -1445,11 +1225,6 @@
     "after": "Kalikadevi Arts, Commerece and Scinece College"
   },
   {
-    "source_record_id": "BAMU-BEED:p5-r4",
-    "before": "LATE BHAGWANRAO KEDAR BED COLLEGE WARNI",
-    "after": "Late Bhagwanrao Kedar BED College Warni"
-  },
-  {
     "source_record_id": "BAMU-BEED:p5-r5",
     "before": "RAJIV GANDHI ARTS SCIENCE COLLEGE",
     "after": "Rajiv Gandhi Arts Science College"
@@ -1480,54 +1255,44 @@
     "after": "Deen Dayal Upadhyay Kaushal Kendra, Dr. Babasaheb Ambedkar Marathwada University, Chhatrapati Sambhajinagar"
   },
   {
-    "source_record_id": "DTE:02148",
-    "before": "Maulana Azad Education Trust's Y.B.Chavan College of Pharmacy, Aurangabad",
-    "after": "Maulana Azad Education Trust's Y. B. Chavan College of Pharmacy, Aurangabad"
+    "source_record_id": "DTE:02106",
+    "before": "Lokvikas Educational & Charitable Trust's Marathwada Institute of Management and Research, Aurangabad",
+    "after": "Lokvikas Educational & Charitable Trust's Marathwada Institute of Management and Research"
   },
   {
-    "source_record_id": "DTE:02154",
-    "before": "Shri. Dhaneshwari Manav Vikas Mandal's Dr. Vedprakash Patil Pharmacy, College, Gevrai, Aurangabad.",
-    "after": "Shri. Dhaneshwari Manav Vikas Mandal's Dr. Vedprakash Patil Pharmacy, College, Gevrai, Aurangabad"
+    "source_record_id": "DTE:02110",
+    "before": "Nirmal Krida and Samaj Prabhodhan Trust, Institute of Management, Badnapur",
+    "after": "Nirmal Krida and Samaj Prabhodhan Trust, Institute of Management"
   },
   {
-    "source_record_id": "DTE:02158",
-    "before": "Ramchandra Sanskritik Krida Mandal's R.D. Bhakt College of Pharmacy, Jalna",
-    "after": "Ramchandra Sanskritik Krida Mandal's R. D. Bhakt College of Pharmacy, Jalna"
+    "source_record_id": "DTE:02111",
+    "before": "Everest Education Society, Group of Institutions (Integrated Campus), Ohar",
+    "after": "Everest Education Society, Group of Institutions (Integrated Campus)"
   },
   {
-    "source_record_id": "DTE:02202",
-    "before": "Sayli Charitable Trust's College Of Pharmacy, Mitmita, Aurangabad.",
-    "after": "Sayli Charitable Trust's College Of Pharmacy, Mitmita, Aurangabad"
+    "source_record_id": "DTE:02112",
+    "before": "Shree Yash Pratishthan, Shreeyash College of Engineering and Technology, Aurangabad",
+    "after": "Shreeyash College of Engineering and Technology"
+  },
+  {
+    "source_record_id": "DTE:02113",
+    "before": "G. S. Mandal's Maharashtra Institute of Technology, Aurangabad",
+    "after": "G. S. Mandal's Maharashtra Institute of Technology"
+  },
+  {
+    "source_record_id": "DTE:02124",
+    "before": "Maratha Education Society's Institute of Management studies & Information Technology, Aurangabad",
+    "after": "Maratha Education Society's Institute of Management studies & Information Technology"
+  },
+  {
+    "source_record_id": "DTE:02134",
+    "before": "Peoples Education Society's College of Engineering, Aurangabad",
+    "after": "Peoples Education Society's College of Engineering"
   },
   {
     "source_record_id": "DTE:02250|AICTE:1-6223991",
     "before": "CHHATRAPATI SAMBHAJI MAHARAJ COLLEGE OF ENGINEERING",
     "after": "Chhatrapati Sambhaji Maharaj College of Engineering"
-  },
-  {
-    "source_record_id": "DTE:02514",
-    "before": "Oyster Institute of Pharmacy, Aurangabad.",
-    "after": "Oyster Institute of Pharmacy, Aurangabad"
-  },
-  {
-    "source_record_id": "DTE:02547",
-    "before": "Late Bhagirathi Yashwantrao Pathrikar College of D.Pharmacy, Pathri",
-    "after": "Late Bhagirathi Yashwantrao Pathrikar College of D. Pharmacy, Pathri"
-  },
-  {
-    "source_record_id": "DTE:02567",
-    "before": "Yashodeep Institute of Pharmacy, Pimpalgaon Pandhari, Aurangabad.",
-    "after": "Yashodeep Institute of Pharmacy, Pimpalgaon Pandhari, Aurangabad"
-  },
-  {
-    "source_record_id": "DTE:02592",
-    "before": "GAJANAN MAHARAJ COLLEGE OF PHARMACY, NIPANI, AURANGABAD",
-    "after": "Gajanan Maharaj College of Pharmacy, Nipani, Aurangabad"
-  },
-  {
-    "source_record_id": "DTE:02605",
-    "before": "JGVVS's Suyash College Of Pharmacy, Warud, Jafrabad",
-    "after": "Jgvvs's Suyash College of Pharmacy, Warud, Jafrabad"
   },
   {
     "source_record_id": "DTE:02624",
@@ -1543,16 +1308,6 @@
     "source_record_id": "DTE:02633|AICTE:1-43366092703",
     "before": "YASHODEEP KNOWLEDGE HUB",
     "after": "Yashodeep Knowledge Hub"
-  },
-  {
-    "source_record_id": "DTE:02656",
-    "before": "Jagdamba Shikshan Prasark Mandal's College of B.Pharmacy & Research Centre",
-    "after": "Jagdamba Shikshan Prasarak Mandal's College of B. Pharmacy & Research Centre"
-  },
-  {
-    "source_record_id": "DTE:02658",
-    "before": "R.G. Institute of Pharmacy, Aurala",
-    "after": "R. G. Institute of Pharmacy, Aurala"
   },
   {
     "source_record_id": "DTE:02671|AICTE:1-44295882134",
@@ -1580,7 +1335,7 @@
     "after": "Supriyatai Sule College of Management Science"
   },
   {
-    "source_record_id": "DTE:02732|AICTE:1-44487461333",
+    "source_record_id": "DTE:02732",
     "before": "DR GANGABHAU PATHRIKAR INSTITUTE OF MANAGEMENT AND COMPUTER SCIENCE",
     "after": "Dr Gangabhau Pathrikar Institute of Management and Computer Science"
   },
@@ -1590,7 +1345,7 @@
     "after": "Modern College of Computer Science and Information Technology"
   },
   {
-    "source_record_id": "DTE:02775|AICTE:1-44755727803",
+    "source_record_id": "DTE:02775",
     "before": "U.D.PATHRIKAR SCHOOL OF BUSINESS MANAGEMENT",
     "after": "U. D. Pathrikar School of Business Management"
   },
@@ -1605,34 +1360,29 @@
     "after": "Pravara Rural College of Engineering, Loni, Pravaranagar, Ahmednagar"
   },
   {
-    "source_record_id": "DTE:05185",
-    "before": "Pravara Rural Education Society's Pravara Rural College of Pharmacy,Pravararanagar",
-    "after": "Pravara Rural Education Society's Pravara Rural College of Pharmacy, Pravararanagar"
+    "source_record_id": "DTE:05160|AICTE:1-2896661",
+    "before": "Sanjivani Rural Education Society's Sanjivani College of Engineering, Kopargaon",
+    "after": "Sanjivani Rural Education Society's Sanjivani College of Engineering"
   },
   {
-    "source_record_id": "DTE:05193",
-    "before": "Mula Education Society's College of Pharmacy.Sonai",
-    "after": "Mula Education Society's College of Pharmacy. Sonai"
+    "source_record_id": "DTE:05249",
+    "before": "Trimurti Shikshan Prasarak Mandal, Trimurti Institute Of Technology, Paladhi Bk, Jalgaon",
+    "after": "Trimurti Institute Of Technology"
   },
   {
-    "source_record_id": "DTE:05197",
-    "before": "Jagdamba Education Soceity,S.N.D. College of Pharmacy Babhulgaon, Nashik",
-    "after": "Jagdamba Education Soceity, S.N.D. College of Pharmacy Babhulgaon, Nashik"
+    "source_record_id": "DTE:05263",
+    "before": "Matoshri Education Soceity, Matoshri Institute Of Technology, Dhanore, Nashik",
+    "after": "Matoshri Institute Of Technology"
   },
   {
-    "source_record_id": "DTE:05279",
-    "before": "Jagdamba Education Society's S.N.D. Institute of Pharmacy,Yeola",
-    "after": "Jagdamba Education Society's S.N.D. Institute of Pharmacy, Yeola"
+    "source_record_id": "DTE:05323|AICTE:1-6806761",
+    "before": "Sant Dnyaneshwar institute of Management and Business Administration,",
+    "after": "Sant Dnyaneshwar institute of Management and Business Administration"
   },
   {
-    "source_record_id": "DTE:05292",
-    "before": "Matoshri Education Society's M. A. B. D. Institute of Pharmaceutical Education and Research, Babhulgaon, Tal. Yeola, Dist. Nashik",
-    "after": "Matoshri Education Society's M.A.B.D. Institute of Pharmaceutical Education and Research, Babhulgaon, Tal. Yeola, Dist. Nashik"
-  },
-  {
-    "source_record_id": "DTE:05416",
-    "before": "Abasaheb Kakade College of B Pharmacy, At.Bodhegaon, Shevgaon, Ahmednagar",
-    "after": "Abasaheb Kakade College of B Pharmacy, At. Bodhegaon, Shevgaon, Ahmednagar"
+    "source_record_id": "DTE:05370|AICTE:1-474299561",
+    "before": "Kedareshwar Gramin Vikas Pratishthan, Samajbhushan Eknathrao Dhakane College, of Engineering, Shevgaon",
+    "after": "Samajbhushan Eknathrao Dhakane College of Engineering"
   },
   {
     "source_record_id": "DTE:05559",
@@ -1682,7 +1432,7 @@
   {
     "source_record_id": "AICTE:1-466056241",
     "before": "VINAYAKRAO PATIL SHIKSHAN PRASARAK MANDAL'S INSTITUTE OF ENGINEERING AND TECHNOLOGY, KANNAD",
-    "after": "Vinayakrao Patil Shikshan Prasarak Mandal's Institute of Engineering and Technology, Kannad"
+    "after": "Vinayakrao Patil Shikshan Prasarak Mandal's Institute of Engineering and Technology"
   },
   {
     "source_record_id": "AICTE:1-425567771",
@@ -1703,11 +1453,6 @@
     "source_record_id": "AICTE:1-479589481",
     "before": "DEPARTMENT OF CHEMICAL TECHNOLOGY",
     "after": "Department of Chemical Technology"
-  },
-  {
-    "source_record_id": "AICTE:1-2896661",
-    "before": "SANJIVANI RURAL EDUCATION SOCIETY`S SANJIVANI COLLEGE OF ENGINEERING",
-    "after": "Sanjivani Rural Education Society`s Sanjivani College of Engineering"
   },
   {
     "source_record_id": "AICTE:1-430159691",
@@ -1737,7 +1482,7 @@
   {
     "source_record_id": "AICTE:1-450637101",
     "before": "CHHATRAPATI SHAHU MAHARAJ SHIKSHAN SANSTHA,C.S.M.S.S COLLEGE OF POLYTECHNIC",
-    "after": "Chhatrapati Shahu Maharaj Shikshan Sanstha, C.S.M.S. S College of Polytechnic"
+    "after": "C.S.M.S. S College of Polytechnic"
   },
   {
     "source_record_id": "AICTE:1-459996711",
@@ -1747,22 +1492,12 @@
   {
     "source_record_id": "AICTE:1-502053141",
     "before": "DHARTI JNSEVA PRATISHTHN'S DIPLOMA IN ENGINEERING & TECHNOLOGY INSTITUTE (POLYTECHNIC)",
-    "after": "Dharti Jnseva Pratishthn's Diploma in Engineering & Technology Institute (polytechnic)"
-  },
-  {
-    "source_record_id": "AICTE:1-11317063841",
-    "before": "MAHATMA PHULE KRISHI VIDYAPEETH RAHURI",
-    "after": "Mahatma Phule Krishi Vidyapeeth Rahuri"
-  },
-  {
-    "source_record_id": "AICTE:1-474299561",
-    "before": "SAMAJBHUSHAN EKNATHRAO DHAKANE COLLEGE OF ENGINEERING, SHEVGAON",
-    "after": "Samajbhushan Eknathrao Dhakane College of Engineering, Shevgaon"
+    "after": "Dharti Janseva Pratishthan's Diploma in Engineering & Technology Institute (Polytechnic)"
   },
   {
     "source_record_id": "AICTE:1-475591623",
     "before": "RAMCHANDRA SANSKRITIK KRIDA MANDAL'S SHRI R.D.BHAKT POLYTECHNIC COLLEGE,JALNA",
-    "after": "Ramchandra Sanskritik Krida Mandal's Shri R. D. Bhakt Polytechnic College, Jalna"
+    "after": "Ramchandra Sanskritik Krida Mandal's Shri R. D. Bhakt Polytechnic College"
   },
   {
     "source_record_id": "AICTE:1-506482491",
@@ -1772,12 +1507,12 @@
   {
     "source_record_id": "AICTE:1-449922591",
     "before": "LATE.JULALSING MANGTU COLLEGE OF ENGINEERING {DIPLOMA}",
-    "after": "Late. Julalsing Mangtu College of Engineering {diploma}"
+    "after": "Late. Julalsing Mangtu College of Engineering (Diploma)"
   },
   {
     "source_record_id": "AICTE:1-412372851",
     "before": "SHRI BHAIRAVNATH NISARG MANDAL'S, DIPLOMA IN ENGINEERING & TECHNOLOGY(POLYTECHNIC)",
-    "after": "Shri Bhairavnath Nisarg Mandal's, Diploma in Engineering & Technology(polytechnic)"
+    "after": "Shri Bhairavnath Nisarg Mandal's, Diploma in Engineering & Technology (Polytechnic)"
   },
   {
     "source_record_id": "AICTE:1-44308589584",
@@ -1820,11 +1555,6 @@
     "after": "Shri. Bhaiyasaheb Patil Institute of Technology"
   },
   {
-    "source_record_id": "AICTE:1-8816651",
-    "before": "NKSPT'S INSTITUTE OF MANAGEMENT",
-    "after": "Nkspt's Institute of Management"
-  },
-  {
     "source_record_id": "AICTE:1-2013661",
     "before": "PRAVARA RURAL ENGINEERING COLLEGE",
     "after": "Pravara Rural Engineering College"
@@ -1843,11 +1573,6 @@
     "source_record_id": "AICTE:1-3396281",
     "before": "SND COLLEGE OF ENGINEERING & RESEARCH CENTER, BABHULGAON",
     "after": "SND College of Engineering & Research Center, Babhulgaon"
-  },
-  {
-    "source_record_id": "AICTE:1-4196391",
-    "before": "INSTITUTE OF HOTEL MANAGEMENT",
-    "after": "Institute of Hotel Management"
   },
   {
     "source_record_id": "AICTE:1-5377821",
@@ -1902,7 +1627,7 @@
   {
     "source_record_id": "AICTE:1-421292021",
     "before": "P.DR.V.V.P.INSTITUTE OF TECHONOLOGY & ENGINEERING (POLYTECHNIC), PRAVARANAGAR",
-    "after": "P. Dr. V.V.P. Institute of Technology & Engineering (polytechnic), Pravaranagar"
+    "after": "P. Dr. V.V.P. Institute of Technology & Engineering (Polytechnic), Pravaranagar"
   },
   {
     "source_record_id": "AICTE:1-497619091",
@@ -1930,9 +1655,9 @@
     "after": "Ajinkya Institute of Technology"
   },
   {
-    "source_record_id": "AICTE:1-44768619173",
-    "before": "VINAYAKRAO PATIL MAHAVIDYALAYA VAIJAPUR",
-    "after": "Vinayakrao Patil Mahavidyalaya Vaijapur"
+    "source_record_id": "AICTE:1-44755727803",
+    "before": "U.D.PATHRIKAR SCHOOL OF BUSINESS MANAGEMENT",
+    "after": "U. D. Pathrikar School of Business Management"
   },
   {
     "source_record_id": "AICTE:1-44773142633",
@@ -1975,6 +1700,11 @@
     "after": "Aasawa Brothers Business School Arts Science Commerce"
   },
   {
+    "source_record_id": "AICTE:1-44487461333",
+    "before": "DR GANGABHAU PATHRIKAR INSTITUTE OF MANAGEMENT AND COMPUTER SCIENCE",
+    "after": "Dr Gangabhau Pathrikar Institute of Management and Computer Science"
+  },
+  {
     "source_record_id": "AICTE:1-44461633944",
     "before": "MARATHA VIDYA PRASARAK SAMAJS",
     "after": "Maratha Vidya Prasarak Samajs"
@@ -1993,11 +1723,6 @@
     "source_record_id": "AICTE:1-43709619234",
     "before": "GURUKUL INSTITUTE OF TECHNOLOGY",
     "after": "Gurukul Institute of Technology"
-  },
-  {
-    "source_record_id": "AICTE:1-7854956",
-    "before": "SHREEYASH PRATISHTHAN'S, SHREEYASH COLLEGE OF ENGINEERING & TECHNOLOGY",
-    "after": "Shreeyash Pratishthan's, Shreeyash College of Engineering & Technology"
   },
   {
     "source_record_id": "AICTE:1-43751219933",
@@ -2043,6 +1768,11 @@
     "source_record_id": "AICTE:1-47418224143",
     "before": "R. B. ATTAL ART'S SCIENCE AND COMMERCE COLLEGE GEORAI",
     "after": "R. B. Attal Art's Science and Commerce College Georai"
+  },
+  {
+    "source_record_id": "AICTE:1-47421187986",
+    "before": "AJANTA MAHAVIDYALAY GHOSLA",
+    "after": "Ajanta Mahavidyalaya Ghosla"
   },
   {
     "source_record_id": "AICTE:1-47286312883",

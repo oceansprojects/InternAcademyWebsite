@@ -28,3 +28,16 @@ pnpm-debug.log*
 
 # VS Code (optional)
 .vscode/
+
+# Raw downloaded reference datasets (never commit raw dumps/PDFs)
+data/raw/
+IN.txt
+IN.zip
+admin1CodesASCII.txt
+admin2Codes.txt
+bamu_*.pdf
+bamu_*.tsv
+bamu_*.txt
+dte_*.html
+aicte_*.json
+ugc_consolidated.*

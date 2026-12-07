@@ -10,7 +10,7 @@
     "candidate_count": 1,
     "distance_to_taluka_hq_km": 59.59,
     "distance_to_aurangabad_km": 59.59,
-    "status": "needs_human_verification"
+    "status": "included_csn_district_hq"
   },
   {
     "source_record_id": "BAMU-CSN:p1-r11",
@@ -101,7 +101,7 @@
     "candidate_count": 1,
     "distance_to_taluka_hq_km": 78.88,
     "distance_to_aurangabad_km": 78.88,
-    "status": "needs_human_verification"
+    "status": "included_csn_district_hq"
   },
   {
     "source_record_id": "BAMU-CSN:p8-r9",
@@ -114,7 +114,7 @@
     "candidate_count": 1,
     "distance_to_taluka_hq_km": 59.59,
     "distance_to_aurangabad_km": 59.59,
-    "status": "needs_human_verification"
+    "status": "included_csn_district_hq"
   },
   {
     "source_record_id": "BAMU-CSN:p8-r11",
@@ -153,7 +153,7 @@
     "candidate_count": 1,
     "distance_to_taluka_hq_km": 59.52,
     "distance_to_aurangabad_km": 31.7,
-    "status": "needs_human_verification"
+    "status": "included_csn_district_hq"
   },
   {
     "source_record_id": "BAMU-CSN:p9-r7",
@@ -209,7 +209,7 @@
     ],
     "distance_to_taluka_hq_km": 7.48,
     "distance_to_aurangabad_km": 38.39,
-    "status": "needs_human_verification"
+    "status": "included_csn_district_hq"
   },
   {
     "source_record_id": "BAMU-CSN:p9-r16",
@@ -486,7 +486,7 @@
     ],
     "distance_to_taluka_hq_km": 57.45,
     "distance_to_aurangabad_km": 50.94,
-    "status": "needs_human_verification"
+    "status": "included_csn_district_hq"
   },
   {
     "source_record_id": "BAMU-CSN:p11-r18",
@@ -503,7 +503,7 @@
     ],
     "distance_to_taluka_hq_km": 57.45,
     "distance_to_aurangabad_km": 50.94,
-    "status": "needs_human_verification"
+    "status": "included_csn_district_hq"
   },
   {
     "source_record_id": "BAMU-CSN:p11-r19",
@@ -547,7 +547,7 @@
     ],
     "distance_to_taluka_hq_km": 34.65,
     "distance_to_aurangabad_km": 48.32,
-    "status": "needs_human_verification"
+    "status": "included_csn_district_hq"
   },
   {
     "source_record_id": "BAMU-CSN:p12-r2",
@@ -577,7 +577,7 @@
     ],
     "distance_to_taluka_hq_km": 13.37,
     "distance_to_aurangabad_km": 73.49,
-    "status": "needs_human_verification"
+    "status": "included_csn_district_hq"
   },
   {
     "source_record_id": "BAMU-CSN:p12-r4",
@@ -633,7 +633,7 @@
     ],
     "distance_to_taluka_hq_km": 16.67,
     "distance_to_aurangabad_km": 45.87,
-    "status": "needs_human_verification"
+    "status": "included_csn_district_hq"
   },
   {
     "source_record_id": "BAMU-CSN:p12-r9",
@@ -690,7 +690,7 @@
     ],
     "distance_to_taluka_hq_km": 55.7,
     "distance_to_aurangabad_km": 42.56,
-    "status": "needs_human_verification"
+    "status": "included_csn_district_hq"
   },
   {
     "source_record_id": "BAMU-CSN:p12-r20",
@@ -703,7 +703,7 @@
     "candidate_count": 1,
     "distance_to_taluka_hq_km": 56.29,
     "distance_to_aurangabad_km": 96.97,
-    "status": "needs_human_verification"
+    "status": "included_csn_district_hq"
   },
   {
     "source_record_id": "BAMU-CSN:p12-r21",
@@ -746,7 +746,7 @@
     ],
     "distance_to_taluka_hq_km": 3.42,
     "distance_to_aurangabad_km": 76.06,
-    "status": "needs_human_verification"
+    "status": "included_csn_district_hq"
   },
   {
     "source_record_id": "BAMU-CSN:p13-r4",
@@ -815,7 +815,7 @@
     ],
     "distance_to_taluka_hq_km": 22.52,
     "distance_to_aurangabad_km": 62.22,
-    "status": "needs_human_verification"
+    "status": "included_csn_district_hq"
   },
   {
     "source_record_id": "BAMU-CSN:p13-r13",
@@ -828,7 +828,7 @@
     "candidate_count": 1,
     "distance_to_taluka_hq_km": 74.9,
     "distance_to_aurangabad_km": 53.4,
-    "status": "needs_human_verification"
+    "status": "included_csn_district_hq"
   },
   {
     "source_record_id": "BAMU-JALNA:p1-r2",
@@ -2902,7 +2902,7 @@
     ],
     "distance_to_taluka_hq_km": 57.45,
     "distance_to_aurangabad_km": 50.94,
-    "status": "needs_human_verification"
+    "status": "included_csn_district_hq"
   },
   {
     "source_record_id": "DTE:02587",
@@ -4945,7 +4945,7 @@
     ],
     "distance_to_taluka_hq_km": 12.95,
     "distance_to_aurangabad_km": 72.55,
-    "status": "needs_human_verification"
+    "status": "included_csn_district_hq"
   },
   {
     "source_record_id": "AICTE:1-47383698013",

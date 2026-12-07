@@ -16,6 +16,15 @@ if (!fs.existsSync(dataPath)) {
 
 const rawColleges = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 
+const ALLOWED_TYPES = new Set([
+  'engineering',
+  'polytechnic',
+  'management',
+  'computer_application',
+  'arts_science_commerce',
+  'university',
+]);
+
 function validateColleges(rows) {
   const seenKeys = new Set();
   const errors = [];
@@ -39,6 +48,9 @@ function validateColleges(rows) {
     ) {
       errors.push(`Row ${i}: missing required field (${r.name || 'unnamed'})`);
       continue;
+    }
+    if (!ALLOWED_TYPES.has(r.institution_type)) {
+      errors.push(`Row ${i}: disallowed institution_type "${r.institution_type}" on ${r.name}`);
     }
     if (r.normalized_name === 'other college' || r.normalized_name === 'other') {
       errors.push(`Row ${i}: forbidden "Other College" placeholder row`);

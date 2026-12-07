@@ -12862,17 +12862,17 @@
     "state_code": "JH",
     "aliases": [
       "Cemsidpur",
+      "Cmsidpur",
       "Dzamsedpur",
       "Dzamsedpura",
-      "Dzamsedpuras",
-      "Dzamshedpur"
+      "Dzamsedpuras"
     ],
     "normalized_aliases": [
       "cemsidpur",
+      "cmsidpur",
       "dzamsedpur",
       "dzamsedpura",
-      "dzamsedpuras",
-      "dzamshedpur"
+      "dzamsedpuras"
     ],
     "source": "GeoNames India (CC-BY 4.0)",
     "source_url": "https://www.geonames.org/1269300"
@@ -48085,12 +48085,14 @@
     "aliases": [
       "Gaziabad",
       "Gaziabade",
+      "Gaziabat",
       "Gazijabad",
       "Ghazibad"
     ],
     "normalized_aliases": [
       "gaziabad",
       "gaziabade",
+      "gaziabat",
       "gazijabad",
       "ghazibad"
     ],
@@ -50944,14 +50946,14 @@
       "Banaras",
       "Kashi",
       "Banares",
-      "Kasi"
+      "Bnars"
     ],
     "normalized_aliases": [
       "benares",
       "banaras",
       "kashi",
       "banares",
-      "kasi"
+      "bnars"
     ],
     "source": "GeoNames India (CC-BY 4.0)",
     "source_url": "https://www.geonames.org/1253405"

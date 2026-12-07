@@ -1,253 +1,5 @@
 [
   {
-    "source_record_id": "BAMU-CSN:p1-r5",
-    "source_name": "COLLEGE OF MANAGEMENT AND INFORMATION TECHNOLOGY",
-    "district": "Chhatrapati Sambhajinagar",
-    "source_taluka": "Chhatrapati Sambhajinagar",
-    "place_query": "SHENDRA",
-    "matched_geonames_id": 8477349,
-    "matched_geonames_name": "Shendra",
-    "candidate_count": 1,
-    "distance_to_taluka_hq_km": 59.59,
-    "distance_to_aurangabad_km": 59.59,
-    "status": "needs_human_verification",
-    "reason": "Matched GeoNames settlement (Shendra, id=8477349) is 59.59 km from source taluka HQ (Chhatrapati Sambhajinagar), exceeding 35 km taluka consistency threshold."
-  },
-  {
-    "source_record_id": "BAMU-CSN:p8-r6",
-    "source_name": "MATOSHRI HAUSAI ATHAWALE ARTS AND SCIENCE COLLEGE",
-    "district": "Chhatrapati Sambhajinagar",
-    "source_taluka": "Chhatrapati Sambhajinagar Rural",
-    "place_query": "BALAPUR",
-    "matched_geonames_id": 10691006,
-    "matched_geonames_name": "Balapur",
-    "candidate_count": 1,
-    "distance_to_taluka_hq_km": 78.88,
-    "distance_to_aurangabad_km": 78.88,
-    "status": "needs_human_verification",
-    "reason": "Matched GeoNames settlement (Balapur, id=10691006) is 78.88 km from source taluka HQ (Chhatrapati Sambhajinagar Rural), exceeding 35 km taluka consistency threshold."
-  },
-  {
-    "source_record_id": "BAMU-CSN:p8-r9",
-    "source_name": "PEOPLES COLLEGE OF FORENSIC SCIENCE AND CYBER SECURITY",
-    "district": "Chhatrapati Sambhajinagar",
-    "source_taluka": "Chhatrapati Sambhajinagar Rural",
-    "place_query": "SHENDRA",
-    "matched_geonames_id": 8477349,
-    "matched_geonames_name": "Shendra",
-    "candidate_count": 1,
-    "distance_to_taluka_hq_km": 59.59,
-    "distance_to_aurangabad_km": 59.59,
-    "status": "needs_human_verification",
-    "reason": "Matched GeoNames settlement (Shendra, id=8477349) is 59.59 km from source taluka HQ (Chhatrapati Sambhajinagar Rural), exceeding 35 km taluka consistency threshold."
-  },
-  {
-    "source_record_id": "BAMU-CSN:p9-r4",
-    "source_name": "GURUKUL ARTS, COMMERCE AND SCIENCE COLLEGE",
-    "district": "Chhatrapati Sambhajinagar",
-    "source_taluka": "Gangapur",
-    "place_query": "RANJANGAON",
-    "matched_geonames_id": 11056028,
-    "matched_geonames_name": "Ranjangaon",
-    "candidate_count": 1,
-    "distance_to_taluka_hq_km": 59.52,
-    "distance_to_aurangabad_km": 31.7,
-    "status": "needs_human_verification",
-    "reason": "Matched GeoNames settlement (Ranjangaon, id=11056028) is 59.52 km from source taluka HQ (Gangapur), exceeding 35 km taluka consistency threshold."
-  },
-  {
-    "source_record_id": "BAMU-CSN:p9-r15",
-    "source_name": "ARTS COMMERCE AND SCIENCE COLLEGE, CHIKALTHAN",
-    "district": "Chhatrapati Sambhajinagar",
-    "source_taluka": "Kannad",
-    "place_query": "CHIKALTHAN",
-    "matched_geonames_id": 1274246,
-    "matched_geonames_name": "Chikalthan",
-    "candidate_count": 2,
-    "candidate_ids": [
-      "1274246(20.19673,75.20208)",
-      "1274247(19.87934,75.38235)"
-    ],
-    "distance_to_taluka_hq_km": 7.48,
-    "distance_to_aurangabad_km": 38.39,
-    "status": "needs_human_verification",
-    "reason": "Multiple GeoNames candidate settlements (2) match \"CHIKALTHAN\" within Chhatrapati Sambhajinagar district."
-  },
-  {
-    "source_record_id": "BAMU-CSN:p11-r17",
-    "source_name": "SHREE GORAKSHA COLLEGE OF PHARMACY AND RESEARCH CENTER",
-    "district": "Chhatrapati Sambhajinagar",
-    "source_taluka": "Phulambri",
-    "place_query": "KHAMGAON",
-    "matched_geonames_id": 10704695,
-    "matched_geonames_name": "Khamgaon",
-    "candidate_count": 2,
-    "candidate_ids": [
-      "10704695(20.14834,74.94898)",
-      "10707701(20.18411,75.49227)"
-    ],
-    "distance_to_taluka_hq_km": 57.45,
-    "distance_to_aurangabad_km": 50.94,
-    "status": "needs_human_verification",
-    "reason": "Multiple GeoNames candidate settlements (2) match \"KHAMGAON\" within Chhatrapati Sambhajinagar district."
-  },
-  {
-    "source_record_id": "BAMU-CSN:p11-r18",
-    "source_name": "SHRI GORAKSHA ARTS COMMERCE AND SCIENCE SENIOR COLLEGE",
-    "district": "Chhatrapati Sambhajinagar",
-    "source_taluka": "Phulambri",
-    "place_query": "KHAMGAON",
-    "matched_geonames_id": 10704695,
-    "matched_geonames_name": "Khamgaon",
-    "candidate_count": 2,
-    "candidate_ids": [
-      "10704695(20.14834,74.94898)",
-      "10707701(20.18411,75.49227)"
-    ],
-    "distance_to_taluka_hq_km": 57.45,
-    "distance_to_aurangabad_km": 50.94,
-    "status": "needs_human_verification",
-    "reason": "Multiple GeoNames candidate settlements (2) match \"KHAMGAON\" within Chhatrapati Sambhajinagar district."
-  },
-  {
-    "source_record_id": "BAMU-CSN:p12-r1",
-    "source_name": "DR. A. P. J. ABDUL KALAM ARTS AND SCIENCE COLLEGE SAROLA",
-    "district": "Chhatrapati Sambhajinagar",
-    "source_taluka": "Sillod",
-    "place_query": "SAROLA",
-    "matched_geonames_id": 10690955,
-    "matched_geonames_name": "Sarola",
-    "candidate_count": 3,
-    "candidate_ids": [
-      "10690955(20.30885,75.28536)",
-      "10690972(20.29414,75.40544)",
-      "10691804(20.39118,75.73269)"
-    ],
-    "distance_to_taluka_hq_km": 34.65,
-    "distance_to_aurangabad_km": 48.32,
-    "status": "needs_human_verification",
-    "reason": "Multiple GeoNames candidate settlements (3) match \"SAROLA\" within Chhatrapati Sambhajinagar district."
-  },
-  {
-    "source_record_id": "BAMU-CSN:p12-r3",
-    "source_name": "GAJANAN ARTS & SCIENCE COLLEGE",
-    "district": "Chhatrapati Sambhajinagar",
-    "source_taluka": "Sillod",
-    "place_query": "GOLEGAON",
-    "matched_geonames_id": 1271036,
-    "matched_geonames_name": "Golegaon Buzurg",
-    "candidate_count": 2,
-    "candidate_ids": [
-      "1271036(20.44243,75.70784)",
-      "10707659(20.02008,75.26909)"
-    ],
-    "distance_to_taluka_hq_km": 13.37,
-    "distance_to_aurangabad_km": 73.49,
-    "status": "needs_human_verification",
-    "reason": "Multiple GeoNames candidate settlements (2) match \"GOLEGAON\" within Chhatrapati Sambhajinagar district."
-  },
-  {
-    "source_record_id": "BAMU-CSN:p12-r7",
-    "source_name": "NATIONAL ARTS AND SCIENCE COLLEGE",
-    "district": "Chhatrapati Sambhajinagar",
-    "source_taluka": "Sillod",
-    "place_query": "ANDHARI",
-    "matched_geonames_id": 1278638,
-    "matched_geonames_name": "Andhari",
-    "candidate_count": 2,
-    "candidate_ids": [
-      "1278638(20.26624,75.48957)",
-      "11057249(20.50553,75.76099)"
-    ],
-    "distance_to_taluka_hq_km": 16.67,
-    "distance_to_aurangabad_km": 45.87,
-    "status": "needs_human_verification",
-    "reason": "Multiple GeoNames candidate settlements (2) match \"ANDHARI\" within Chhatrapati Sambhajinagar district."
-  },
-  {
-    "source_record_id": "BAMU-CSN:p12-r18",
-    "source_name": "NATIONAL ARTS & SCIENCE COLLEGE PALASKHEDA",
-    "district": "Chhatrapati Sambhajinagar",
-    "source_taluka": "Soegaon",
-    "place_query": "PALASKHEDA",
-    "matched_geonames_id": 10690818,
-    "matched_geonames_name": "Palaskheda",
-    "candidate_count": 3,
-    "candidate_ids": [
-      "10690818(20.12533,75.0318)",
-      "11033725(20.63904,75.68537)",
-      "11057318(20.55934,75.94405)"
-    ],
-    "distance_to_taluka_hq_km": 55.7,
-    "distance_to_aurangabad_km": 42.56,
-    "status": "needs_human_verification",
-    "reason": "Multiple GeoNames candidate settlements (3) match \"PALASKHEDA\" within Chhatrapati Sambhajinagar district."
-  },
-  {
-    "source_record_id": "BAMU-CSN:p12-r20",
-    "source_name": "RAJKUNWAR COLLEGE PIMPLA",
-    "district": "Chhatrapati Sambhajinagar",
-    "source_taluka": "Soegaon",
-    "place_query": "PIMPLA",
-    "matched_geonames_id": 11057291,
-    "matched_geonames_name": "Pimpla",
-    "candidate_count": 1,
-    "distance_to_taluka_hq_km": 56.29,
-    "distance_to_aurangabad_km": 96.97,
-    "status": "needs_human_verification",
-    "reason": "Matched GeoNames settlement (Pimpla, id=11057291) is 56.29 km from source taluka HQ (Soegaon), exceeding 35 km taluka consistency threshold."
-  },
-  {
-    "source_record_id": "BAMU-CSN:p13-r2",
-    "source_name": "SENIOR ARTS COLLEGE GONDEGAON TAL SOEGAON DIST AURANGABAD",
-    "district": "Chhatrapati Sambhajinagar",
-    "source_taluka": "Soegaon",
-    "place_query": "GONDEGAON",
-    "matched_geonames_id": 10690779,
-    "matched_geonames_name": "Gondegaon",
-    "candidate_count": 2,
-    "candidate_ids": [
-      "10690779(20.5616,75.34647)",
-      "10690826(20.10993,75.06982)"
-    ],
-    "distance_to_taluka_hq_km": 3.42,
-    "distance_to_aurangabad_km": 76.06,
-    "status": "needs_human_verification",
-    "reason": "Multiple GeoNames candidate settlements (2) match \"GONDEGAON\" within Chhatrapati Sambhajinagar district."
-  },
-  {
-    "source_record_id": "BAMU-CSN:p13-r12",
-    "source_name": "YASHODEEP ARTS, COMMERCE AND SCIENCE COLLEGE",
-    "district": "Chhatrapati Sambhajinagar",
-    "source_taluka": "Vaijapur",
-    "place_query": "LONI",
-    "matched_geonames_id": 1264775,
-    "matched_geonames_name": "Loni",
-    "candidate_count": 2,
-    "candidate_ids": [
-      "1264775(20.15026,74.8222)",
-      "10690880(20.15337,75.24292)"
-    ],
-    "distance_to_taluka_hq_km": 22.52,
-    "distance_to_aurangabad_km": 62.22,
-    "status": "needs_human_verification",
-    "reason": "Multiple GeoNames candidate settlements (2) match \"LONI\" within Chhatrapati Sambhajinagar district."
-  },
-  {
-    "source_record_id": "BAMU-CSN:p13-r13",
-    "source_name": "RAMKRUSHNA SENIOR COLLEGE",
-    "district": "Chhatrapati Sambhajinagar",
-    "source_taluka": "Vaijapur",
-    "place_query": "DAHEGAON",
-    "matched_geonames_id": 10690947,
-    "matched_geonames_name": "Dahegaon",
-    "candidate_count": 1,
-    "distance_to_taluka_hq_km": 74.9,
-    "distance_to_aurangabad_km": 53.4,
-    "status": "needs_human_verification",
-    "reason": "Matched GeoNames settlement (Dahegaon, id=10690947) is 74.9 km from source taluka HQ (Vaijapur), exceeding 35 km taluka consistency threshold."
-  },
-  {
     "source_record_id": "BAMU-BEED:p1-r24",
     "source_name": "JANATA ARTS COMMERCE AND SCIENCE COLLEGE DHANORA",
     "district": "Beed",
@@ -313,7 +65,6 @@
     "district": "Beed",
     "source_taluka": "Parali(Vaijnath)",
     "place_query": "PARALI V",
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Beed district from address \"PARALI V\"."
   },
   {
@@ -322,7 +73,6 @@
     "district": "Beed",
     "source_taluka": "Parali(Vaijnath)",
     "place_query": "AT BRAHMAWADI",
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Beed district from address \"AT BRAHMAWADI\"."
   },
   {
@@ -385,7 +135,6 @@
     "district": "Buldhana",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 117,
     "reason": "Could not resolve village or taluka coordinates within Buldhana district from address \"Anuradhha Nagar, Sakegaon Road, Chikhali Dist. Buldhana 444201\"."
   },
   {
@@ -394,7 +143,6 @@
     "district": "Buldhana",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 117,
     "reason": "Could not resolve village or taluka coordinates within Buldhana district from address \"Survey No 448, Yelgaon Vilage Tal & Dist. Buldhana\"."
   },
   {
@@ -410,24 +158,6 @@
     "distance_to_aurangabad_km": 164.27,
     "status": "needs_human_verification",
     "reason": "Matched GeoNames settlement (Parbhani, id=1260341) is 38.94 km from source taluka HQ (Jintur), exceeding 35 km taluka consistency threshold."
-  },
-  {
-    "source_record_id": "DTE:02586",
-    "source_name": "Shri. Goraksha College of Pharmacy & Research Centre, Khamgaon, Aurangabad",
-    "district": "Chhatrapati Sambhajinagar",
-    "source_taluka": "Phulambi",
-    "place_query": "Khamgaon",
-    "matched_geonames_id": 10704695,
-    "matched_geonames_name": "Khamgaon",
-    "candidate_count": 2,
-    "candidate_ids": [
-      "10704695(20.14834,74.94898)",
-      "10707701(20.18411,75.49227)"
-    ],
-    "distance_to_taluka_hq_km": 57.45,
-    "distance_to_aurangabad_km": 50.94,
-    "status": "needs_human_verification",
-    "reason": "Multiple GeoNames candidate settlements (2) match \"Khamgaon\" within Chhatrapati Sambhajinagar district."
   },
   {
     "source_record_id": "DTE:02638",
@@ -623,7 +353,6 @@
     "district": "Ahilyanagar",
     "source_taluka": "Sangmner",
     "place_query": "Bota",
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"Malwadi Post Bota Tal Sangmner Dist Ahmednagar\"."
   },
   {
@@ -632,7 +361,6 @@
     "district": "Ahilyanagar",
     "source_taluka": "and",
     "place_query": null,
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"Chas, Chas-Nimblak road, Taluka and District Ahmednagar\"."
   },
   {
@@ -641,7 +369,6 @@
     "district": "Ahilyanagar",
     "source_taluka": "and",
     "place_query": null,
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"Chas - Nimbalak Bypass road, Chas, Taluka and District Ahmednagar\"."
   },
   {
@@ -650,7 +377,6 @@
     "district": "Nashik",
     "source_taluka": "DIST",
     "place_query": "MHASRUL",
-    "district_hq_approx_km": 165,
     "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"AT POST MHASRUL, TAL. DIST. NASHIK\"."
   },
   {
@@ -673,7 +399,6 @@
     "district": "Ahilyanagar",
     "source_taluka": null,
     "place_query": "NARAYANDOHO",
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"SURVEY NO. 479, A/P- NARAYANDOHO, TAL, DIST- AHMEDNAGAR\"."
   },
   {
@@ -682,7 +407,6 @@
     "district": "Ahilyanagar",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"GAT NO. 190/2 , MADADGAON (TAKALI-KAJI), TAL & DIST AHMEDNAGAR.\"."
   },
   {
@@ -705,7 +429,6 @@
     "district": "Beed",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Beed district from address \"NALWANDI ROAD SERVE NO. 123 BAHIRWADI\"."
   },
   {
@@ -732,7 +455,6 @@
     "district": "Jalgaon",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 125,
     "reason": "Could not resolve village or taluka coordinates within Jalgaon district from address \"SURVEY NO. 227/2, PALDHI BK. , NEAR NORTH MAHARASHTRA UNIVERSITY, OPP. HOTEL GOVIND,\"."
   },
   {
@@ -741,7 +463,6 @@
     "district": "Nashik",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 165,
     "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"SVR. NO.155 /1A , HIRAWADI , BEHIND HYDRO DIVISION ,CANOL ROAD ,PANCHAVATI\"."
   },
   {
@@ -750,7 +471,6 @@
     "district": "Parbhani",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 165,
     "reason": "Could not resolve village or taluka coordinates within Parbhani district from address \"WASMAT ROAD\"."
   },
   {
@@ -759,7 +479,6 @@
     "district": "Jalgaon",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 125,
     "reason": "Could not resolve village or taluka coordinates within Jalgaon district from address \"SR NO. 410/01, DERABARDI, DHULE ROAD,\"."
   },
   {
@@ -768,7 +487,6 @@
     "district": "Parbhani",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 165,
     "reason": "Could not resolve village or taluka coordinates within Parbhani district from address \"VASMAT ROAD\"."
   },
   {
@@ -777,7 +495,6 @@
     "district": "Nashik",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 165,
     "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"TRIMBAK ROAD, MAHIRAVANI\"."
   },
   {
@@ -786,7 +503,6 @@
     "district": "Nashik",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 165,
     "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"DONGARE VASATIGRUH PARISAR, CANADA CORNER\"."
   },
   {
@@ -795,7 +511,6 @@
     "district": "Ahilyanagar",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"NASHIK ROAD NEAR WATER TANK\"."
   },
   {
@@ -804,7 +519,6 @@
     "district": "Jalgaon",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 125,
     "reason": "Could not resolve village or taluka coordinates within Jalgaon district from address \"PB NO - 94 BAMBHORI\"."
   },
   {
@@ -813,7 +527,6 @@
     "district": "Jalgaon",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 125,
     "reason": "Could not resolve village or taluka coordinates within Jalgaon district from address \"AURANGABAD BURHANPUR ROAD MUKTAINAGAR\"."
   },
   {
@@ -822,7 +535,6 @@
     "district": "Nashik",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 165,
     "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"NATIONAL CAMPUS, MAULANA AZAD ROAD, SARDA CIRCLE\"."
   },
   {
@@ -831,7 +543,6 @@
     "district": "Nashik",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 165,
     "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"PRIN. T. A. KULKARNI VIDYANAGAR, COLLEGE ROAD\"."
   },
   {
@@ -840,7 +551,6 @@
     "district": "Nashik",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 165,
     "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"BHUJBAL KNOWLEDGE CITY, ADGAON\"."
   },
   {
@@ -863,7 +573,6 @@
     "district": "Ahilyanagar",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"AMRUTNAGAR,\"."
   },
   {
@@ -872,7 +581,6 @@
     "district": "Ahilyanagar",
     "source_taluka": "JMAKHED",
     "place_query": null,
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"BEHIND POLICE QUARTERS, A/P. TAL. JMAKHED DIST. AHMEDNAGAR.\"."
   },
   {
@@ -881,7 +589,6 @@
     "district": "Ahilyanagar",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"VIDYANAGAR MHASANE PHATA\"."
   },
   {
@@ -890,7 +597,6 @@
     "district": "Jalna",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 57,
     "reason": "Could not resolve village or taluka coordinates within Jalna district from address \"M/S BEEJ SHEETAL RESEARCH PRIVATE LIMITED, BT-5/13-1/13-2/13-3, BIOTECHNOLOGY PARK, ADDITIONAL MIDC AREA, AURANGABAD ROAD, DIST- JALNA, MAHARASHTRA, PIN - 431 203\"."
   },
   {
@@ -899,7 +605,6 @@
     "district": "Ahilyanagar",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"A/P â SAKAT\"."
   },
   {
@@ -908,7 +613,6 @@
     "district": "Ahilyanagar",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"VIDYANAGARI, PUNE-NASHIK HIGHWAY, BOTA, ALEPHATA-NEAR PUNE.\"."
   },
   {
@@ -917,7 +621,6 @@
     "district": "Beed",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Beed district from address \"SUY. NO. 121, TARAF BOBADE\"."
   },
   {
@@ -926,7 +629,6 @@
     "district": "Nashik",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 165,
     "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"DEOLALI CAMP\"."
   },
   {
@@ -935,7 +637,6 @@
     "district": "Ahilyanagar",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"VELHALE, P.O. RAJAPUR\"."
   },
   {
@@ -944,7 +645,6 @@
     "district": "Nashik",
     "source_taluka": "DIST",
     "place_query": "MHASRUL",
-    "district_hq_approx_km": 165,
     "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"AT POST MHASRUL, TAL. DIST. NASHIK\"."
   },
   {
@@ -953,7 +653,6 @@
     "district": "Jalgaon",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 125,
     "reason": "Could not resolve village or taluka coordinates within Jalgaon district from address \"MJ COLLEGE CAMPUS, SHIVRAM NAGAR\"."
   },
   {
@@ -962,7 +661,6 @@
     "district": "Ahilyanagar",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Ahilyanagar district from address \"BHANDGAON\"."
   },
   {
@@ -971,7 +669,6 @@
     "district": "Beed",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Beed district from address \"SUNANDA NAGAR, PHULEPIMPALGAON\"."
   },
   {
@@ -980,7 +677,6 @@
     "district": "Beed",
     "source_taluka": "WADA PHATA",
     "place_query": null,
-    "district_hq_approx_km": 108,
     "reason": "Could not resolve village or taluka coordinates within Beed district from address \"TALWADA PHATA, BAGPIMPALGAON\"."
   },
   {
@@ -989,7 +685,6 @@
     "district": "Jalgaon",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 125,
     "reason": "Could not resolve village or taluka coordinates within Jalgaon district from address \"SHARDA NAGAR ,BEHIND TECHNICAL HIGH SCHOOL BHUSAVAL\"."
   },
   {
@@ -998,26 +693,7 @@
     "district": "Nashik",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 165,
     "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"PHULE NAGAR\"."
-  },
-  {
-    "source_record_id": "AICTE:1-47421187986",
-    "source_name": "AJANTA MAHAVIDYALAY GHOSLA",
-    "district": "Chhatrapati Sambhajinagar",
-    "source_taluka": "SOYGAON",
-    "place_query": "GHOSLA",
-    "matched_geonames_id": 10690789,
-    "matched_geonames_name": "Ghosla",
-    "candidate_count": 2,
-    "candidate_ids": [
-      "10690789(20.52382,75.4378)",
-      "10690801(20.51178,75.44863)"
-    ],
-    "distance_to_taluka_hq_km": 12.95,
-    "distance_to_aurangabad_km": 72.55,
-    "status": "needs_human_verification",
-    "reason": "Multiple GeoNames candidate settlements (2) match \"GHOSLA\" within Chhatrapati Sambhajinagar district."
   },
   {
     "source_record_id": "AICTE:1-435827191",
@@ -1025,7 +701,6 @@
     "district": "Nashik",
     "source_taluka": null,
     "place_query": null,
-    "district_hq_approx_km": 165,
     "reason": "Could not resolve village or taluka coordinates within Nashik district from address \"BHUJBAL KNOWLEDGE CITY GAT NO.1071 ADGAON\"."
   }
 ]
