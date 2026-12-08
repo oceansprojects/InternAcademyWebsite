@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
+import { verifyAdminSession } from "@/lib/admin-auth";
 import { getTechnologies, createTechnology } from "@/services/technology.service";
 
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ programId: string }> }
 ) {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   try {
     const { programId } = await params;
     const technologies = await getTechnologies(programId);
@@ -22,6 +26,9 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ programId: string }> }
 ) {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   try {
     const { programId } = await params;
     const body = await request.json();

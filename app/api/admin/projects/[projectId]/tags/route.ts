@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { verifyAdminSession } from "@/lib/admin-auth";
 import {
   getProjectTags,
   createProjectTag,
@@ -8,6 +9,9 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ projectId : string }> }
 ) {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   try {
     const { projectId  } = await params;
 
@@ -34,6 +38,9 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ projectId: string }> }
 ) {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   try {
     const { projectId } = await params;
     const body = await request.json();

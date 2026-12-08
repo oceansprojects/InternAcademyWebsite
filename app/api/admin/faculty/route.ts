@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
 
+import { verifyAdminSession } from "@/lib/admin-auth";
 import {
   getAllFaculty,
   createFaculty,
 } from "@/services/faculty.service";
 
 export async function GET() {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   try {
     const faculty = await getAllFaculty();
 
@@ -27,6 +31,9 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   try {
     const body = await req.json();
 

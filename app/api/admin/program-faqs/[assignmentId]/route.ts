@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import { verifyAdminSession } from "@/lib/admin-auth";
 import {
   updateAssignment,
   deleteAssignment,
@@ -13,6 +14,9 @@ export async function PATCH(
     params: Promise<{ assignmentId: string }>;
   }
 ) {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   try {
     const { assignmentId } = await params;
 
@@ -47,6 +51,9 @@ export async function DELETE(
     params: Promise<{ assignmentId: string }>;
   }
 ) {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   try {
     const { assignmentId } = await params;
 

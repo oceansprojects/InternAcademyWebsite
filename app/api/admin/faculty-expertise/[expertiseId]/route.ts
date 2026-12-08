@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import { verifyAdminSession } from "@/lib/admin-auth";
 import {
   updateFacultyExpertise,
   deleteFacultyExpertise,
@@ -9,6 +10,9 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ expertiseId: string }> }
 ) {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   try {
     const { expertiseId } = await params;
 
@@ -41,6 +45,9 @@ export async function DELETE(
   req: NextRequest,
   { params }: { params: Promise<{ expertiseId: string }> }
 ) {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   try {
     const { expertiseId } = await params;
 

@@ -46,6 +46,18 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // 3b. Protect /api/admin/** routes (never trust request headers; JWT cookie session only)
+  if (pathname.startsWith("/api/admin")) {
+    const role = (token as any)?.role;
+    if (!token || (role !== "admin" && role !== "super_admin")) {
+      return NextResponse.json(
+        { success: false, message: "Unauthorized. Admin access required." },
+        { status: 401, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+    return NextResponse.next();
+  }
+
   // 4. Protect /admin/* routes
   if (pathname.startsWith("/admin")) {
     if (!token) {
@@ -92,6 +104,7 @@ export const config = {
   matcher: [
     "/student/:path*",
     "/admin/:path*",
+    "/api/admin/:path*",
     "/company/:path*",
   ],
 };
