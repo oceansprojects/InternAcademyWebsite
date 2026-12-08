@@ -14,15 +14,15 @@ export function JobsHeroIllustration({ className }: { className?: string }) {
       className={className}
     >
       {/* Subtle pale-blue decorative circle behind briefcase */}
-      <circle cx="165" cy="112" r="88" fill="#E3EDFF" />
+      <circle cx="165" cy="112" r="88" fill="#DBEAFE" />
 
       {/* Ground oval */}
-      <ellipse cx="162" cy="186" rx="78" ry="8" fill="#D5E3FC" />
+      <ellipse cx="162" cy="186" rx="78" ry="8" fill="#BFDBFE" />
 
-      {/* 3 small accent dashes top-left of briefcase (matching reference) */}
+      {/* 3 small accent dashes top-left of briefcase */}
       <path
         d="M84 54L74 42M70 72H54M98 46L94 30"
-        stroke="#004AAD"
+        stroke="#1E40AF"
         strokeWidth="4.5"
         strokeLinecap="round"
       />
@@ -32,20 +32,20 @@ export function JobsHeroIllustration({ className }: { className?: string }) {
         {/* Handle */}
         <path
           d="M138 74V62C138 56.4772 142.477 52 148 52H176C181.523 52 186 56.4772 186 62V74"
-          stroke="#003087"
+          stroke="#1E3A8A"
           strokeWidth="9"
           strokeLinecap="round"
         />
         {/* Body */}
-        <rect x="92" y="74" width="140" height="96" rx="12" fill="#004AAD" />
-        {/* Darker top flap */}
+        <rect x="92" y="74" width="140" height="96" rx="12" fill="#1E40AF" />
+        {/* Bright Cobalt top flap */}
         <path
           d="M92 86C92 79.3726 97.3726 74 104 74H220C226.627 74 232 79.3726 232 86V114C232 120.627 226.627 126 220 126H104C97.3726 126 92 120.627 92 114V86Z"
-          fill="#1D4ED8"
+          fill="#2563EB"
         />
         {/* Clasp */}
-        <rect x="152" y="114" width="20" height="22" rx="4" fill="#E5EFFF" />
-        <rect x="157" y="120" width="10" height="10" rx="2" fill="#004AAD" />
+        <rect x="152" y="114" width="20" height="22" rx="4" fill="#EFF6FF" />
+        <rect x="157" y="120" width="10" height="10" rx="2" fill="#1E40AF" />
       </g>
     </svg>
   );
