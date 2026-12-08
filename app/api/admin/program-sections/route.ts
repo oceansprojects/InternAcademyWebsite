@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
+import { verifyAdminSession } from "@/lib/admin-auth";
 import {
   getProgramSections,
   createProgramSection,
 } from "@/services/program-section.service";
 
 export async function GET(req: Request) {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   try {
     const { searchParams } = new URL(req.url);
     const programId = searchParams.get("programId");
@@ -39,6 +43,9 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   try {
     const body = await req.json();
 

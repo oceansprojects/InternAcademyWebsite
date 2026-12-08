@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
+import { verifyAdminSession } from "@/lib/admin-auth";
 import { getOverview, updateOverview } from "@/services/overview.service";
 
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ programId: string }> }
 ) {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   try {
     const { programId } = await params;
     const overview = await getOverview(programId);
@@ -22,6 +26,9 @@ export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ programId: string }> }
 ) {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   try {
     const { programId } = await params;
     const body = await request.json();
