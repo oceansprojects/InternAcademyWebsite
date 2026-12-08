@@ -253,7 +253,12 @@ export function EnquiryForm({
         `/api/enquiry/colleges?q=${encodeURIComponent(q)}&limit=15`,
         { signal }
       );
-      const json = await res.json();
+      let json: any = null;
+      try {
+        json = await res.json();
+      } catch {
+        json = null;
+      }
       if (!res.ok || !json?.success) {
         throw new Error(json?.message || "Could not load colleges.");
       }
@@ -268,7 +273,12 @@ export function EnquiryForm({
         `/api/enquiry/cities?q=${encodeURIComponent(q)}&limit=15`,
         { signal }
       );
-      const json = await res.json();
+      let json: any = null;
+      try {
+        json = await res.json();
+      } catch {
+        json = null;
+      }
       if (!res.ok || !json?.success) {
         throw new Error(json?.message || "Could not load cities.");
       }

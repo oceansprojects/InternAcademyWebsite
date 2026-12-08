@@ -1,4 +1,9 @@
 import { sql, withPreConnectRetry } from "./db";
+import {
+  getTrustedClientIp,
+  hashIp,
+  recordMissingTrustedIp,
+} from "./enquiry-security";
 
 export const ENQUIRY_RATE_LIMITS = {
   submitPerIp: {
@@ -117,4 +122,39 @@ export async function consumeSingleUseTokenKey(
     RETURNING rate_key
   `);
   return Boolean(rows[0]?.rate_key);
+}
+
+/**
+ * Best-effort per-IP rate limit for public read-only autocomplete lookups.
+ * Enforces 429 when exceeded, but logs and falls open if IP salt env or
+ * rate-limit storage is unavailable so public college/city dropdowns never 500.
+ */
+export async function checkLookupRateLimitBestEffort(
+  headers: Headers,
+  endpoint: string
+): Promise<{ limited: true; retryAfterSeconds: number } | { limited: false }> {
+  const trustedIp = getTrustedClientIp(headers);
+  if (!trustedIp) {
+    recordMissingTrustedIp(endpoint);
+    return { limited: false };
+  }
+
+  try {
+    const ipHash = hashIp(trustedIp);
+    const rl = await checkEnquiryRateLimit(
+      `search-ip:${ipHash}`,
+      ENQUIRY_RATE_LIMITS.lookupPerIp.limit,
+      ENQUIRY_RATE_LIMITS.lookupPerIp.windowSeconds
+    );
+    if (!rl.allowed) {
+      return { limited: true, retryAfterSeconds: rl.retryAfterSeconds };
+    }
+  } catch (err) {
+    console.warn(
+      `[${endpoint}] Skipping lookup rate limit due to config/DB error:`,
+      err instanceof Error ? err.message : "unknown_error"
+    );
+  }
+
+  return { limited: false };
 }

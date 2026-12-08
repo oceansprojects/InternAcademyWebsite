@@ -149,7 +149,8 @@ export async function searchEnquiryColleges(
   const rawPrefix = `${escapeLikePrefix(rawLower)}%`;
   const normPrefix = `${escapeLikePrefix(normKey)}%`;
 
-  const rows = await withReadRetry("GET /api/enquiry/colleges", () => sql`
+  const rows = await withPreConnectRetry("GET /api/enquiry/colleges preconnect", () =>
+    withReadRetry("GET /api/enquiry/colleges", () => sql`
     WITH name_matches AS (
       SELECT
         id,
@@ -202,7 +203,8 @@ export async function searchEnquiryColleges(
     ) combined
     ORDER BY rank_score ASC, name ASC, city ASC
     LIMIT ${safeLimit}
-  `);
+  `)
+  );
 
   return rows.map((r) => ({
     id: String(r.id),
@@ -230,7 +232,8 @@ export async function searchEnquiryCities(
   const rawPrefix = `${escapeLikePrefix(rawLower)}%`;
   const normPrefix = `${escapeLikePrefix(normKey)}%`;
 
-  const rows = await withReadRetry("GET /api/enquiry/cities", () => sql`
+  const rows = await withPreConnectRetry("GET /api/enquiry/cities preconnect", () =>
+    withReadRetry("GET /api/enquiry/cities", () => sql`
     WITH name_matches AS (
       SELECT
         id,
@@ -296,7 +299,8 @@ export async function searchEnquiryCities(
       name ASC,
       state_name ASC
     LIMIT ${safeLimit}
-  `);
+  `)
+  );
 
   return rows.map((r) => ({
     id: String(r.id),

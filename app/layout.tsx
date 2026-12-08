@@ -38,7 +38,6 @@ const geistMono = Geist_Mono({
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800", "900"],
 });
 
 export const viewport: Viewport = {
