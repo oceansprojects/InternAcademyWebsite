@@ -190,11 +190,12 @@ export function SearchCombobox<T>({
         aria-invalid={Boolean(error)}
         aria-describedby={describedBy}
         onClick={() => {
-          setOpen((prev) => {
-            const next = !prev;
-            if (!next) onBlur?.();
-            return next;
-          });
+          if (open) {
+            setOpen(false);
+            onBlur?.();
+          } else {
+            setOpen(true);
+          }
         }}
         className={cn(
           "flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2 text-left text-base transition-colors outline-none md:text-sm",
