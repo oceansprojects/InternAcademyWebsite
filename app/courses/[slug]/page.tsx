@@ -24,6 +24,7 @@ import {
 } from "lucide-react"
 import SiteHeader from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
+import { normalizeSyllabusUrl } from "@/lib/syllabus"
 
 // ─── DB types ────────────────────────────────────────────────────────────────
 type Program = {
@@ -283,6 +284,7 @@ export default function CourseDetailPage() {
     : null
   const saveAmt = program.base_price - program.discounted_price
   const overviewData = parseOverview(overview?.intro_text)
+  const syllabus = normalizeSyllabusUrl(program.syllabus_url)
 
   return (
     <div className="min-h-screen lg:h-screen lg:max-h-screen bg-slate-50 text-slate-900 custom-scrollbar scroll-smooth flex flex-col overflow-hidden lg:overflow-hidden pt-[68px] sm:pt-[76px]">
@@ -352,16 +354,22 @@ export default function CourseDetailPage() {
               <span className="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2 py-0.5 rounded">{discount}</span>
             )}
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className={syllabus ? "grid grid-cols-2 gap-3" : "grid grid-cols-1 gap-3"}>
             <Link href={`/courses/${program.slug}/enroll`}>
               <button className="bg-[#004aad] text-white py-3 rounded-full text-xs font-bold w-full">
                 Enroll Now
               </button>
             </Link>
-            <a href={program.syllabus_url ?? "#"} onClick={(e) => { if (!program.syllabus_url) { e.preventDefault(); alert("Brochure download initiated successfully!") } }}
-              className="bg-white border border-slate-200 hover:border-slate-800 text-slate-700 py-3 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
-              <Download className="size-3.5" /> Syllabus
-            </a>
+            {syllabus && (
+              <a
+                href={syllabus.downloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white border border-slate-200 hover:border-slate-800 text-slate-700 py-3 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <Download className="size-3.5" /> Syllabus
+              </a>
+            )}
           </div>
         </div>
 
@@ -945,11 +953,16 @@ export default function CourseDetailPage() {
                   <ArrowRight className="size-3.5" />
                 </button>
               </Link>
-              <a href={program.syllabus_url ?? "#"}
-                onClick={(e) => { if (!program.syllabus_url) { e.preventDefault(); alert("Brochure download initiated successfully!") } }}
-                className="w-full bg-white border border-slate-200 text-slate-800 hover:border-slate-800 py-2 rounded-full text-xs font-bold transition-all duration-300 flex items-center justify-center gap-2">
-                <Download className="size-3.5" /> Download Syllabus
-              </a>
+              {syllabus && (
+                <a
+                  href={syllabus.downloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-white border border-slate-200 text-slate-800 hover:border-slate-800 py-2 rounded-full text-xs font-bold transition-all duration-300 flex items-center justify-center gap-2"
+                >
+                  <Download className="size-3.5" /> Download Syllabus
+                </a>
+              )}
             </div>
           </div>
         </aside>
