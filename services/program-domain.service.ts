@@ -30,19 +30,17 @@ export async function setProgramEnquiryDomains(
     new Set(domainKeys.filter((k) => ALLOWED_SET.has(k)))
   ).sort();
 
+  // Single-statement atomic replacement via writable CTE (works over Neon HTTP without splitting DELETE/INSERT).
   await sql`
-    DELETE FROM program_enquiry_domains
-    WHERE program_id = ${programId}::uuid
+    WITH deleted AS (
+      DELETE FROM program_enquiry_domains
+      WHERE program_id = ${programId}::uuid
+    )
+    INSERT INTO program_enquiry_domains (program_id, domain_key)
+    SELECT ${programId}::uuid, d
+    FROM UNNEST(${uniqueKeys}::text[]) AS d
+    ON CONFLICT (program_id, domain_key) DO NOTHING
   `;
-
-  if (uniqueKeys.length > 0) {
-    await sql`
-      INSERT INTO program_enquiry_domains (program_id, domain_key)
-      SELECT ${programId}::uuid, d
-      FROM UNNEST(${uniqueKeys}::text[]) AS d
-      ON CONFLICT (program_id, domain_key) DO NOTHING
-    `;
-  }
 
   return uniqueKeys;
 }

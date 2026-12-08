@@ -34,10 +34,9 @@ export async function testSyllabusUrlApi(url: string): Promise<{
   success: boolean;
   message?: string;
   data?: {
-    reachable: boolean;
-    httpStatus: number;
+    status: number;
     contentType: string | null;
-    note: string;
+    size: number | null;
   };
 }> {
   const res = await fetch("/api/admin/programs/test-syllabus", {

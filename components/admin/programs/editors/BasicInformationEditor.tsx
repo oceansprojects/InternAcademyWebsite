@@ -188,9 +188,18 @@ export default function BasicInformationEditor({ program }: Props) {
         });
         return;
       }
+      const reachable = res.data.status >= 200 && res.data.status < 400;
+      const typeLabel = res.data.contentType ? ` (${res.data.contentType.split(";")[0]})` : "";
+      const sizeLabel =
+        res.data.size !== null
+          ? `, ${res.data.size >= 1024 ? `${Math.round(res.data.size / 1024)} KB` : `${res.data.size} B`}`
+          : "";
+      const note = reachable
+        ? "Link responded cleanly. For Google Drive files, verify sharing is set to 'Anyone with the link'."
+        : `Remote server responded with HTTP ${res.data.status}.`;
       setTestResult({
-        reachable: res.data.reachable,
-        message: `HTTP ${res.data.httpStatus}${res.data.contentType ? ` (${res.data.contentType.split(";")[0]})` : ""} — ${res.data.note}`,
+        reachable,
+        message: `HTTP ${res.data.status}${typeLabel}${sizeLabel} — ${note}`,
       });
     } catch {
       setTestResult({

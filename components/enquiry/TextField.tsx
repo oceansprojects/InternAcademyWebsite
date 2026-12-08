@@ -1,0 +1,106 @@
+"use client";
+
+import * as React from "react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
+
+export interface TextFieldProps {
+  id: string;
+  name: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  onBlur?: () => void;
+  type?: React.HTMLInputTypeAttribute;
+  inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
+  autoComplete?: string;
+  placeholder?: string;
+  required?: boolean;
+  readOnly?: boolean;
+  disabled?: boolean;
+  maxLength?: number;
+  helperText?: string;
+  error?: string;
+  className?: string;
+}
+
+export function TextField({
+  id,
+  name,
+  label,
+  value,
+  onChange,
+  onBlur,
+  type = "text",
+  inputMode,
+  autoComplete,
+  placeholder,
+  required = false,
+  readOnly = false,
+  disabled = false,
+  maxLength,
+  helperText,
+  error,
+  className,
+}: TextFieldProps) {
+  const helperId = helperText ? `${id}-helper` : undefined;
+  const errorId = error ? `${id}-error` : undefined;
+  const describedBy =
+    [errorId, helperId].filter(Boolean).join(" ") || undefined;
+
+  return (
+    <div className={cn("space-y-1.5", className)}>
+      <Label
+        htmlFor={id}
+        className="text-sm font-medium text-foreground"
+      >
+        <span>{label}</span>
+        {required && (
+          <span className="text-destructive" aria-hidden="true">
+            *
+          </span>
+        )}
+      </Label>
+
+      <Input
+        id={id}
+        name={name}
+        type={type}
+        inputMode={inputMode}
+        autoComplete={autoComplete}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onBlur={onBlur}
+        placeholder={placeholder}
+        required={required}
+        readOnly={readOnly}
+        disabled={disabled}
+        maxLength={maxLength}
+        aria-invalid={Boolean(error)}
+        aria-describedby={describedBy}
+        className={cn(
+          "h-11 rounded-lg border-border bg-card px-3.5 text-base text-foreground placeholder:text-muted-foreground md:text-sm",
+          readOnly && "bg-muted/60 text-foreground/85 cursor-default",
+          error && "border-destructive focus-visible:border-destructive"
+        )}
+      />
+
+      {helperText && !error && (
+        <p id={helperId} className="text-xs text-muted-foreground">
+          {helperText}
+        </p>
+      )}
+
+      {error && (
+        <p
+          id={errorId}
+          role="alert"
+          className="text-xs font-medium text-destructive"
+        >
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}

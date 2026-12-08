@@ -199,22 +199,50 @@ async function runUnitTests() {
     assert.equal(callsNet, 2);
 
     let callsSql = 0;
-    await assert.rejects(
-      () =>
-        withReadRetry(
-          'unit-test-sql',
-          async () => {
-            callsSql++;
-            const err = new Error('duplicate key value violates unique constraint');
-            err.severity = 'ERROR';
-            err.code = '23505';
-            throw err;
-          },
-          20
-        ),
-      /duplicate key/
-    );
-    assert.equal(callsSql, 1);
+    const origError = console.error;
+    const capturedLogs = [];
+    console.error = (...args) => {
+      capturedLogs.push(args);
+    };
+    try {
+      await assert.rejects(
+        () =>
+          withReadRetry(
+            'unit-test-sql',
+            async () => {
+              callsSql++;
+              const err = new Error('duplicate key value violates unique constraint');
+              err.severity = 'ERROR';
+              err.code = '23505';
+              err.constraint = 'uk_test';
+              err.table = 'enquiries';
+              err.detail = 'Key (id)=(secret-detail) already exists.';
+              throw err;
+            },
+            20
+          ),
+        /duplicate key/
+      );
+      assert.equal(callsSql, 1);
+
+      // Real Postgres UUID cast error containing a test string must never leak message/detail in logs
+      await assert.rejects(
+        () =>
+          withReadRetry(
+            'unit-test-uuid-cast',
+            () => sql`SELECT ${'ZZ-TEST-UUID-SENTINEL-LEAK'}::uuid`,
+            20
+          )
+      );
+    } finally {
+      console.error = origError;
+    }
+    const serialized = JSON.stringify(capturedLogs);
+    assert.ok(serialized.includes('23505'), 'Expected Postgres error code 23505 in log');
+    assert.ok(serialized.includes('22P02'), 'Expected Postgres uuid-cast error code 22P02 in log');
+    assert.ok(!serialized.includes('ZZ-TEST-UUID-SENTINEL-LEAK'), 'Postgres error log must never leak offending input string');
+    assert.ok(!serialized.includes('invalid input syntax'), 'Postgres error log must never leak PG message');
+    assert.ok(!serialized.includes('secret-detail'), 'Postgres error log must never leak PG detail');
   });
 
   await check('Phone normalization (+91 and international E.164 rules)', () => {
@@ -334,6 +362,60 @@ async function runUnitTests() {
   });
 
   const { checkEnquiryRateLimit, pruneExpiredEnquiryRateLimits } = loadTsModule('lib/rate-limit.ts');
+  const formLogic = loadTsModule('lib/enquiry/form-logic.ts');
+
+  await check('Phase 5 form-logic: WhatsApp sync, conditional clears, college XOR, and token timing helpers', () => {
+    let s = formLogic.createInitialEnquiryFormState({ utmSource: 'ig', utmMedium: 'social', utmCampaign: 'winter26' });
+    assert.equal(s.whatsappSameAsPhone, true);
+    s = formLogic.setPhoneField(s, { countryCode: '+91', number: '9876543210' });
+    assert.equal(s.whatsappCountryCode, '+91');
+    assert.equal(s.whatsappNumber, '9876543210');
+
+    // Unchecking preserves copied number and enables independent editing
+    s = formLogic.toggleWhatsappSameAsPhone(s, false);
+    assert.equal(s.whatsappSameAsPhone, false);
+    assert.equal(s.whatsappNumber, '9876543210');
+    s = { ...s, whatsappNumber: '9876500000' };
+    assert.equal(s.phoneNumber, '9876543210');
+
+    // Re-checking re-syncs
+    s = formLogic.toggleWhatsappSameAsPhone(s, true);
+    assert.equal(s.whatsappNumber, '9876543210');
+
+    // Conditional interest clear
+    s = formLogic.selectInterestDomain(s, 'other');
+    s = { ...s, otherInterest: 'Embedded Systems' };
+    assert.equal(formLogic.validateSingleEnquiryField(s, 'otherInterest'), undefined);
+    s = formLogic.selectInterestDomain(s, 'python-full-stack');
+    assert.equal(s.otherInterest, '');
+
+    // College XOR switch
+    s = formLogic.selectCollege(s, { kind: 'other' });
+    s = { ...s, otherCollegeName: 'ZZ-TEST Polytechnic' };
+    s = formLogic.selectCollege(s, { kind: 'listed', id: '00000000-0000-0000-0000-000000000001', label: 'Demo, CSN' });
+    assert.equal(s.collegeMode, 'listed');
+    assert.equal(s.otherCollegeName, '');
+
+    // Education conditional clear
+    s = formLogic.selectEducationType(s, 'other');
+    s = { ...s, otherEducationType: 'PG Diploma' };
+    s = formLogic.selectEducationType(s, 'btech');
+    assert.equal(s.otherEducationType, '');
+
+    // City + read-only state
+    s = formLogic.selectCity(s, { id: '00000000-0000-0000-0000-000000000002', name: 'Pachod', state: 'Maharashtra', stateCode: 'MH' });
+    assert.equal(s.stateName, 'Maharashtra');
+
+    // Blank validation orders firstErrorKey cleanly
+    const blankCheck = formLogic.validateEnquiryForm(formLogic.createInitialEnquiryFormState());
+    assert.equal(blankCheck.ok, false);
+    assert.equal(blankCheck.firstErrorKey, 'fullName');
+
+    // Autofill delay calculation
+    const delay = formLogic.computeRemainingMinFillDelayMs({ issuedAtMs: 1000, minFillMs: 3000 }, 1500);
+    assert.equal(delay, 2700);
+    assert.equal(formLogic.isEnquiryTokenExpiringSoon({ token: 't', issuedAtMs: 0, expiresAtMs: 50000, minFillMs: 3000 }, 30000), true);
+  });
 
   await check('pruneExpiredEnquiryRateLimits removes expired rows in bounded batches while keeping active rows', async () => {
     await sql`
@@ -842,6 +924,94 @@ async function runHttpTests(hashIp, hashEmail) {
       });
       assert.equal(r9.status, 401);
       assert.equal(r9.headers.get('cache-control'), 'no-store');
+    });
+
+    await check('Phase 5 /enquiry SSR + UI-path autofill retry once + persistence verification', async () => {
+      const formLogic = loadTsModule('lib/enquiry/form-logic.ts');
+      const pageRes = await fetch(`${BASE}/enquiry`);
+      assert.equal(pageRes.status, 200);
+      const html = await pageRes.text();
+      assert.ok(html.includes('Start your tech training or internship journey.'));
+      assert.ok(html.includes('GeoNames'));
+
+      const cityRes = await fetch(`${BASE}/api/enquiry/cities?q=pach`, {
+        headers: { 'x-real-ip': '203.0.113.90' },
+      });
+      const cityJson = await cityRes.json();
+      const pachod = cityJson.data.find((c) => c.name === 'Pachod');
+      assert.ok(pachod);
+
+      let uiState = formLogic.createInitialEnquiryFormState({ utmSource: 'zz-test-ui', utmMedium: 'e2e', utmCampaign: 'phase5' });
+      uiState = { ...uiState, fullName: 'ZZ-TEST सुनील UI Candidate', email: trackEmail('zz-test-phase5-ui@test.invalid') };
+      uiState = formLogic.setPhoneField(uiState, { countryCode: '+91', number: '9876508888' });
+      uiState = { ...uiState, enquiryType: 'both', academicYear: 'fourth', consent: true };
+      uiState = formLogic.selectInterestDomain(uiState, 'python-full-stack');
+      uiState = formLogic.selectCollege(uiState, { kind: 'other' });
+      uiState = { ...uiState, otherCollegeName: 'ZZ-TEST UI Engineering College' };
+      uiState = formLogic.selectCity(uiState, pachod);
+      uiState = formLogic.selectEducationType(uiState, 'btech');
+
+      const tokenRes = await fetch(`${BASE}/api/enquiry/token`, {
+        headers: { 'x-real-ip': '203.0.113.90' },
+      });
+      assert.equal(tokenRes.status, 200);
+      const tokenJson = await tokenRes.json();
+      assert.ok(tokenJson?.data?.token);
+      const session = {
+        token: tokenJson.data.token,
+        issuedAtMs: Date.now(),
+        expiresAtMs: new Date(tokenJson.data.expiresAt).getTime(),
+        minFillMs: Number(tokenJson.data.minFillMs || 3000),
+      };
+      const jti = decodeTokenJti(session.token);
+      if (jti) usedTokenJtis.push(jti);
+      usedTestIps.push('203.0.113.90');
+
+      const clientValid = formLogic.validateEnquiryForm(uiState, session.token);
+      assert.equal(clientValid.ok, true);
+      const bodyPayload = formLogic.buildEnquirySubmissionPayload(uiState, session.token);
+
+      // Immediate fast submit triggers SUBMITTED_TOO_FAST without burning token
+      const fastAttempt = await fetch(`${BASE}/api/enquiry`, {
+        method: 'POST',
+        headers: sameOriginHeaders('203.0.113.90'),
+        body: JSON.stringify(bodyPayload),
+      });
+      assert.equal(fastAttempt.status, 400);
+      const fastJson = await fastAttempt.json();
+      assert.equal(fastJson.code, 'SUBMITTED_TOO_FAST');
+
+      // Wait remaining min-fill window and retry ONCE with SAME unburned token
+      const waitMs = formLogic.computeRemainingMinFillDelayMs(session);
+      await new Promise((r) => setTimeout(r, waitMs));
+      const retryAttempt = await fetch(`${BASE}/api/enquiry`, {
+        method: 'POST',
+        headers: sameOriginHeaders('203.0.113.90'),
+        body: JSON.stringify(bodyPayload),
+      });
+      assert.equal(retryAttempt.status, 201);
+      const retryJson = await retryAttempt.json();
+      assert.equal(retryJson.success, true);
+      assert.ok(retryJson.data?.id);
+
+      const saved = await sql`
+        SELECT full_name, state_name, whatsapp_same_as_phone, utm_source, consent_given_at
+        FROM enquiries WHERE id = ${retryJson.data.id}::uuid LIMIT 1
+      `;
+      assert.equal(saved[0].full_name, 'ZZ-TEST सुनील UI Candidate');
+      assert.equal(saved[0].state_name, 'Maharashtra');
+      assert.equal(saved[0].whatsapp_same_as_phone, true);
+      assert.equal(saved[0].utm_source, 'zz-test-ui');
+      assert.ok(saved[0].consent_given_at);
+
+      const coursePageRes = await fetch(`${BASE}/courses/python-full-stack-development`);
+      assert.equal(coursePageRes.status, 200);
+      const { normalizeSyllabusUrl: normSyl } = loadTsModule('lib/syllabus.ts');
+      assert.equal(normSyl('#'), null);
+      const progRes = await fetch(`${BASE}/api/programs`);
+      const progJson = await progRes.json();
+      assert.ok(Array.isArray(progJson.data) && progJson.data.length === 3);
+      assert.equal(progJson.data.every((p) => normSyl(p.syllabus_url) === null), true);
     });
   } finally {
     if (serverProc?.pid) {

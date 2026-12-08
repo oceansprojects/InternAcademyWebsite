@@ -85,6 +85,19 @@ function isAllowedTargetHost(urlStr: string): boolean {
   }
 }
 
+function parseResponseSize(headers: Headers): number | null {
+  const contentRange = headers.get("content-range");
+  if (contentRange) {
+    const match = contentRange.match(/\/(\d+)\s*$/);
+    if (match) return Number(match[1]);
+  }
+  const contentLength = headers.get("content-length");
+  if (contentLength && /^\d+$/.test(contentLength.trim())) {
+    return Number(contentLength.trim());
+  }
+  return null;
+}
+
 export async function POST(req: Request) {
   const authCheck = await verifyAdminSession();
   if (!authCheck.authorized) {
@@ -164,10 +177,9 @@ export async function POST(req: Request) {
               {
                 success: true,
                 data: {
-                  reachable: false,
-                  httpStatus: res.status,
+                  status: res.status,
                   contentType: res.headers.get("content-type"),
-                  note: "Redirect missing location header.",
+                  size: parseResponseSize(res.headers),
                 },
               },
               { status: 200, headers: NO_STORE_HEADERS }
@@ -178,17 +190,13 @@ export async function POST(req: Request) {
           continue;
         }
 
-        const reachable = res.status >= 200 && res.status < 400;
         return NextResponse.json(
           {
             success: true,
             data: {
-              reachable,
-              httpStatus: res.status,
+              status: res.status,
               contentType: res.headers.get("content-type"),
-              note: reachable
-                ? "Link responded cleanly. For Google Drive files, verify sharing is set to 'Anyone with the link'."
-                : `Remote server responded with HTTP ${res.status}.`,
+              size: parseResponseSize(res.headers),
             },
           },
           { status: 200, headers: NO_STORE_HEADERS }
@@ -197,15 +205,10 @@ export async function POST(req: Request) {
 
       return NextResponse.json(
         {
-          success: true,
-          data: {
-            reachable: false,
-            httpStatus: 310,
-            contentType: null,
-            note: "Too many redirects while testing link.",
-          },
+          success: false,
+          message: "Too many redirects while testing link.",
         },
-        { status: 200, headers: NO_STORE_HEADERS }
+        { status: 400, headers: NO_STORE_HEADERS }
       );
     } finally {
       clearTimeout(timer);

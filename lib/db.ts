@@ -15,17 +15,27 @@ const TRANSIENT_NET_CODES = new Set([
 ]);
 
 export interface SafeDbCauseInfo {
-  message: string;
+  message?: string;
   code?: string;
+  constraint?: string;
+  table?: string;
   errno?: number | string;
   hostname?: string;
 }
 
 /**
- * Extract safe non-secret diagnostic details (never logs connection strings or PII).
+ * Extract safe non-secret diagnostic details (never logs connection strings, PII,
+ * or Postgres error messages/details which may echo offending values).
  */
 export function extractDbErrorCause(error: unknown): SafeDbCauseInfo {
   const err = error as Record<string, any> | undefined;
+  if (err?.severity) {
+    return {
+      code: typeof err.code === "string" ? err.code : undefined,
+      constraint: typeof err.constraint === "string" ? err.constraint : undefined,
+      table: typeof err.table === "string" ? err.table : undefined,
+    };
+  }
   const srcErr = err?.sourceError as Record<string, any> | undefined;
   const cause = (err?.cause || srcErr?.cause) as Record<string, any> | undefined;
   return {
@@ -49,7 +59,10 @@ export function isTransientNetworkError(error: unknown): boolean {
   if (info.code && TRANSIENT_NET_CODES.has(info.code)) return true;
 
   const srcMsg = String(err.sourceError?.message || "");
-  if (/fetch failed|ECONNRESET|ETIMEDOUT|ENOTFOUND/i.test(info.message) || /fetch failed/i.test(srcMsg)) {
+  if (
+    (info.message && /fetch failed|ECONNRESET|ETIMEDOUT|ENOTFOUND/i.test(info.message)) ||
+    /fetch failed/i.test(srcMsg)
+  ) {
     return true;
   }
   return false;
