@@ -17,6 +17,7 @@ const groups = [
       // { name: "About Us", href: "#" },
       { name: "How It Works", href: "/#how" },
       { name: "Success Stories", href: "/#stories" },
+      { name: "Enquiry", href: "/enquiry" },
       { name: "Contact", href: "#contact" },
     ],
   },
