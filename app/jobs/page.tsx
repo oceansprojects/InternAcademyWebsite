@@ -167,30 +167,31 @@ export default function JobsListingPage() {
             {loading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                 {[1, 2, 3, 4, 5, 6].map((idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] p-6 animate-pulse flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="h-5 bg-[#D1FAE5]/70 rounded-full w-24" />
-                      <div className="mt-3.5 h-3 bg-[#E2E8F0] rounded w-1/3" />
-                      <div className="mt-2 h-5 bg-[#CBD5E1]/70 rounded w-3/4" />
-                      <div className="mt-4 h-2.5 bg-[#E2E8F0] rounded w-24" />
-                      <div className="mt-2 space-y-2">
-                        <div className="h-3 bg-[#F1F5F9] rounded w-full" />
-                        <div className="h-3 bg-[#F1F5F9] rounded w-11/12" />
-                        <div className="h-3 bg-[#F1F5F9] rounded w-3/4" />
+                  <div key={idx} className="h-full pt-8">
+                    <div className="relative rounded-xl rounded-tl-none bg-[#FFFFFF] border border-[#E2E8F0] p-6 animate-pulse flex flex-col justify-between">
+                      <div className="absolute bottom-full left-[-1px] rounded-t-[14px] border border-b-0 border-[#E2E8F0] bg-[#FFFFFF] px-2.5 pt-[7px] pb-[5px] after:pointer-events-none after:content-[''] after:absolute after:inset-x-[1px] after:-bottom-[2px] after:h-[3px] after:bg-[#FFFFFF]">
+                        <div className="h-5 bg-[#D1FAE5]/70 rounded-full w-20" />
                       </div>
-                      <div className="mt-4 h-2.5 bg-[#E2E8F0] rounded w-20" />
-                      <div className="mt-2 flex gap-1.5">
-                        <div className="h-6 bg-[#F8F8F4] border border-[#E2E8F0] rounded-md w-14" />
-                        <div className="h-6 bg-[#F8F8F4] border border-[#E2E8F0] rounded-md w-16" />
-                        <div className="h-6 bg-[#F8F8F4] border border-[#E2E8F0] rounded-md w-14" />
+                      <div>
+                        <div className="h-3 bg-[#E2E8F0] rounded w-1/3" />
+                        <div className="mt-2 h-5 bg-[#CBD5E1]/70 rounded w-3/4" />
+                        <div className="mt-4 h-2.5 bg-[#E2E8F0] rounded w-24" />
+                        <div className="mt-2 space-y-2">
+                          <div className="h-3 bg-[#F1F5F9] rounded w-full" />
+                          <div className="h-3 bg-[#F1F5F9] rounded w-11/12" />
+                          <div className="h-3 bg-[#F1F5F9] rounded w-3/4" />
+                        </div>
+                        <div className="mt-4 h-2.5 bg-[#E2E8F0] rounded w-20" />
+                        <div className="mt-2 flex gap-1.5">
+                          <div className="h-6 bg-[#F8F8F4] border border-[#E2E8F0] rounded-md w-14" />
+                          <div className="h-6 bg-[#F8F8F4] border border-[#E2E8F0] rounded-md w-16" />
+                          <div className="h-6 bg-[#F8F8F4] border border-[#E2E8F0] rounded-md w-14" />
+                        </div>
                       </div>
-                    </div>
-                    <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex justify-between">
-                      <div className="h-3 bg-[#F1F5F9] rounded w-1/2" />
-                      <div className="h-3 bg-[#DBEAFE] rounded w-20" />
+                      <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex justify-between">
+                        <div className="h-3 bg-[#F1F5F9] rounded w-1/2" />
+                        <div className="h-3 bg-[#DBEAFE] rounded w-20" />
+                      </div>
                     </div>
                   </div>
                 ))}

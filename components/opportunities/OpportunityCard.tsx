@@ -135,93 +135,97 @@ export default function OpportunityCard({ opportunity }: OpportunityCardProps) {
       : null;
 
   return (
-    <article className="group flex h-full flex-col justify-between rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 transition-colors hover:border-[#CBD5E1]">
-      <div>
-        {/* Top Employment Type Badge */}
-        <div>
+    <div className="h-full pt-8">
+      <article className="relative group flex h-full flex-col justify-between rounded-xl rounded-tl-none border border-[#E2E8F0] bg-[#FFFFFF] p-6 transition-colors hover:border-[#CBD5E1]">
+        {/* Top-left layered folder tab with white surface merging seamlessly into card top border */}
+        <div
+          className="absolute bottom-full left-[-1px] z-10 inline-flex items-center rounded-t-[14px] border border-b-0 border-[#E2E8F0] bg-[#FFFFFF] px-2.5 pt-[7px] pb-[5px] transition-colors group-hover:border-[#CBD5E1] after:pointer-events-none after:content-[''] after:absolute after:inset-x-[1px] after:-bottom-[2px] after:h-[3px] after:bg-[#FFFFFF]"
+        >
           <span
-            className={`inline-block rounded-full px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-wider leading-none ${badge.bg} ${badge.text}`}
+            className={`inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-wider leading-none ${badge.bg} ${badge.text}`}
           >
             {badge.label}
           </span>
         </div>
 
-        {/* Company Name + Job Title */}
-        <div className="mt-3.5">
-          <p className="font-inter text-xs font-semibold uppercase tracking-wider text-[#64748B] truncate">
-            {companyName}
-          </p>
+        <div>
+          {/* Company Name + Job Title */}
+          <div>
+            <p className="font-inter text-xs font-semibold uppercase tracking-wider text-[#64748B] truncate">
+              {companyName}
+            </p>
 
-          <h3 className="mt-1 font-sans text-lg font-bold leading-snug text-[#172554] line-clamp-2 group-hover:text-[#1769D2] transition-colors">
-            {opportunity.title}
-          </h3>
-        </div>
+            <h3 className="mt-1 font-sans text-lg font-bold leading-snug text-[#172554] line-clamp-2 group-hover:text-[#1769D2] transition-colors">
+              {opportunity.title}
+            </h3>
+          </div>
 
-        {/* Role Overview */}
-        <div className="mt-4">
-          <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-            ROLE OVERVIEW
-          </p>
-          <p
-            className={`mt-1.5 font-inter text-[13.5px] leading-relaxed line-clamp-3 ${
-              summary.isFallback ? "text-[#64748B]" : "text-[#334155]"
-            }`}
-          >
-            {summary.text}
-          </p>
-        </div>
-
-        {/* Key Skills (rendered only when employer specified tech_stack) */}
-        {skills.length > 0 && (
+          {/* Role Overview */}
           <div className="mt-4">
             <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-              KEY SKILLS
+              ROLE OVERVIEW
             </p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="inline-flex items-center rounded-md border border-[#E2E8F0] bg-[#F8F8F4] px-2.5 py-1 font-inter text-xs font-medium text-[#172554]"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
+            <p
+              className={`mt-1.5 font-inter text-[13.5px] leading-relaxed line-clamp-3 ${
+                summary.isFallback ? "text-[#64748B]" : "text-[#334155]"
+              }`}
+            >
+              {summary.text}
+            </p>
           </div>
-        )}
-      </div>
 
-      {/* Bottom Divider + Metadata Left + View Details Right */}
-      <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex flex-nowrap items-center justify-between gap-2">
-        <div className="flex min-w-0 flex-1 items-center gap-x-2.5 overflow-hidden font-inter text-xs text-[#475569]">
-          <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap">
-            <MapPin className="size-3.5 shrink-0 text-[#64748B]" aria-hidden="true" />
-            <span>{workModeLabel}</span>
-          </span>
-
-          {experienceLabel && (
-            <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap">
-              <Clock className="size-3.5 shrink-0 text-[#64748B]" aria-hidden="true" />
-              <span>{experienceLabel}</span>
-            </span>
-          )}
-
-          {openingsLabel && (
-            <span className="inline-flex min-w-0 items-center gap-1 whitespace-nowrap">
-              <Users className="size-3.5 shrink-0 text-[#64748B]" aria-hidden="true" />
-              <span className="truncate">{openingsLabel}</span>
-            </span>
+          {/* Key Skills (rendered only when employer specified tech_stack) */}
+          {skills.length > 0 && (
+            <div className="mt-4">
+              <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+                KEY SKILLS
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="inline-flex items-center rounded-md border border-[#E2E8F0] bg-[#F8F8F4] px-2.5 py-1 font-inter text-xs font-medium text-[#172554]"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
           )}
         </div>
 
-        <Link
-          href={`/jobs/${opportunity.id}`}
-          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-sans text-xs font-bold text-[#1769D2] hover:text-[#1557B0] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769D2]/30 rounded"
-        >
-          <span>View Details</span>
-          <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-        </Link>
-      </div>
-    </article>
+        {/* Bottom Divider + Metadata Left + View Details Right */}
+        <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex flex-nowrap items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-1 items-center gap-x-2.5 overflow-hidden font-inter text-xs text-[#475569]">
+            <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap">
+              <MapPin className="size-3.5 shrink-0 text-[#64748B]" aria-hidden="true" />
+              <span>{workModeLabel}</span>
+            </span>
+
+            {experienceLabel && (
+              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap">
+                <Clock className="size-3.5 shrink-0 text-[#64748B]" aria-hidden="true" />
+                <span>{experienceLabel}</span>
+              </span>
+            )}
+
+            {openingsLabel && (
+              <span className="inline-flex min-w-0 items-center gap-1 whitespace-nowrap">
+                <Users className="size-3.5 shrink-0 text-[#64748B]" aria-hidden="true" />
+                <span className="truncate">{openingsLabel}</span>
+              </span>
+            )}
+          </div>
+
+          <Link
+            href={`/jobs/${opportunity.id}`}
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-sans text-xs font-bold text-[#1769D2] hover:text-[#1557B0] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769D2]/30 rounded"
+          >
+            <span>View Details</span>
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </Link>
+        </div>
+      </article>
+    </div>
   );
 }
