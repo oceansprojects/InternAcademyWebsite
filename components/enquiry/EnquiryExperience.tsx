@@ -56,14 +56,16 @@ export function EnquiryExperience() {
           </ul>
 
           {/* Dev-only placeholder container reserved for Phase 6 visual assets */}
-          <div
-            data-testid="hero-placeholder"
-            className="hidden rounded-lg border border-dashed border-border bg-muted/40 p-6 text-center lg:block"
-          >
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              Visual asset scheduled in Phase 6
-            </p>
-          </div>
+          {process.env.NODE_ENV !== "production" && (
+            <div
+              data-testid="hero-placeholder"
+              className="hidden rounded-lg border border-dashed border-border bg-muted/40 p-6 text-center lg:block"
+            >
+              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                Dev placeholder — visual asset scheduled in Phase 6
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Right Column: Primary Enquiry Form */}

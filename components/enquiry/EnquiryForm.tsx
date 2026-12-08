@@ -875,14 +875,14 @@ export function EnquiryForm({
         <SubmitButton loading={submitting} />
 
         <p className="text-xs leading-relaxed text-muted-foreground">
-          Privacy notice: InternAcademy retains enquiry details for up to 12 months after your last contact for admissions and student support, then deletes or anonymises them. To update or erase your record earlier, write to{" "}
+          Privacy notice: We keep your details only as long as needed for admissions and student support. Contact{" "}
           <a
             href={`mailto:${ENQUIRY_PRIVACY_CONTACT_EMAIL}`}
             className="font-medium text-foreground underline underline-offset-2 hover:text-primary"
           >
             {ENQUIRY_PRIVACY_CONTACT_EMAIL}
-          </a>
-          .
+          </a>{" "}
+          with any privacy questions.
         </p>
       </div>
     </form>
