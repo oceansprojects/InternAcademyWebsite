@@ -56,7 +56,8 @@ function normalizeLookupQuery(raw: string): string {
 export async function getPublishedEnquiryCourses(): Promise<
   PublicEnquiryCourse[]
 > {
-  const rows = await withReadRetry("GET /api/enquiry/courses", () => sql`
+  const rows = await withPreConnectRetry("GET /api/enquiry/courses preconnect", () =>
+    withReadRetry("GET /api/enquiry/courses", () => sql`
     SELECT
       p.id,
       p.slug,
@@ -96,7 +97,8 @@ export async function getPublishedEnquiryCourses(): Promise<
     FROM programs p
     WHERE p.is_published = TRUE
     ORDER BY p.is_popular DESC, p.created_at ASC
-  `);
+  `)
+  );
 
   return rows.map((row) => ({
     id: String(row.id),

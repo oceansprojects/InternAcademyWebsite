@@ -299,6 +299,121 @@ async function runUnitTests() {
     assert.equal(callsPg, 1);
   });
 
+  await check('prioritizeEnquiryCourses handles Cases 1-5, domain matching, and no_exact_match cleanly', () => {
+    const { prioritizeEnquiryCourses } = loadTsModule('lib/enquiry/course-prioritization.ts');
+    const mockCourses = [
+      {
+        id: '1',
+        slug: 'python-full-stack-development',
+        title: 'Python Full Stack Development',
+        subtitle: null,
+        description: 'Python course',
+        category: 'Engineering',
+        duration_weeks: 16,
+        batch_mode: 'offline',
+        location: null,
+        cohort_start: null,
+        card_image_url: null,
+        is_popular: true,
+        technologies: [{ label: 'Python', icon_url: null }],
+        domain_keys: ['python-full-stack'],
+        syllabus: {
+          viewUrl: 'https://drive.google.com/file/d/abc1234567890/preview',
+          downloadUrl: 'https://drive.google.com/uc?export=download&id=abc1234567890',
+        },
+      },
+      {
+        id: '2',
+        slug: 'data-analyst',
+        title: 'Data Analyst',
+        subtitle: null,
+        description: 'Data Analyst course',
+        category: 'Data',
+        duration_weeks: 12,
+        batch_mode: 'offline',
+        location: null,
+        cohort_start: null,
+        card_image_url: null,
+        is_popular: true,
+        technologies: [{ label: 'SQL', icon_url: null }],
+        domain_keys: [],
+        syllabus: null,
+      },
+      {
+        id: '3',
+        slug: 'data-engineering',
+        title: 'Data Engineering',
+        subtitle: null,
+        description: 'Data Engineering course',
+        category: 'Data',
+        duration_weeks: 14,
+        batch_mode: 'offline',
+        location: null,
+        cohort_start: null,
+        card_image_url: null,
+        is_popular: false,
+        technologies: [{ label: 'Spark', icon_url: null }],
+        domain_keys: ['data-engineering'],
+        syllabus: null,
+      },
+      {
+        id: '4',
+        slug: 'applied-ai-ml-cohort',
+        title: 'Applied Machine Learning',
+        subtitle: null,
+        description: 'ML cohort',
+        category: 'AI/ML',
+        duration_weeks: 12,
+        batch_mode: 'hybrid',
+        location: null,
+        cohort_start: null,
+        card_image_url: null,
+        is_popular: false,
+        technologies: [{ label: 'PyTorch', icon_url: null }],
+        domain_keys: [],
+        syllabus: null,
+      },
+    ];
+
+    // Case 1: training + data-engineering moves Data Engineering to index 0, leaves all 4 visible
+    const c1 = prioritizeEnquiryCourses(mockCourses, 'training', 'data-engineering');
+    assert.equal(c1.mode, 'prioritized');
+    assert.equal(c1.recommendedCount, 1);
+    assert.equal(c1.orderedCourses.length, 4);
+    assert.equal(c1.orderedCourses[0].course.slug, 'data-engineering');
+    assert.equal(c1.orderedCourses[0].recommended, true);
+    assert.equal(c1.orderedCourses[1].recommended, false);
+
+    // Case 2: both + ai-ml uses structured fallback when domain_keys is empty
+    const c2 = prioritizeEnquiryCourses(mockCourses, 'both', 'ai-ml');
+    assert.equal(c2.mode, 'prioritized');
+    assert.equal(c2.orderedCourses[0].course.slug, 'applied-ai-ml-cohort');
+    assert.equal(c2.orderedCourses[0].recommended, true);
+
+    // Case 3: internship -> no training prioritization
+    const c3 = prioritizeEnquiryCourses(mockCourses, 'internship', 'python-full-stack');
+    assert.equal(c3.mode, 'internship_browse');
+    assert.equal(c3.recommendedCount, 0);
+    assert.ok(c3.orderedCourses.every((x) => !x.recommended));
+
+    // Case 4: exploring -> neutral
+    const c4 = prioritizeEnquiryCourses(mockCourses, 'exploring', 'python-full-stack');
+    assert.equal(c4.mode, 'neutral');
+    assert.equal(c4.recommendedCount, 0);
+
+    // Case 5: not-sure / other -> neutral
+    const c5a = prioritizeEnquiryCourses(mockCourses, 'training', 'not-sure');
+    const c5b = prioritizeEnquiryCourses(mockCourses, 'training', 'other');
+    assert.equal(c5a.mode, 'neutral');
+    assert.equal(c5b.mode, 'neutral');
+
+    // No exact match: data-science must NOT false-match data-analyst
+    const noMatch = prioritizeEnquiryCourses(mockCourses, 'training', 'data-science');
+    assert.equal(noMatch.mode, 'no_exact_match');
+    assert.equal(noMatch.recommendedCount, 0);
+    assert.equal(noMatch.orderedCourses.length, 4);
+  });
+
   await check('Phone normalization (+91 and international E.164 rules)', () => {
     const r1 = normalizePhone('+91', '98765-43210');
     assert.equal(r1.ok, true);

@@ -3,6 +3,7 @@
 import * as React from "react";
 import type { EnquiryType, InterestDomain } from "@/constants/enquiry";
 import { EnquiryForm } from "./EnquiryForm";
+import { EnquiryCourseDiscovery } from "./EnquiryCourseDiscovery";
 
 export function EnquiryExperience() {
   const [selectedEnquiryType, setSelectedEnquiryType] = React.useState<
@@ -77,16 +78,11 @@ export function EnquiryExperience() {
         </div>
       </section>
 
-      {/* Course discovery slot prepared for Phase 7 */}
-      <section
-        id="enquiry-course-discovery"
-        aria-label="Course Recommendations"
-        className="mt-14 border-t border-border pt-10"
-      >
-        <p className="text-xs text-muted-foreground">
-          Program recommendations update dynamically here once Phase 7 course discovery is connected.
-        </p>
-      </section>
+      {/* Dynamic Published Course Catalog & Live Preference Prioritization */}
+      <EnquiryCourseDiscovery
+        enquiryType={selectedEnquiryType}
+        interestDomain={selectedInterestDomain}
+      />
 
       {/* Small footer attribution per spec (not under city combobox) */}
       <div className="mt-8 border-t border-border pt-4 text-xs text-muted-foreground">
