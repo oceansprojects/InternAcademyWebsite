@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import {
   Plus_Jakarta_Sans,
+  Inter,
   Space_Grotesk,
   Geist_Mono,
   Montserrat,
@@ -16,6 +17,11 @@ import { getAppUrl } from "@/lib/env";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
+  subsets: ["latin"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -115,7 +121,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`light ${jakarta.variable} ${spaceGrotesk.variable} ${geistMono.variable} ${montserrat.variable} bg-background`}
+      className={`light ${jakarta.variable} ${inter.variable} ${spaceGrotesk.variable} ${geistMono.variable} ${montserrat.variable} bg-background`}
     >
       <head>
         <link rel="icon" href="/images/logo-des.png" sizes="any" />

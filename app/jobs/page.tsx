@@ -56,27 +56,27 @@ export default function JobsListingPage() {
   }, [selectedType, selectedWorkMode, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] text-[#0F172A] flex flex-col">
+    <div className="min-h-screen bg-[#F8F8F4] text-[#172554] font-inter flex flex-col">
       <SiteHeader />
 
       <main className="flex-1 pt-[68px] sm:pt-[76px]">
-        {/* Hero Section: Stitch Slate & Cobalt Surface (#EFF6FF) */}
-        <section className="relative overflow-hidden bg-[#EFF6FF] border-b border-[#CBD5E1]/80 py-[10px]">
+        {/* Hero Section: Pale-Blue Surface pairing Deep Navy (#172554) & Primary Blue (#1769D2) */}
+        <section className="relative overflow-hidden bg-[#EFF4FF] border-b border-[#E2E8F0] py-[10px]">
           {/* Subtle decorative pale-blue curved backdrop shape on right */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-14 -top-10 h-40 w-44 sm:-right-20 sm:h-48 sm:w-64 md:-right-24 md:-top-12 md:h-56 md:w-80 rounded-full bg-[#DBEAFE]/80"
+            className="pointer-events-none absolute -right-14 -top-10 h-40 w-44 sm:-right-20 sm:h-48 sm:w-64 md:-right-24 md:-top-12 md:h-56 md:w-80 rounded-full bg-[#DBEAFE]/75"
           />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="flex items-center justify-between gap-3 sm:gap-5 md:grid md:grid-cols-12 md:items-center md:gap-4">
               <div className="flex-1 min-w-0 md:col-span-8 text-left">
-                <h1 className="font-montserrat text-[1.375rem] leading-[1.2] sm:text-3xl lg:text-[2.25rem] font-extrabold text-[#0F172A] tracking-tight">
+                <h1 className="font-sans text-[1.375rem] leading-[1.2] sm:text-3xl lg:text-[2.25rem] font-extrabold text-[#172554] tracking-tight">
                   Explore{" "}
-                  <span className="text-[#1E40AF]">Opportunities</span>
+                  <span className="text-[#1769D2]">Opportunities</span>
                 </h1>
 
-                <p className="mt-1 sm:mt-1.5 max-w-2xl text-xs sm:text-sm text-[#475569] leading-relaxed">
+                <p className="mt-1 sm:mt-1.5 max-w-2xl font-inter text-xs sm:text-sm text-[#475569] leading-relaxed">
                   Kickstart your career with the right opportunities
                 </p>
               </div>
@@ -89,14 +89,14 @@ export default function JobsListingPage() {
         </section>
 
         {/* Single-line Responsive Filter Tabs + Search + Work Mode Bar */}
-        <section className="bg-[#FFFFFF] pt-5 sm:pt-6 border-b border-[#E2E8F0]">
+        <section className="bg-[#F8F8F4] pt-6 sm:pt-7">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
               {/* Left: Segmented Type Tabs */}
               <div
                 role="tablist"
                 aria-label="Quick opportunity type filter"
-                className="inline-flex w-full sm:w-auto items-center rounded-full border border-[#CBD5E1]/80 bg-[#F1F5F9] p-1 shrink-0"
+                className="inline-flex w-full sm:w-auto items-center rounded-full border border-[#E2E8F0] bg-[#FFFFFF] p-1 shrink-0"
               >
                 {(
                   [
@@ -113,10 +113,10 @@ export default function JobsListingPage() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setSelectedType(tab.value)}
-                      className={`flex-1 sm:flex-initial rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                      className={`flex-1 sm:flex-initial rounded-full px-4 py-1.5 font-sans text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                         isActive
-                          ? "bg-[#1E40AF] text-white"
-                          : "text-[#475569] hover:text-[#0F172A] hover:bg-white/70"
+                          ? "bg-[#1769D2] text-white"
+                          : "text-[#475569] hover:text-[#172554] hover:bg-[#F8F8F4]"
                       }`}
                     >
                       {tab.label}
@@ -138,7 +138,7 @@ export default function JobsListingPage() {
                     placeholder="Search jobs, companies, roles..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2 text-sm rounded-full bg-[#F8FAFC] border border-[#CBD5E1] text-[#0F172A] placeholder:text-[#64748B] hover:border-[#94A3B8] focus:border-[#1E40AF] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#1E40AF]/15 outline-none transition-colors"
+                    className="w-full pl-10 pr-4 py-2 font-inter text-sm rounded-full bg-[#FFFFFF] border border-[#E2E8F0] text-[#172554] placeholder:text-[#64748B] hover:border-[#CBD5E1] focus:border-[#1769D2] focus:ring-2 focus:ring-[#1769D2]/15 outline-none transition-colors"
                   />
                 </div>
 
@@ -146,7 +146,7 @@ export default function JobsListingPage() {
                   aria-label="Filter by work mode"
                   value={selectedWorkMode}
                   onChange={(e) => setSelectedWorkMode(e.target.value)}
-                  className="px-4 py-2 text-xs font-semibold rounded-full bg-[#F8FAFC] border border-[#CBD5E1] text-[#0F172A] hover:border-[#94A3B8] outline-none focus:border-[#1E40AF] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#1E40AF]/15 cursor-pointer shrink-0 transition-colors"
+                  className="px-4 py-2 font-inter text-xs font-semibold rounded-full bg-[#FFFFFF] border border-[#E2E8F0] text-[#172554] hover:border-[#CBD5E1] outline-none focus:border-[#1769D2] focus:ring-2 focus:ring-[#1769D2]/15 cursor-pointer shrink-0 transition-colors"
                 >
                   <option value="all">All Work Modes</option>
                   <option value="on_site">On-Site</option>
@@ -156,49 +156,54 @@ export default function JobsListingPage() {
               </div>
             </div>
 
-            <hr className="mt-5 sm:mt-6 border-0 border-t border-transparent" />
+            <hr className="mt-5 sm:mt-6 border-0 border-t border-[#E2E8F0]" />
           </div>
         </section>
 
-        {/* Job Listing Section: Cool Slate Canvas (#F1F5F9) elevating Pure White (#FFFFFF) Cards */}
-        <section className="bg-[#F1F5F9] pt-5 sm:pt-6 pb-8 sm:pb-10">
+        {/* Job Listing Section: Warm Off-White (#F8F8F4) Canvas containing Flat White (#FFFFFF) Cards */}
+        <section className="bg-[#F8F8F4] pt-6 sm:pt-7 pb-10 sm:pb-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Listing Header */}
-            
             {/* Cards Grid */}
             {loading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                 {[1, 2, 3, 4, 5, 6].map((idx) => (
-                  <div key={idx} className="h-full pt-8">
-                    <div className="h-44 rounded-xl rounded-tl-none bg-[#FFFFFF] border border-[#CBD5E1]/90 p-5 animate-pulse flex flex-col justify-between">
-                      <div className="space-y-3">
-                        <div className="flex items-start gap-3">
-                          <div className="size-10 rounded-lg bg-[#EFF6FF] shrink-0" />
-                          <div className="space-y-1.5 flex-1">
-                            <div className="h-2.5 bg-[#E2E8F0] rounded w-1/2" />
-                            <div className="h-4 bg-[#CBD5E1] rounded w-3/4" />
-                          </div>
-                        </div>
+                  <div
+                    key={idx}
+                    className="rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] p-6 animate-pulse flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="h-5 bg-[#D1FAE5]/70 rounded-full w-24" />
+                      <div className="mt-3.5 h-3 bg-[#E2E8F0] rounded w-1/3" />
+                      <div className="mt-2 h-5 bg-[#CBD5E1]/70 rounded w-3/4" />
+                      <div className="mt-4 h-2.5 bg-[#E2E8F0] rounded w-24" />
+                      <div className="mt-2 space-y-2">
                         <div className="h-3 bg-[#F1F5F9] rounded w-full" />
-                        <div className="h-3 bg-[#F1F5F9] rounded w-4/5" />
+                        <div className="h-3 bg-[#F1F5F9] rounded w-11/12" />
+                        <div className="h-3 bg-[#F1F5F9] rounded w-3/4" />
                       </div>
-                      <div className="pt-3 border-t border-[#E2E8F0] flex justify-between">
-                        <div className="h-3 bg-[#F1F5F9] rounded w-1/2" />
-                        <div className="h-3 bg-[#DBEAFE] rounded w-16" />
+                      <div className="mt-4 h-2.5 bg-[#E2E8F0] rounded w-20" />
+                      <div className="mt-2 flex gap-1.5">
+                        <div className="h-6 bg-[#F8F8F4] border border-[#E2E8F0] rounded-md w-14" />
+                        <div className="h-6 bg-[#F8F8F4] border border-[#E2E8F0] rounded-md w-16" />
+                        <div className="h-6 bg-[#F8F8F4] border border-[#E2E8F0] rounded-md w-14" />
                       </div>
+                    </div>
+                    <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex justify-between">
+                      <div className="h-3 bg-[#F1F5F9] rounded w-1/2" />
+                      <div className="h-3 bg-[#DBEAFE] rounded w-20" />
                     </div>
                   </div>
                 ))}
               </div>
             ) : opportunities.length === 0 ? (
-              <div className="rounded-xl border border-[#CBD5E1]/90 bg-[#FFFFFF] p-12 text-center max-w-lg mx-auto">
-                <div className="size-14 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E40AF] flex items-center justify-center mx-auto mb-4">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-12 text-center max-w-lg mx-auto">
+                <div className="size-14 rounded-xl bg-[#EFF4FF] border border-[#DBEAFE] text-[#1769D2] flex items-center justify-center mx-auto mb-4">
                   <Briefcase className="size-7" />
                 </div>
-                <h2 className="font-montserrat text-lg font-bold text-[#0F172A] mb-2">
+                <h2 className="font-sans text-lg font-bold text-[#172554] mb-2">
                   No Opportunities Found
                 </h2>
-                <p className="text-xs text-[#475569] mb-6 leading-relaxed">
+                <p className="font-inter text-xs text-[#475569] mb-6 leading-relaxed">
                   We couldn&apos;t find any opportunities matching your current search or filter criteria. Try adjusting your keywords or filters.
                 </p>
                 <button
@@ -208,13 +213,13 @@ export default function JobsListingPage() {
                     setSelectedType("all");
                     setSelectedWorkMode("all");
                   }}
-                  className="text-xs font-bold px-4 py-2 rounded-lg bg-[#1E40AF] text-white hover:bg-[#1E3A8A] transition-colors cursor-pointer"
+                  className="font-sans text-xs font-bold px-4 py-2 rounded-lg bg-[#1769D2] text-white hover:bg-[#1557B0] transition-colors cursor-pointer"
                 >
                   Clear All Filters
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                 {opportunities.map((opp) => (
                   <OpportunityCard key={opp.id} opportunity={opp} />
                 ))}

@@ -22,7 +22,7 @@ export function JobsHeroIllustration({ className }: { className?: string }) {
       {/* 3 small accent dashes top-left of briefcase */}
       <path
         d="M84 54L74 42M70 72H54M98 46L94 30"
-        stroke="#1E40AF"
+        stroke="#1769D2"
         strokeWidth="4.5"
         strokeLinecap="round"
       />
@@ -32,20 +32,20 @@ export function JobsHeroIllustration({ className }: { className?: string }) {
         {/* Handle */}
         <path
           d="M138 74V62C138 56.4772 142.477 52 148 52H176C181.523 52 186 56.4772 186 62V74"
-          stroke="#1E3A8A"
+          stroke="#172554"
           strokeWidth="9"
           strokeLinecap="round"
         />
         {/* Body */}
-        <rect x="92" y="74" width="140" height="96" rx="12" fill="#1E40AF" />
-        {/* Bright Cobalt top flap */}
+        <rect x="92" y="74" width="140" height="96" rx="12" fill="#172554" />
+        {/* Primary blue top flap */}
         <path
           d="M92 86C92 79.3726 97.3726 74 104 74H220C226.627 74 232 79.3726 232 86V114C232 120.627 226.627 126 220 126H104C97.3726 126 92 120.627 92 114V86Z"
-          fill="#2563EB"
+          fill="#1769D2"
         />
         {/* Clasp */}
         <rect x="152" y="114" width="20" height="22" rx="4" fill="#EFF6FF" />
-        <rect x="157" y="120" width="10" height="10" rx="2" fill="#1E40AF" />
+        <rect x="157" y="120" width="10" height="10" rx="2" fill="#172554" />
       </g>
     </svg>
   );
