@@ -80,9 +80,9 @@ export function TextField({
         aria-invalid={Boolean(error)}
         aria-describedby={describedBy}
         className={cn(
-          "h-11 rounded-lg border-border bg-card px-3.5 text-base text-foreground placeholder:text-muted-foreground md:text-sm",
-          readOnly && "bg-muted/60 text-foreground/85 cursor-default",
-          error && "border-destructive focus-visible:border-destructive"
+          "h-11 rounded-xl border-slate-200 bg-[#F8FAFC] px-3.5 text-base text-slate-900 placeholder:text-slate-400 transition-colors focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15 md:text-sm",
+          readOnly && "bg-slate-100/80 text-slate-700 cursor-default",
+          error && "border-destructive bg-white focus-visible:border-destructive focus-visible:ring-destructive/15"
         )}
       />
 

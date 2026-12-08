@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, Lock } from "lucide-react";
 import { toast } from "sonner";
 import {
   ACADEMIC_YEAR_OPTIONS,
@@ -57,9 +57,9 @@ export interface EnquiryFormProps {
 
 const selectClasses = (hasError: boolean) =>
   cn(
-    "h-11 w-full rounded-lg border border-border bg-card px-3.5 text-base text-foreground transition-colors outline-none md:text-sm",
-    "hover:border-foreground/30 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
-    hasError && "border-destructive focus-visible:border-destructive"
+    "h-11 w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 text-base text-slate-900 transition-colors outline-none md:text-sm",
+    "hover:border-slate-300 focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15",
+    hasError && "border-destructive bg-white focus-visible:border-destructive focus-visible:ring-destructive/15"
   );
 
 function focusFieldByKey(key: EnquiryFieldKey | null): void {
@@ -373,7 +373,7 @@ export function EnquiryForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-lg border border-border bg-card p-5 sm:p-8 space-y-6"
+      className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-8 space-y-7"
     >
       {/* Hidden anti-spam honeypot field */}
       <div className="sr-only" aria-hidden="true">
@@ -391,52 +391,61 @@ export function EnquiryForm({
         />
       </div>
 
-      <div className="space-y-1 border-b border-border pb-4">
-        <h2 className="font-heading text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+      <div className="space-y-1 border-b border-slate-100 pb-4">
+        <h2 className="font-heading text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
           Enquiry Form
         </h2>
-        <p className="text-sm text-muted-foreground">
-          Share your background and goals so we can match you with the right program or internship track.
+        <p className="text-sm text-slate-600">
+          Takes under a minute — fields marked with <span className="text-destructive">*</span> are required.
         </p>
       </div>
 
-      {/* Contact Details */}
-      <div className="space-y-4">
-        <TextField
-          id={ENQUIRY_FIELD_DOM_IDS.fullName}
-          name="fullName"
-          label="Full Name"
-          required
-          autoComplete="name"
-          placeholder="Enter your full name"
-          maxLength={80}
-          value={form.fullName}
-          onChange={(v) =>
-            updateAndRevalidate((p) => ({ ...p, fullName: v }), ["fullName"])
-          }
-          onBlur={() => handleFieldBlur("fullName")}
-          error={errors.fullName}
-        />
-
-        <TextField
-          id={ENQUIRY_FIELD_DOM_IDS.email}
-          name="email"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          label="Email Address"
-          required
-          placeholder="you@example.com"
-          maxLength={254}
-          value={form.email}
-          onChange={(v) =>
-            updateAndRevalidate((p) => ({ ...p, email: v }), ["email"])
-          }
-          onBlur={() => handleFieldBlur("email")}
-          error={errors.email}
-        />
+      {/* Step 1: Contact Info */}
+      <fieldset className="space-y-4">
+        <legend className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-slate-900">
+          <span className="flex size-6 items-center justify-center rounded-full bg-[#EFF6FF] text-xs font-bold text-[#004aad] border border-[#DBEAFE]">
+            1
+          </span>
+          <span>Contact Info</span>
+        </legend>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <TextField
+            id={ENQUIRY_FIELD_DOM_IDS.fullName}
+            name="fullName"
+            label="Full Name"
+            required
+            autoComplete="name"
+            placeholder="Enter your full name"
+            maxLength={80}
+            value={form.fullName}
+            onChange={(v) =>
+              updateAndRevalidate((p) => ({ ...p, fullName: v }), ["fullName"])
+            }
+            onBlur={() => handleFieldBlur("fullName")}
+            error={errors.fullName}
+          />
+
+          <TextField
+            id={ENQUIRY_FIELD_DOM_IDS.email}
+            name="email"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            label="Email Address"
+            required
+            placeholder="you@example.com"
+            maxLength={254}
+            value={form.email}
+            onChange={(v) =>
+              updateAndRevalidate((p) => ({ ...p, email: v }), ["email"])
+            }
+            onBlur={() => handleFieldBlur("email")}
+            error={errors.email}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 items-end">
           <PhoneField
             idPrefix="enquiry-phone"
             label="Phone Number"
@@ -485,7 +494,7 @@ export function EnquiryForm({
             headerAction={
               <label
                 htmlFor={ENQUIRY_FIELD_DOM_IDS.whatsappSameAsPhone}
-                className="inline-flex min-h-7 cursor-pointer items-center gap-2 text-xs font-medium text-muted-foreground hover:text-foreground"
+                className="inline-flex min-h-7 cursor-pointer items-center gap-2 text-xs font-medium text-slate-600 hover:text-slate-900 select-none"
               >
                 <input
                   id={ENQUIRY_FIELD_DOM_IDS.whatsappSameAsPhone}
@@ -498,17 +507,23 @@ export function EnquiryForm({
                       ["whatsappNumber"]
                     );
                   }}
-                  className="size-4 rounded border-border accent-primary"
+                  className="size-4 rounded border-slate-300 accent-[#004aad]"
                 />
-                <span>Same as phone number</span>
+                <span>Same as phone</span>
               </label>
             }
           />
         </div>
-      </div>
+      </fieldset>
 
-      {/* Track & Interest */}
-      <div className="space-y-4 border-t border-border pt-5">
+      {/* Step 2: Goals & Interest */}
+      <fieldset className="space-y-4 border-t border-slate-100 pt-6">
+        <legend className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-slate-900">
+          <span className="flex size-6 items-center justify-center rounded-full bg-[#EFF6FF] text-xs font-bold text-[#004aad] border border-[#DBEAFE]">
+            2
+          </span>
+          <span>Goals &amp; Interest</span>
+        </legend>
         <ChoiceGroup
           id={ENQUIRY_FIELD_DOM_IDS.enquiryType}
           name="enquiryType"
@@ -592,10 +607,16 @@ export function EnquiryForm({
             />
           </ConditionalField>
         </div>
-      </div>
+      </fieldset>
 
-      {/* Academic & Location */}
-      <div className="space-y-4 border-t border-border pt-5">
+      {/* Step 3: Academic Details */}
+      <fieldset className="space-y-4 border-t border-slate-100 pt-6">
+        <legend className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-slate-900">
+          <span className="flex size-6 items-center justify-center rounded-full bg-[#EFF6FF] text-xs font-bold text-[#004aad] border border-[#DBEAFE]">
+            3
+          </span>
+          <span>Academic Details</span>
+        </legend>
         <div className="space-y-2">
           <SearchCombobox<CollegeOption>
             id={ENQUIRY_FIELD_DOM_IDS.collegeId}
@@ -814,14 +835,14 @@ export function EnquiryForm({
             error={errors.otherEducationType}
           />
         </ConditionalField>
-      </div>
+      </fieldset>
 
       {/* Inline error live region */}
       {submitBanner && (
         <div
           role="alert"
           aria-live="polite"
-          className="flex items-start gap-2.5 rounded-lg border border-destructive/40 bg-destructive/10 px-3.5 py-3 text-sm text-destructive"
+          className="flex items-start gap-2.5 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
         >
           <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <span>{submitBanner}</span>
@@ -829,15 +850,15 @@ export function EnquiryForm({
       )}
 
       {/* Consent + Submit + Privacy statement */}
-      <div className="space-y-4 border-t border-border pt-5">
+      <div className="space-y-4 border-t border-slate-100 pt-6">
         <div className="space-y-1.5">
           <label
             htmlFor={ENQUIRY_FIELD_DOM_IDS.consent}
             className={cn(
-              "flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border px-3.5 py-2.5 text-sm leading-relaxed transition-colors",
+              "flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm leading-relaxed transition-colors",
               errors.consent
                 ? "border-destructive bg-destructive/5"
-                : "border-border bg-muted/40"
+                : "border-slate-200 bg-[#F8FAFC] hover:border-slate-300"
             )}
           >
             <input
@@ -855,9 +876,9 @@ export function EnquiryForm({
               aria-describedby={
                 errors.consent ? "enquiry-consent-error" : undefined
               }
-              className="mt-0.5 size-4 shrink-0 rounded border-border accent-primary"
+              className="mt-0.5 size-4 shrink-0 rounded border-slate-300 accent-[#004aad]"
             />
-            <span className="text-foreground/90">
+            <span className="text-slate-700">
               I agree to allow InternAcademy to store these details and contact me by phone, WhatsApp, or email regarding training programs and internship opportunities.
             </span>
           </label>
@@ -874,15 +895,18 @@ export function EnquiryForm({
 
         <SubmitButton loading={submitting} />
 
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          Privacy notice: We keep your details only as long as needed for admissions and student support. Contact{" "}
-          <a
-            href={`mailto:${ENQUIRY_PRIVACY_CONTACT_EMAIL}`}
-            className="font-medium text-foreground underline underline-offset-2 hover:text-primary"
-          >
-            {ENQUIRY_PRIVACY_CONTACT_EMAIL}
-          </a>{" "}
-          with any privacy questions.
+        <p className="flex flex-wrap items-center justify-center gap-1.5 text-center text-xs leading-relaxed text-slate-500">
+          <Lock className="size-3.5 shrink-0 text-[#004aad]" aria-hidden="true" />
+          <span>
+            We keep your details only as long as needed for admissions and student support. Contact{" "}
+            <a
+              href={`mailto:${ENQUIRY_PRIVACY_CONTACT_EMAIL}`}
+              className="font-medium text-slate-700 underline underline-offset-2 hover:text-[#004aad]"
+            >
+              {ENQUIRY_PRIVACY_CONTACT_EMAIL}
+            </a>{" "}
+            with any privacy questions.
+          </span>
         </p>
       </div>
     </form>

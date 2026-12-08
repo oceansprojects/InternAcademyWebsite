@@ -21,10 +21,10 @@ export function SuccessPanel({
     <div
       role="status"
       aria-live="polite"
-      className="rounded-lg border border-border bg-card p-6 sm:p-8 space-y-6"
+      className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-6"
     >
       <div className="flex items-start gap-3.5">
-        <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary border border-primary/20">
+        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#004aad] border border-[#DBEAFE]">
           <CheckCircle2 className="size-6" aria-hidden="true" />
         </div>
         <div className="space-y-1">
@@ -57,7 +57,7 @@ export function SuccessPanel({
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <Link href="/courses" className="w-full sm:w-auto">
-          <Button className="h-11 w-full rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+          <Button className="h-11 w-full rounded-xl bg-[#004aad] px-5 text-sm font-semibold text-white hover:bg-[#00357f]">
             <span>Explore Courses</span>
             <ArrowRight className="size-4" aria-hidden="true" />
           </Button>
@@ -67,7 +67,7 @@ export function SuccessPanel({
           <Button
             type="button"
             variant="outline"
-            className="h-11 w-full rounded-lg border-border px-5 text-sm font-medium"
+            className="h-11 w-full rounded-xl border-slate-200 px-5 text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
             <Home className="size-4" aria-hidden="true" />
             <span>Back to Home</span>

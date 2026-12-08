@@ -153,10 +153,10 @@ export function SearchCombobox<T>({
               aria-invalid={Boolean(error)}
               aria-describedby={describedBy}
               className={cn(
-                "flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-border bg-card px-3.5 py-2 text-left text-base transition-colors outline-none md:text-sm",
-                "hover:border-foreground/30 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
-                selectedLabel ? "text-foreground" : "text-muted-foreground",
-                error && "border-destructive focus-visible:border-destructive"
+                "flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2 text-left text-base transition-colors outline-none md:text-sm",
+                "hover:border-slate-300 focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15",
+                selectedLabel ? "text-slate-900" : "text-slate-400",
+                error && "border-destructive bg-white focus-visible:border-destructive focus-visible:ring-destructive/15"
               )}
             >
               <span className="truncate">{selectedLabel || placeholder}</span>

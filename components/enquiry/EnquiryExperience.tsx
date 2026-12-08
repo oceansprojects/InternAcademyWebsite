@@ -1,9 +1,28 @@
 "use client";
 
 import * as React from "react";
+import { Briefcase, Code2, Users } from "lucide-react";
 import type { EnquiryType, InterestDomain } from "@/constants/enquiry";
 import { EnquiryForm } from "./EnquiryForm";
 import { EnquiryCourseDiscovery } from "./EnquiryCourseDiscovery";
+
+const VALUE_POINTS = [
+  {
+    icon: Code2,
+    title: "Hands-on Cohorts",
+    description: "Structured Python, Data, Web, and UI/UX tracks built around real projects.",
+  },
+  {
+    icon: Briefcase,
+    title: "Portfolio Internships",
+    description: "Practical industry exposure and verified project work to launch your career.",
+  },
+  {
+    icon: Users,
+    title: "Local & Online Mentorship",
+    description: "Guided counselling in Chhatrapati Sambhajinagar and online.",
+  },
+] as const;
 
 export function EnquiryExperience() {
   const [selectedEnquiryType, setSelectedEnquiryType] = React.useState<
@@ -17,55 +36,59 @@ export function EnquiryExperience() {
     <div
       data-enquiry-type={selectedEnquiryType || "none"}
       data-interest-domain={selectedInterestDomain || "none"}
-      className="mx-auto max-w-7xl px-4 pb-16 pt-24 sm:px-6 sm:pt-28 lg:px-8"
+      className="mx-auto max-w-7xl px-4 pb-16 pt-[92px] sm:px-6 sm:pt-28 lg:px-8"
     >
       {/* Hero + Enquiry Form Two-Column Section */}
       <section
         aria-labelledby="enquiry-page-heading"
         className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12"
       >
-        {/* Left Column: Intro Copy & Dev-Only Hero Visual Placeholder (Phase 6 will finalize photography) */}
+        {/* Left Column: Minimal Value Proposition */}
         <div className="space-y-6 lg:col-span-5 lg:sticky lg:top-24">
           <div className="space-y-3">
-            <span className="inline-block rounded-md border border-border bg-secondary px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-secondary-foreground">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-3.5 py-1 text-xs font-semibold tracking-wide text-[#004aad]">
+              <span className="size-1.5 rounded-full bg-[#004aad]" aria-hidden="true" />
               Admissions & Career Guidance
             </span>
             <h1
               id="enquiry-page-heading"
-              className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
+              className="font-heading text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl leading-tight"
             >
-              Start your tech training or internship journey.
+              Find your right tech training or internship track.
             </h1>
-            <p className="text-base leading-relaxed text-muted-foreground">
-              Tell us what you are looking for — structured offline cohorts, practical internships, or guidance choosing the right track.
+            <p className="text-sm sm:text-base leading-relaxed text-slate-600">
+              Share your background and goals so our team can match you with the right cohort, syllabus, and internship pathway.
             </p>
           </div>
 
-          <ul className="space-y-2.5 border-y border-border py-4 text-sm text-foreground/90">
-            <li className="flex items-center justify-between gap-2">
-              <span className="font-medium">Training Tracks</span>
-              <span className="text-muted-foreground">Python, Data, Web & Design</span>
-            </li>
-            <li className="flex items-center justify-between gap-2">
-              <span className="font-medium">Internship Guidance</span>
-              <span className="text-muted-foreground">Project-backed portfolios</span>
-            </li>
-            <li className="flex items-center justify-between gap-2">
-              <span className="font-medium">Counselling Location</span>
-              <span className="text-muted-foreground">Chhatrapati Sambhajinagar & online</span>
-            </li>
+          <ul className="space-y-3.5 pt-1">
+            {VALUE_POINTS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <li key={item.title} className="flex items-start gap-3.5">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#004aad]">
+                    <Icon className="size-4.5" aria-hidden="true" />
+                  </div>
+                  <div className="space-y-0.5">
+                    <h2 className="text-sm font-semibold text-slate-900">
+                      {item.title}
+                    </h2>
+                    <p className="text-xs sm:text-sm leading-relaxed text-slate-600">
+                      {item.description}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
 
-          {/* Dev-only placeholder container reserved for Phase 6 visual assets */}
+          {/* Dev-only placeholder container */}
           {process.env.NODE_ENV !== "production" && (
             <div
               data-testid="hero-placeholder"
-              className="hidden rounded-lg border border-dashed border-border bg-muted/40 p-6 text-center lg:block"
-            >
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                Dev placeholder — visual asset scheduled in Phase 6
-              </p>
-            </div>
+              className="sr-only"
+              aria-hidden="true"
+            />
           )}
         </div>
 

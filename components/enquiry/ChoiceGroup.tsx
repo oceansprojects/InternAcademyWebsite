@@ -69,11 +69,11 @@ export function ChoiceGroup<T extends string>({
               key={opt.value}
               htmlFor={inputId}
               className={cn(
-                "group relative flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border px-3.5 py-3 transition-colors",
-                "focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50",
+                "group relative flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 transition-colors",
+                "focus-within:border-[#004aad] focus-within:ring-2 focus-within:ring-[#004aad]/15",
                 isSelected
-                  ? "border-primary bg-secondary/70 text-foreground"
-                  : "border-border bg-card text-foreground hover:border-foreground/30 hover:bg-muted/40",
+                  ? "border-[#004aad] bg-[#EFF6FF] text-slate-900"
+                  : "border-slate-200 bg-[#F8FAFC] text-slate-900 hover:border-slate-300 hover:bg-white",
                 error && !isSelected && "border-destructive/60"
               )}
             >
@@ -94,8 +94,8 @@ export function ChoiceGroup<T extends string>({
                 className={cn(
                   "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors",
                   isSelected
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-muted-foreground/50 bg-card"
+                    ? "border-[#004aad] bg-[#004aad] text-white"
+                    : "border-slate-300 bg-white"
                 )}
               >
                 {isSelected && <Check className="size-2.5 stroke-[3]" />}
