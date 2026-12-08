@@ -34,13 +34,13 @@ import {
   type EnquiryFormState,
   type EnquiryTokenSession,
 } from "@/lib/enquiry/form-logic";
-import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { TextField } from "./TextField";
 import { PhoneField } from "./PhoneField";
 import { ChoiceGroup } from "./ChoiceGroup";
 import { ConditionalField } from "./ConditionalField";
 import { SearchCombobox } from "./SearchCombobox";
+import { SelectField } from "./SelectField";
 import { SubmitButton } from "./SubmitButton";
 import { SuccessPanel } from "./SuccessPanel";
 
@@ -54,13 +54,6 @@ export interface EnquiryFormProps {
   onEnquiryTypeChange?: (value: EnquiryType | "") => void;
   onInterestDomainChange?: (value: InterestDomain | "") => void;
 }
-
-const selectClasses = (hasError: boolean) =>
-  cn(
-    "h-11 w-full rounded-xl border border-slate-200 bg-[#F8FAFC] pl-3.5 pr-8 text-base text-slate-900 transition-colors outline-none truncate md:text-sm",
-    "hover:border-slate-300 focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15",
-    hasError && "border-destructive bg-white focus-visible:border-destructive focus-visible:ring-destructive/15"
-  );
 
 function getFocusableFormControls(formEl: HTMLFormElement): HTMLElement[] {
   const candidates = Array.from(
@@ -488,7 +481,7 @@ export function EnquiryForm({
       onFocusCapture={() => scheduleScrollIntoView(120)}
       onKeyDown={handleFormKeyDown}
       noValidate
-      className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-8 space-y-7 pb-10 sm:pb-8"
+      className="w-full max-w-full min-w-0 rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-8 space-y-7 pb-10 sm:pb-8"
     >
       {/* Hidden anti-spam honeypot field */}
       <div className="sr-only" aria-hidden="true">
@@ -516,7 +509,7 @@ export function EnquiryForm({
       </div>
 
       {/* Step 1: Contact Info */}
-      <fieldset className="space-y-4">
+      <fieldset className="min-w-0 w-full space-y-4">
         <legend className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-slate-900">
           <span className="flex size-6 items-center justify-center rounded-full bg-[#EFF6FF] text-xs font-bold text-[#004aad] border border-[#DBEAFE]">
             1
@@ -524,7 +517,7 @@ export function EnquiryForm({
           <span>Contact Info</span>
         </legend>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid min-w-0 w-full grid-cols-1 gap-4 sm:grid-cols-2">
           <TextField
             id={ENQUIRY_FIELD_DOM_IDS.fullName}
             name="fullName"
@@ -562,7 +555,7 @@ export function EnquiryForm({
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 items-end">
+        <div className="grid min-w-0 w-full grid-cols-1 gap-4 md:grid-cols-2 items-end">
           <PhoneField
             idPrefix="enquiry-phone"
             label="Phone Number"
@@ -636,7 +629,7 @@ export function EnquiryForm({
       </fieldset>
 
       {/* Step 2: Goals & Interest */}
-      <fieldset className="space-y-4 border-t border-slate-100 pt-6">
+      <fieldset className="min-w-0 w-full space-y-4 border-t border-slate-100 pt-6">
         <legend className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-slate-900">
           <span className="flex size-6 items-center justify-center rounded-full bg-[#EFF6FF] text-xs font-bold text-[#004aad] border border-[#DBEAFE]">
             2
@@ -661,21 +654,15 @@ export function EnquiryForm({
           error={errors.enquiryType}
         />
 
-        <div className="space-y-1.5">
-          <Label
-            htmlFor={ENQUIRY_FIELD_DOM_IDS.interestDomain}
-            className="text-sm font-medium text-foreground"
-          >
-            <span>Field / Technology Interest</span>
-            <span className="text-destructive" aria-hidden="true">
-              *
-            </span>
-          </Label>
-          <select
+        <div className="min-w-0 w-full space-y-1.5">
+          <SelectField<InterestDomain>
             id={ENQUIRY_FIELD_DOM_IDS.interestDomain}
+            label="Field / Technology Interest"
+            required
+            placeholder="Select field or technology"
             value={form.interestDomain}
-            onChange={(e) => {
-              const val = e.target.value as InterestDomain | "";
+            options={INTEREST_DOMAIN_OPTIONS}
+            onChange={(val) => {
               onInterestDomainChange?.(val);
               updateAndRevalidate(
                 (p) => selectInterestDomain(p, val),
@@ -683,28 +670,8 @@ export function EnquiryForm({
               );
             }}
             onBlur={() => handleFieldBlur("interestDomain")}
-            aria-invalid={Boolean(errors.interestDomain)}
-            aria-describedby={
-              errors.interestDomain ? "enquiry-interest-error" : undefined
-            }
-            className={selectClasses(Boolean(errors.interestDomain))}
-          >
-            <option value="">Select field or technology</option>
-            {INTEREST_DOMAIN_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-          {errors.interestDomain && (
-            <p
-              id="enquiry-interest-error"
-              role="alert"
-              className="text-xs font-medium text-destructive"
-            >
-              {errors.interestDomain}
-            </p>
-          )}
+            error={errors.interestDomain}
+          />
 
           <ConditionalField visible={form.interestDomain === "other"}>
             <TextField
@@ -730,14 +697,14 @@ export function EnquiryForm({
       </fieldset>
 
       {/* Step 3: Academic Details */}
-      <fieldset className="space-y-4 border-t border-slate-100 pt-6">
+      <fieldset className="min-w-0 w-full space-y-4 border-t border-slate-100 pt-6">
         <legend className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-slate-900">
           <span className="flex size-6 items-center justify-center rounded-full bg-[#EFF6FF] text-xs font-bold text-[#004aad] border border-[#DBEAFE]">
             3
           </span>
           <span>Academic Details</span>
         </legend>
-        <div className="space-y-2">
+        <div className="min-w-0 w-full space-y-2">
           <SearchCombobox<CollegeOption>
             id={ENQUIRY_FIELD_DOM_IDS.collegeId}
             label="College / Institution"
@@ -809,7 +776,7 @@ export function EnquiryForm({
           </ConditionalField>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid min-w-0 w-full grid-cols-1 gap-4 sm:grid-cols-2">
           <SearchCombobox<CitySelection>
             id={ENQUIRY_FIELD_DOM_IDS.cityId}
             label="City / Town"
@@ -845,96 +812,40 @@ export function EnquiryForm({
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="space-y-1.5">
-            <Label
-              htmlFor={ENQUIRY_FIELD_DOM_IDS.academicYear}
-              className="text-sm font-medium text-foreground"
-            >
-              <span>Academic Year</span>
-              <span className="text-destructive" aria-hidden="true">
-                *
-              </span>
-            </Label>
-            <select
-              id={ENQUIRY_FIELD_DOM_IDS.academicYear}
-              value={form.academicYear}
-              onChange={(e) => {
-                const val = e.target.value as AcademicYear | "";
-                updateAndRevalidate(
-                  (p) => ({ ...p, academicYear: val }),
-                  ["academicYear"]
-                );
-              }}
-              onBlur={() => handleFieldBlur("academicYear")}
-              aria-invalid={Boolean(errors.academicYear)}
-              aria-describedby={
-                errors.academicYear ? "enquiry-year-error" : undefined
-              }
-              className={selectClasses(Boolean(errors.academicYear))}
-            >
-              <option value="">Select academic year</option>
-              {ACADEMIC_YEAR_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-            {errors.academicYear && (
-              <p
-                id="enquiry-year-error"
-                role="alert"
-                className="text-xs font-medium text-destructive"
-              >
-                {errors.academicYear}
-              </p>
-            )}
-          </div>
+        <div className="grid min-w-0 w-full grid-cols-1 gap-4 sm:grid-cols-2">
+          <SelectField<AcademicYear>
+            id={ENQUIRY_FIELD_DOM_IDS.academicYear}
+            label="Academic Year"
+            required
+            placeholder="Select academic year"
+            value={form.academicYear}
+            options={ACADEMIC_YEAR_OPTIONS}
+            onChange={(val) =>
+              updateAndRevalidate(
+                (p) => ({ ...p, academicYear: val }),
+                ["academicYear"]
+              )
+            }
+            onBlur={() => handleFieldBlur("academicYear")}
+            error={errors.academicYear}
+          />
 
-          <div className="space-y-1.5">
-            <Label
-              htmlFor={ENQUIRY_FIELD_DOM_IDS.educationType}
-              className="text-sm font-medium text-foreground"
-            >
-              <span>Education / Degree</span>
-              <span className="text-destructive" aria-hidden="true">
-                *
-              </span>
-            </Label>
-            <select
-              id={ENQUIRY_FIELD_DOM_IDS.educationType}
-              value={form.educationType}
-              onChange={(e) => {
-                const val = e.target.value as EducationType | "";
-                updateAndRevalidate(
-                  (p) => selectEducationType(p, val),
-                  ["educationType", "otherEducationType"]
-                );
-              }}
-              onBlur={() => handleFieldBlur("educationType")}
-              aria-invalid={Boolean(errors.educationType)}
-              aria-describedby={
-                errors.educationType ? "enquiry-education-error" : undefined
-              }
-              className={selectClasses(Boolean(errors.educationType))}
-            >
-              <option value="">Select degree or stream</option>
-              {EDUCATION_TYPE_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-            {errors.educationType && (
-              <p
-                id="enquiry-education-error"
-                role="alert"
-                className="text-xs font-medium text-destructive"
-              >
-                {errors.educationType}
-              </p>
-            )}
-          </div>
+          <SelectField<EducationType>
+            id={ENQUIRY_FIELD_DOM_IDS.educationType}
+            label="Education / Degree"
+            required
+            placeholder="Select degree or stream"
+            value={form.educationType}
+            options={EDUCATION_TYPE_OPTIONS}
+            onChange={(val) =>
+              updateAndRevalidate(
+                (p) => selectEducationType(p, val),
+                ["educationType", "otherEducationType"]
+              )
+            }
+            onBlur={() => handleFieldBlur("educationType")}
+            error={errors.educationType}
+          />
         </div>
 
         <ConditionalField visible={form.educationType === "other"}>
@@ -973,7 +884,7 @@ export function EnquiryForm({
 
       {/* Consent + Submit + Privacy statement */}
       <div className="space-y-4 border-t border-slate-100 pt-6">
-        <div className="space-y-1.5">
+        <div className="min-w-0 w-full space-y-1.5">
           <label
             htmlFor={ENQUIRY_FIELD_DOM_IDS.consent}
             className={cn(

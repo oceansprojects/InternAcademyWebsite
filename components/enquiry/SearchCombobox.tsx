@@ -169,7 +169,7 @@ export function SearchCombobox<T>({
   const trimmedQuery = query.trim();
 
   return (
-    <div ref={containerRef} className="relative space-y-1.5">
+    <div ref={containerRef} className="relative min-w-0 w-full space-y-1.5">
       <Label htmlFor={id} className="text-sm font-medium text-foreground">
         <span>{label}</span>
         {required && (
@@ -198,13 +198,13 @@ export function SearchCombobox<T>({
           }
         }}
         className={cn(
-          "flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2 text-left text-base transition-colors outline-none md:text-sm",
+          "flex h-11 min-h-11 w-full min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 text-left text-base transition-colors outline-none md:text-sm",
           "hover:border-slate-300 focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15",
           selectedLabel ? "text-slate-900" : "text-slate-400",
           error && "border-destructive bg-white focus-visible:border-destructive focus-visible:ring-destructive/15"
         )}
       >
-        <span className="truncate">{selectedLabel || placeholder}</span>
+        <span className="min-w-0 flex-1 truncate">{selectedLabel || placeholder}</span>
         <ChevronsUpDown
           className="size-4 shrink-0 text-muted-foreground"
           aria-hidden="true"
@@ -215,7 +215,7 @@ export function SearchCombobox<T>({
         <div
           id={listboxId}
           data-combobox-panel="true"
-          className="absolute left-0 right-0 top-full z-30 mt-1.5 w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg"
+          className="absolute left-0 right-0 top-full z-30 mt-1.5 w-full max-w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg"
         >
           <Command shouldFilter={false} className="bg-white text-slate-900">
             <CommandInput

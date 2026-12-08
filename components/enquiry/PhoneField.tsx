@@ -49,7 +49,7 @@ export function PhoneField({
     [errorId, helperId].filter(Boolean).join(" ") || undefined;
 
   return (
-    <div className="space-y-1.5">
+    <div className="min-w-0 w-full space-y-1.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Label
           htmlFor={numId}
@@ -65,7 +65,7 @@ export function PhoneField({
         {headerAction}
       </div>
 
-      <div className="flex items-stretch gap-2">
+      <div className="flex min-w-0 items-stretch gap-2">
         <div className="shrink-0">
           <label htmlFor={ccId} className="sr-only">
             {label} country code
@@ -78,7 +78,7 @@ export function PhoneField({
             disabled={disabled || readOnly}
             aria-label={`${label} country code`}
             className={cn(
-              "h-11 rounded-xl border border-slate-200 bg-[#F8FAFC] px-2.5 text-sm font-medium text-slate-900 transition-colors outline-none focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15",
+              "h-11 w-full max-w-[116px] min-w-0 rounded-xl border border-slate-200 bg-[#F8FAFC] px-2.5 text-base font-medium text-slate-900 transition-colors outline-none focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15 md:text-sm",
               (disabled || readOnly) && "bg-slate-100/80 text-slate-500 cursor-not-allowed",
               error && "border-destructive"
             )}
@@ -109,7 +109,7 @@ export function PhoneField({
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy}
           className={cn(
-            "h-11 flex-1 rounded-xl border-slate-200 bg-[#F8FAFC] px-3.5 text-base text-slate-900 placeholder:text-slate-400 transition-colors focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15 md:text-sm",
+            "h-11 min-w-0 flex-1 rounded-xl border-slate-200 bg-[#F8FAFC] px-3.5 text-base text-slate-900 placeholder:text-slate-400 transition-colors focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15 md:text-sm",
             readOnly && "bg-slate-100/80 text-slate-600 cursor-default",
             error && "border-destructive bg-white focus-visible:border-destructive focus-visible:ring-destructive/15"
           )}

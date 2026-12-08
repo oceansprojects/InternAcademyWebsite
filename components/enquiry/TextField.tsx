@@ -52,7 +52,7 @@ export function TextField({
     [errorId, helperId].filter(Boolean).join(" ") || undefined;
 
   return (
-    <div className={cn("space-y-1.5", className)}>
+    <div className={cn("min-w-0 w-full space-y-1.5", className)}>
       <Label
         htmlFor={id}
         className="text-sm font-medium text-foreground"
@@ -83,7 +83,7 @@ export function TextField({
         aria-invalid={Boolean(error)}
         aria-describedby={describedBy}
         className={cn(
-          "h-11 rounded-xl border-slate-200 bg-[#F8FAFC] px-3.5 text-base text-slate-900 placeholder:text-slate-400 transition-colors focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15 md:text-sm",
+          "h-11 w-full min-w-0 rounded-xl border-slate-200 bg-[#F8FAFC] px-3.5 text-base text-slate-900 placeholder:text-slate-400 transition-colors focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15 md:text-sm",
           readOnly && "bg-slate-100/80 text-slate-700 cursor-default",
           error && "border-destructive bg-white focus-visible:border-destructive focus-visible:ring-destructive/15"
         )}

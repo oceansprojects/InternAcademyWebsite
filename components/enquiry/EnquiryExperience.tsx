@@ -36,15 +36,15 @@ export function EnquiryExperience() {
     <div
       data-enquiry-type={selectedEnquiryType || "none"}
       data-interest-domain={selectedInterestDomain || "none"}
-      className="mx-auto max-w-7xl px-4 pb-16 pt-[92px] sm:px-6 sm:pt-28 lg:px-8"
+      className="mx-auto w-full max-w-7xl overflow-x-clip px-4 pb-16 pt-[92px] sm:px-6 sm:pt-28 lg:px-8"
     >
       {/* Hero + Enquiry Form Two-Column Section */}
       <section
         aria-labelledby="enquiry-page-heading"
-        className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12"
+        className="grid min-w-0 grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12"
       >
         {/* Left Column: Minimal Value Proposition */}
-        <div className="space-y-6 lg:col-span-5 lg:sticky lg:top-24">
+        <div className="min-w-0 space-y-6 lg:col-span-5 lg:sticky lg:top-24">
           <div className="space-y-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-3.5 py-1 text-xs font-semibold tracking-wide text-[#004aad]">
               <span className="size-1.5 rounded-full bg-[#004aad]" aria-hidden="true" />
@@ -93,7 +93,7 @@ export function EnquiryExperience() {
         </div>
 
         {/* Right Column: Primary Enquiry Form */}
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <EnquiryForm
             onEnquiryTypeChange={setSelectedEnquiryType}
             onInterestDomainChange={setSelectedInterestDomain}

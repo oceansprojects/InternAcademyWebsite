@@ -6,7 +6,7 @@ export default function EnquiryPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
       <SiteHeader />
-      <main className="flex-1">
+      <main className="min-w-0 w-full flex-1">
         <EnquiryExperience />
       </main>
       <SiteFooter />

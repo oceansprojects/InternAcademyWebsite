@@ -20,7 +20,7 @@ export function ConditionalField({
 }: ConditionalFieldProps) {
   if (!visible) return null;
   return (
-    <div className={cn("pt-1 border-l-2 border-primary/30 pl-3.5", className)}>
+    <div className={cn("min-w-0 w-full pt-1 border-l-2 border-primary/30 pl-3.5", className)}>
       {children}
     </div>
   );

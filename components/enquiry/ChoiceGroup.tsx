@@ -42,7 +42,7 @@ export function ChoiceGroup<T extends string>({
       aria-labelledby={legendId}
       aria-describedby={errorId}
       aria-invalid={Boolean(error)}
-      className="space-y-2.5"
+      className="min-w-0 w-full space-y-2.5"
     >
       <legend
         id={legendId}
@@ -69,7 +69,7 @@ export function ChoiceGroup<T extends string>({
               key={opt.value}
               htmlFor={inputId}
               className={cn(
-                "group relative flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 transition-colors",
+                "group relative flex min-h-11 min-w-0 w-full cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 transition-colors",
                 "focus-within:border-[#004aad] focus-within:ring-2 focus-within:ring-[#004aad]/15",
                 isSelected
                   ? "border-[#004aad] bg-[#EFF6FF] text-slate-900"
@@ -101,7 +101,7 @@ export function ChoiceGroup<T extends string>({
                 {isSelected && <Check className="size-2.5 stroke-[3]" />}
               </span>
 
-              <span className="flex-1 space-y-0.5">
+              <span className="min-w-0 flex-1 space-y-0.5">
                 <span className="block text-sm font-semibold leading-snug text-foreground">
                   {opt.label}
                 </span>
