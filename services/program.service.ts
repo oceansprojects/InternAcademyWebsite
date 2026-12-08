@@ -16,6 +16,22 @@ export async function getPrograms() {
   }
 }
 
+export async function getPublishedPrograms() {
+  try {
+    const programs = await sql`
+      SELECT *
+      FROM programs
+      WHERE is_published = TRUE
+      ORDER BY created_at DESC;
+    `;
+
+    return programs;
+  } catch (error) {
+    console.error("Error fetching published programs from database:", error);
+    return [];
+  }
+}
+
 export async function createProgram(data: {
   slug: string;
   title: string;

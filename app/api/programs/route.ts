@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { getPrograms } from "@/services/program.service";
+import { getPublishedPrograms } from "@/services/program.service";
 
 export async function GET() {
   try {
-    const programs = await getPrograms();
+    const programs = await getPublishedPrograms();
 
     return NextResponse.json({
       success: true,
