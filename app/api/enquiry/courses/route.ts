@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { extractDbErrorCause } from "@/lib/db";
 import { getPublishedEnquiryCourses } from "@/services/enquiry.service";
 
 export async function GET() {
@@ -17,10 +18,7 @@ export async function GET() {
       }
     );
   } catch (error) {
-    console.error(
-      "[GET /api/enquiry/courses Error]:",
-      error instanceof Error ? error.message : "unknown_error"
-    );
+    console.error("[GET /api/enquiry/courses Error]:", extractDbErrorCause(error));
     return NextResponse.json(
       {
         success: false,

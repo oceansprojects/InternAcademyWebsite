@@ -90,6 +90,7 @@ async function run() {
       SELECT COUNT(*)::int AS count
       FROM enquiry_rate_limits
       WHERE rate_key LIKE 'zz-test:%'
+         OR expires_at <= NOW()
     `;
     counts.enquiry_rate_limits = r[0].count;
   }
@@ -138,6 +139,7 @@ async function run() {
     const r = await sql`
       DELETE FROM enquiry_rate_limits
       WHERE rate_key LIKE 'zz-test:%'
+         OR expires_at <= NOW()
       RETURNING rate_key
     `;
     deletedRateLimits = r.length;

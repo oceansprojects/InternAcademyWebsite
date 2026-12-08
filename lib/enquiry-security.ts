@@ -6,16 +6,18 @@ export const ENQUIRY_TOKEN_TTL_MS = 2 * 60 * 60 * 1000;
 interface TimeTrapPayload {
   iat: number;
   exp: number;
-  nonce: string;
+  jti: string;
 }
 
 export type TimeTrapVerifyResult =
-  | { valid: true; iat: number; exp: number }
+  | { valid: true; iat: number; exp: number; jti: string }
   | {
       valid: false;
       code: "INVALID_TOKEN" | "TOKEN_EXPIRED" | "SUBMITTED_TOO_FAST";
       message: string;
     };
+
+let missingIpCounter = 0;
 
 export function getEnquiryTokenSecret(): string {
   const secret = process.env.ENQUIRY_TOKEN_SECRET?.trim();
@@ -53,7 +55,7 @@ export function mintEnquiryToken(issuedAtMs = Date.now()): {
   const payload: TimeTrapPayload = {
     iat: issuedAtMs,
     exp: issuedAtMs + ENQUIRY_TOKEN_TTL_MS,
-    nonce: crypto.randomBytes(12).toString("hex"),
+    jti: crypto.randomBytes(16).toString("hex"),
   };
   const payloadB64 = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
   const sig = signPayload(payloadB64, secret);
@@ -105,6 +107,8 @@ export function verifyEnquiryToken(
   if (
     typeof parsed?.iat !== "number" ||
     typeof parsed?.exp !== "number" ||
+    typeof parsed?.jti !== "string" ||
+    !/^[a-f0-9]{16,64}$/i.test(parsed.jti) ||
     !Number.isFinite(parsed.iat) ||
     !Number.isFinite(parsed.exp)
   ) {
@@ -119,7 +123,7 @@ export function verifyEnquiryToken(
     return {
       valid: false,
       code: "TOKEN_EXPIRED",
-      message: "Your enquiry session expired. Please refresh and submit again.",
+      message: "Your enquiry session expired. Please submit again cleanly.",
     };
   }
 
@@ -131,24 +135,40 @@ export function verifyEnquiryToken(
     };
   }
 
-  return { valid: true, iat: parsed.iat, exp: parsed.exp };
+  return { valid: true, iat: parsed.iat, exp: parsed.exp, jti: parsed.jti };
 }
 
 /**
- * Extract the client IP from Vercel/Next proxy headers:
- * 1) left-most IP in x-forwarded-for
- * 2) x-real-ip
- * 3) "unknown" fallback
+ * Trusted client IP extraction for Vercel hosting:
+ * 1) `x-real-ip` (set/overwritten by Vercel Edge to true connecting IP)
+ * 2) `x-vercel-forwarded-for` (Vercel trusted edge header)
+ * Never trusts spoofable left-most `x-forwarded-for`.
+ * Returns `null` when neither trusted header exists so callers skip per-IP rate limiting
+ * rather than collapsing unrelated users into a shared "unknown" bucket.
  */
-export function getClientIp(headers: Headers): string {
-  const xff = headers.get("x-forwarded-for");
-  if (xff) {
-    const first = xff.split(",")[0]?.trim();
-    if (first) return first.replace(/^::ffff:/i, "");
-  }
+export function getTrustedClientIp(headers: Headers): string | null {
   const realIp = headers.get("x-real-ip")?.trim();
-  if (realIp) return realIp.replace(/^::ffff:/i, "");
-  return "unknown";
+  if (realIp) {
+    const clean = realIp.replace(/^::ffff:/i, "");
+    if (/^[0-9a-fA-F:.]{3,45}$/.test(clean)) return clean;
+  }
+
+  const vercelFwd = headers.get("x-vercel-forwarded-for")?.trim();
+  if (vercelFwd) {
+    const first = vercelFwd.split(",")[0]?.trim().replace(/^::ffff:/i, "");
+    if (first && /^[0-9a-fA-F:.]{3,45}$/.test(first)) return first;
+  }
+
+  return null;
+}
+
+export function recordMissingTrustedIp(endpoint: string): number {
+  missingIpCounter += 1;
+  console.warn("[enquiry] No trusted client IP header present; skipping IP rate limit", {
+    endpoint,
+    missingTrustedIpCount: missingIpCounter,
+  });
+  return missingIpCounter;
 }
 
 export function hashIp(ip: string): string {

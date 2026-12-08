@@ -1,38 +1,47 @@
 import { NextResponse } from "next/server";
 import {
-  getClientIp,
+  getTrustedClientIp,
   hashIp,
   mintEnquiryToken,
+  recordMissingTrustedIp,
 } from "@/lib/enquiry-security";
-import { checkEnquiryRateLimit } from "@/lib/rate-limit";
+import { extractDbErrorCause } from "@/lib/db";
+import {
+  checkEnquiryRateLimit,
+  ENQUIRY_RATE_LIMITS,
+} from "@/lib/rate-limit";
 
-const TOKEN_RATE_LIMIT = 30;
-const TOKEN_WINDOW_SECONDS = 60;
+const NO_STORE_HEADERS = { "Cache-Control": "no-store" } as const;
 
 export async function GET(req: Request) {
   try {
-    const ipHash = hashIp(getClientIp(req.headers));
-    const rl = await checkEnquiryRateLimit(
-      `token-ip:${ipHash}`,
-      TOKEN_RATE_LIMIT,
-      TOKEN_WINDOW_SECONDS
-    );
-
-    if (!rl.allowed) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Too many token requests. Please wait a moment and try again.",
-          code: "RATE_LIMITED",
-        },
-        {
-          status: 429,
-          headers: {
-            "Cache-Control": "no-store",
-            "Retry-After": String(rl.retryAfterSeconds),
-          },
-        }
+    const trustedIp = getTrustedClientIp(req.headers);
+    if (trustedIp) {
+      const ipHash = hashIp(trustedIp);
+      const rl = await checkEnquiryRateLimit(
+        `token-ip:${ipHash}`,
+        ENQUIRY_RATE_LIMITS.tokenPerIp.limit,
+        ENQUIRY_RATE_LIMITS.tokenPerIp.windowSeconds
       );
+
+      if (!rl.allowed) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "You are requesting sessions too quickly. Please wait a minute and try again.",
+            code: "RATE_LIMITED",
+          },
+          {
+            status: 429,
+            headers: {
+              ...NO_STORE_HEADERS,
+              "Retry-After": String(rl.retryAfterSeconds),
+            },
+          }
+        );
+      }
+    } else {
+      recordMissingTrustedIp("GET /api/enquiry/token");
     }
 
     const minted = mintEnquiryToken();
@@ -43,13 +52,11 @@ export async function GET(req: Request) {
       },
       {
         status: 200,
-        headers: {
-          "Cache-Control": "no-store",
-        },
+        headers: NO_STORE_HEADERS,
       }
     );
   } catch (error) {
-    console.error("[GET /api/enquiry/token Error]:", error instanceof Error ? error.message : "unknown_error");
+    console.error("[GET /api/enquiry/token Error]:", extractDbErrorCause(error));
     return NextResponse.json(
       {
         success: false,
@@ -58,7 +65,7 @@ export async function GET(req: Request) {
       },
       {
         status: 500,
-        headers: { "Cache-Control": "no-store" },
+        headers: NO_STORE_HEADERS,
       }
     );
   }

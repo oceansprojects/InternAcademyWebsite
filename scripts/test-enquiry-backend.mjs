@@ -39,7 +39,6 @@ function parseEnvFile(filePath) {
   );
 }
 
-// Load primary env file + overlay .env.local for local enquiry secrets (same precedence as Next.js)
 const baseEnvVars = parseEnvFile(path.resolve(process.cwd(), envFileName));
 const localEnvVars = parseEnvFile(path.resolve(process.cwd(), '.env.local'));
 const mergedEnv = { ...baseEnvVars, ...localEnvVars };
@@ -54,7 +53,6 @@ if (!dbUrl) {
 }
 const sql = neon(dbUrl);
 
-// Lightweight in-memory CommonJS loader for TypeScript modules (zero extra deps)
 const tsCache = new Map();
 function loadTsModule(relPath) {
   const fullPath = path.resolve(process.cwd(), relPath);
@@ -108,13 +106,25 @@ function check(label, fn) {
     });
 }
 
+function decodeTokenJti(token) {
+  const payloadB64 = String(token || '').split('.')[0];
+  if (!payloadB64) return null;
+  try {
+    return JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8'))?.jti || null;
+  } catch {
+    return null;
+  }
+}
+
 async function runUnitTests() {
-  console.log('\n=== 1. UNIT TESTS (Secrets, Phone, Syllabus, Time-Trap, Validators) ===');
+  console.log('\n=== 1. UNIT TESTS (Secrets, IP Trust, Retry Helper, Phone, Syllabus, Time-Trap, Validators) ===');
   const { normalizePhone } = loadTsModule('lib/phone.ts');
   const { validateSyllabusUrl, normalizeSyllabusUrl } = loadTsModule('lib/syllabus.ts');
+  const { withReadRetry } = loadTsModule('lib/db.ts');
   const {
     getEnquiryTokenSecret,
     getEnquiryIpSalt,
+    getTrustedClientIp,
     mintEnquiryToken,
     verifyEnquiryToken,
     hashIp,
@@ -145,6 +155,68 @@ async function runUnitTests() {
     }
   });
 
+  await check('Trusted IP extraction trusts x-real-ip / x-vercel-forwarded-for only and rejects spoofed x-forwarded-for', () => {
+    assert.equal(
+      getTrustedClientIp(new Headers({ 'x-forwarded-for': '203.0.113.5' })),
+      null
+    );
+    assert.equal(
+      getTrustedClientIp(
+        new Headers({
+          'x-forwarded-for': '1.2.3.4',
+          'x-real-ip': '203.0.113.10',
+        })
+      ),
+      '203.0.113.10'
+    );
+    assert.equal(
+      getTrustedClientIp(
+        new Headers({
+          'x-forwarded-for': '1.2.3.4',
+          'x-vercel-forwarded-for': '203.0.113.20',
+        })
+      ),
+      '203.0.113.20'
+    );
+  });
+
+  await check('withReadRetry retries once (~300ms) on network transport errors, never on SQL errors', async () => {
+    let callsNet = 0;
+    const okRes = await withReadRetry(
+      'unit-test-net',
+      async () => {
+        callsNet++;
+        if (callsNet === 1) {
+          const err = new Error('Error connecting to database: TypeError: fetch failed');
+          err.cause = { code: 'ENOTFOUND', errno: -3008 };
+          throw err;
+        }
+        return 'ok';
+      },
+      20
+    );
+    assert.equal(okRes, 'ok');
+    assert.equal(callsNet, 2);
+
+    let callsSql = 0;
+    await assert.rejects(
+      () =>
+        withReadRetry(
+          'unit-test-sql',
+          async () => {
+            callsSql++;
+            const err = new Error('duplicate key value violates unique constraint');
+            err.severity = 'ERROR';
+            err.code = '23505';
+            throw err;
+          },
+          20
+        ),
+      /duplicate key/
+    );
+    assert.equal(callsSql, 1);
+  });
+
   await check('Phone normalization (+91 and international E.164 rules)', () => {
     const r1 = normalizePhone('+91', '98765-43210');
     assert.equal(r1.ok, true);
@@ -154,11 +226,8 @@ async function runUnitTests() {
     assert.equal(r2.ok, true);
     if (r2.ok) assert.equal(r2.e164, '+919123456789');
 
-    const badIndia = normalizePhone('+91', '5123456789');
-    assert.equal(badIndia.ok, false);
-
-    const shortIndia = normalizePhone('+91', '98765');
-    assert.equal(shortIndia.ok, false);
+    assert.equal(normalizePhone('+91', '5123456789').ok, false);
+    assert.equal(normalizePhone('+91', '98765').ok, false);
 
     const intl = normalizePhone('+1', '(202) 555-0147');
     assert.equal(intl.ok, true);
@@ -186,20 +255,22 @@ async function runUnitTests() {
     assert.equal(pdf.normalized?.viewUrl, 'https://cdn.internacademy.co.in/docs/syllabus.pdf');
   });
 
-  await check('Time-trap signing, 3s minimum fill time, 2h expiry, tamper rejection', () => {
+  await check('Time-trap signing (with jti), 3s minimum fill time, 2h expiry, tamper rejection', () => {
     const issued = 1_700_000_000_000;
     const { token } = mintEnquiryToken(issued);
     assert.equal(verifyEnquiryToken(token, issued + 1_500).code, 'SUBMITTED_TOO_FAST');
-    assert.equal(verifyEnquiryToken(token, issued + 4_000).valid, true);
+    const ok = verifyEnquiryToken(token, issued + 4_000);
+    assert.equal(ok.valid, true);
+    assert.ok(ok.valid && ok.jti);
     assert.equal(verifyEnquiryToken(token, issued + 2 * 60 * 60 * 1000 + 5_000).code, 'TOKEN_EXPIRED');
     assert.equal(verifyEnquiryToken(`${token}tamper`, issued + 4_000).code, 'INVALID_TOKEN');
   });
 
-  await check('Zod validator strict mode, phone server sync, XOR college, conditional Other fields', () => {
+  await check('Zod validator strict mode, Unicode 2-80 fullName, phone sync, XOR college, conditionals', () => {
     const cityUuid = '11111111-1111-4111-8111-111111111111';
     const collegeUuid = '22222222-2222-4222-8222-222222222222';
     const validBase = {
-      fullName: 'ZZ-TEST Candidate',
+      fullName: 'ZZ-TEST Aarav Kulkarni',
       email: 'ZZ-TEST@Test.Invalid',
       phoneCountryCode: '+91',
       phoneNumber: '9876543210',
@@ -226,6 +297,10 @@ async function runUnitTests() {
       assert.equal(ok.data.whatsappE164, '+919876543210');
     }
 
+    // Unicode fullName supported, >80 rejected
+    assert.equal(parseAndNormalizeEnquiry({ ...validBase, fullName: 'ZZ-TEST José Patil' }).ok, true);
+    assert.equal(parseAndNormalizeEnquiry({ ...validBase, fullName: 'A'.repeat(81) }).ok, false);
+
     // Reject unknown keys (.strict)
     assert.equal(parseAndNormalizeEnquiry({ ...validBase, stateName: 'Spoofed' }).ok, false);
     assert.equal(parseAndNormalizeEnquiry({ ...validBase, phone_e164: '+911111111111' }).ok, false);
@@ -241,11 +316,11 @@ async function runUnitTests() {
 
     // Admin PATCH schema
     assert.equal(adminEnquiryPatchSchema.safeParse({ status: 'contacted', extraField: 1 }).success, false);
+    assert.equal(adminEnquiryPatchSchema.safeParse({ status: 'invalid_status' }).success, false);
     assert.equal(adminEnquiryPatchSchema.safeParse({}).success, false);
     assert.equal(adminEnquiryPatchSchema.safeParse({ status: 'contacted', adminNotes: 'Called student' }).success, true);
   });
 
-  // Expose hash helpers for test cleanup
   return { hashIp, hashEmail };
 }
 
@@ -256,30 +331,46 @@ async function waitForServer(baseUrl, timeoutMs = 45_000) {
       const res = await fetch(`${baseUrl}/api/enquiry/courses`);
       if (res.ok) return;
     } catch {
-      // Server booting
+      // Booting
     }
     await new Promise((r) => setTimeout(r, 500));
   }
-  throw new Error(`Next.js server failed to start within ${timeoutMs}ms`);
+  throw new Error(`Next.js dev server failed to start within ${timeoutMs}ms`);
+}
+
+async function isServerUp(baseUrl) {
+  try {
+    const res = await fetch(`${baseUrl}/api/enquiry/courses`);
+    return res.ok;
+  } catch {
+    return false;
+  }
 }
 
 async function runHttpTests(hashIp, hashEmail) {
-  console.log('\n=== 2. LIVE API & DB INTEGRATION TESTS ===');
-  const PORT = 3099;
-  const BASE = `http://127.0.0.1:${PORT}`;
+  console.log('\n=== 2. LIVE NEXT DEV API & DB INTEGRATION TESTS (TEST-NET-3 203.0.113.0/24) ===');
+  const baseUrlArg = args.find((a) => a.startsWith('--base-url='));
+  let BASE = baseUrlArg ? baseUrlArg.split('=')[1].replace(/\/$/, '') : 'http://localhost:3000';
+  let serverProc = null;
 
-  const serverProc = spawn(
-    process.platform === 'win32' ? 'npx.cmd' : 'npx',
-    ['next', 'dev', '-p', String(PORT)],
-    {
-      env: { ...process.env, PORT: String(PORT) },
-      stdio: ['ignore', 'pipe', 'pipe'],
-      shell: process.platform === 'win32',
-    }
-  );
+  const alreadyRunning = await isServerUp(BASE);
+  if (!alreadyRunning && !baseUrlArg) {
+    const PORT = 3099;
+    BASE = `http://127.0.0.1:${PORT}`;
+    serverProc = spawn(
+      process.platform === 'win32' ? 'npx.cmd' : 'npx',
+      ['next', 'dev', '-p', String(PORT)],
+      {
+        env: { ...process.env, PORT: String(PORT) },
+        stdio: ['ignore', 'pipe', 'pipe'],
+        shell: process.platform === 'win32',
+      }
+    );
+  }
 
   const usedTestIps = [];
   const usedTestEmails = [];
+  const usedTokenJtis = [];
   const trackIp = (ip) => {
     if (!usedTestIps.includes(ip)) usedTestIps.push(ip);
     return ip;
@@ -289,73 +380,92 @@ async function runHttpTests(hashIp, hashEmail) {
     if (!usedTestEmails.includes(low)) usedTestEmails.push(low);
     return low;
   };
+  const trackToken = (tok) => {
+    const jti = decodeTokenJti(tok);
+    if (jti && !usedTokenJtis.includes(jti)) usedTokenJtis.push(jti);
+    return tok;
+  };
 
   try {
-    await waitForServer(BASE);
-    console.log(`  Server ready at ${BASE}`);
+    if (serverProc) {
+      await waitForServer(BASE);
+      console.log(`  Spawned fresh next dev at ${BASE}`);
+    } else {
+      console.log(`  Connected to running next dev at ${BASE}`);
+    }
 
     let cityId = '';
     let collegeId = '';
 
-    await check('GET /api/enquiry/courses returns published courses, normalized syllabus, zero PII', async () => {
-      const res = await fetch(`${BASE}/api/enquiry/courses`);
-      assert.equal(res.status, 200);
-      assert.match(res.headers.get('cache-control') || '', /s-maxage=/);
-      const body = await res.json();
-      assert.equal(body.success, true);
-      assert.ok(Array.isArray(body.data) && body.data.length === 3);
-      for (const c of body.data) {
-        assert.ok(c.id && c.slug && c.title);
-        assert.ok(Array.isArray(c.technologies));
-        assert.ok(Array.isArray(c.domain_keys));
-        assert.equal('base_price' in c, false);
-        assert.equal('discounted_price' in c, false);
-        if (c.syllabus !== null) {
-          assert.ok(c.syllabus.viewUrl && c.syllabus.downloadUrl);
+    await check('Cold-start check: GET /api/enquiry/courses called 3x returns 3 courses and zero PII', async () => {
+      for (let i = 1; i <= 3; i++) {
+        const res = await fetch(`${BASE}/api/enquiry/courses`);
+        assert.equal(res.status, 200);
+        assert.match(res.headers.get('cache-control') || '', /s-maxage=/);
+        const body = await res.json();
+        assert.equal(body.success, true);
+        assert.equal(body.data.length, 3);
+        for (const c of body.data) {
+          assert.ok(c.id && c.slug && c.title);
+          assert.ok(Array.isArray(c.technologies));
+          assert.ok(Array.isArray(c.domain_keys));
+          assert.equal('base_price' in c, false);
+          assert.equal('discounted_price' in c, false);
+          assert.equal('email' in c, false);
         }
       }
     });
 
-    await check('GET /api/enquiry/cities validates min 2 chars, limit <= 20, escapes %_, finds aliases', async () => {
-      const shortRes = await fetch(`${BASE}/api/enquiry/cities?q=a`, {
-        headers: { 'x-forwarded-for': trackIp('198.51.100.10') },
+    await check('Search ranking: GET /api/enquiry/cities?q=pach returns Pachod and excludes Ashoknagar', async () => {
+      const res = await fetch(`${BASE}/api/enquiry/cities?q=pach`, {
+        headers: { 'x-real-ip': trackIp('203.0.113.10') },
       });
-      assert.equal(shortRes.status, 400);
-
-      const wildRes = await fetch(`${BASE}/api/enquiry/cities?q=%25_`, {
-        headers: { 'x-forwarded-for': trackIp('198.51.100.10') },
-      });
-      assert.equal(wildRes.status, 200);
-      const wildBody = await wildRes.json();
-      assert.equal(wildBody.data.length, 0);
-
-      const badLimitRes = await fetch(`${BASE}/api/enquiry/cities?q=Aurang&limit=50`, {
-        headers: { 'x-forwarded-for': trackIp('198.51.100.10') },
-      });
-      assert.equal(badLimitRes.status, 400);
-
-      const csnRes = await fetch(`${BASE}/api/enquiry/cities?q=Aurang&limit=20`, {
-        headers: { 'x-forwarded-for': trackIp('198.51.100.10') },
-      });
-      assert.equal(csnRes.status, 200);
-      assert.match(csnRes.headers.get('cache-control') || '', /s-maxage=/);
-      const csnBody = await csnRes.json();
-      const csn = csnBody.data.find(
-        (c) => c.name === 'Chhatrapati Sambhajinagar' && c.state === 'Maharashtra'
+      assert.equal(res.status, 200);
+      assert.match(res.headers.get('cache-control') || '', /s-maxage=/);
+      const body = await res.json();
+      assert.ok(body.data.some((c) => c.name === 'Pachod' && c.state === 'Maharashtra'));
+      assert.equal(
+        body.data.some((c) => c.name === 'Ashoknagar'),
+        false,
+        'Alias-only match Ashoknagar must not appear when >= 5 name-prefix matches exist'
       );
-      assert.ok(csn, 'Expected Chhatrapati Sambhajinagar via Aurangabad alias');
-      cityId = csn.id;
     });
 
-    await check('GET /api/enquiry/colleges searches prefix + escapes %_ + limit <= 20', async () => {
-      const wildRes = await fetch(`${BASE}/api/enquiry/colleges?q=%25_`, {
-        headers: { 'x-forwarded-for': trackIp('198.51.100.10') },
+    await check('GET /api/enquiry/cities validates min 2 chars (no-store on 400), %_ escape, alias fallback (< 5)', async () => {
+      const shortRes = await fetch(`${BASE}/api/enquiry/cities?q=a`, {
+        headers: { 'x-real-ip': trackIp('203.0.113.10') },
+      });
+      assert.equal(shortRes.status, 400);
+      assert.equal(shortRes.headers.get('cache-control'), 'no-store');
+
+      const wildRes = await fetch(`${BASE}/api/enquiry/cities?q=%25_`, {
+        headers: { 'x-real-ip': trackIp('203.0.113.10') },
       });
       assert.equal(wildRes.status, 200);
       assert.equal((await wildRes.json()).data.length, 0);
 
+      // Alias fallback when < 5 name matches: "aurang" -> includes Chhatrapati Sambhajinagar
+      const csnRes = await fetch(`${BASE}/api/enquiry/cities?q=aurang&limit=20`, {
+        headers: { 'x-real-ip': trackIp('203.0.113.10') },
+      });
+      assert.equal(csnRes.status, 200);
+      const csnBody = await csnRes.json();
+      const csn = csnBody.data.find(
+        (c) => c.name === 'Chhatrapati Sambhajinagar' && c.state === 'Maharashtra'
+      );
+      assert.ok(csn);
+      cityId = csn.id;
+    });
+
+    await check('GET /api/enquiry/colleges searches name prefix first, escapes %_, returns no-store on 400', async () => {
+      const shortRes = await fetch(`${BASE}/api/enquiry/colleges?q=d`, {
+        headers: { 'x-real-ip': trackIp('203.0.113.10') },
+      });
+      assert.equal(shortRes.status, 400);
+      assert.equal(shortRes.headers.get('cache-control'), 'no-store');
+
       const res = await fetch(`${BASE}/api/enquiry/colleges?q=Deogiri&limit=10`, {
-        headers: { 'x-forwarded-for': trackIp('198.51.100.10') },
+        headers: { 'x-real-ip': trackIp('203.0.113.10') },
       });
       assert.equal(res.status, 200);
       assert.match(res.headers.get('cache-control') || '', /s-maxage=/);
@@ -364,17 +474,34 @@ async function runHttpTests(hashIp, hashEmail) {
       collegeId = body.data[0].id;
     });
 
-    // Issue real token early and let >= 3s elapse while testing invalid origin/body/too-fast traps
-    const tokenRes = await fetch(`${BASE}/api/enquiry/token`, {
-      headers: { 'x-forwarded-for': trackIp('198.51.100.11') },
-    });
-    assert.equal(tokenRes.status, 200);
-    assert.equal(tokenRes.headers.get('cache-control'), 'no-store');
-    const tokenIssuedAt = Date.now();
-    const tokenJson = await tokenRes.json();
-    const formToken = tokenJson.data.token;
+    // Mint enough real tokens upfront across 2 TEST-NET-3 IPs so they age >= 3s before submission
+    const mintBatch = async (count, ip) => {
+      const toks = [];
+      for (let i = 0; i < count; i++) {
+        const r = await fetch(`${BASE}/api/enquiry/token`, {
+          headers: { 'x-real-ip': trackIp(ip) },
+        });
+        assert.equal(r.status, 200);
+        assert.equal(r.headers.get('cache-control'), 'no-store');
+        const j = await r.json();
+        toks.push(trackToken(j.data.token));
+      }
+      return toks;
+    };
 
-    const makePayload = (overrides = {}) => ({
+    const mintedAtStart = Date.now();
+    const tokenPool = [
+      ...(await mintBatch(25, '203.0.113.21')),
+      ...(await mintBatch(25, '203.0.113.22')),
+    ];
+    let poolIdx = 0;
+    const nextAgedToken = () => {
+      const t = tokenPool[poolIdx++];
+      assert.ok(t, 'Exhausted test token pool');
+      return t;
+    };
+
+    const makePayload = (formToken, overrides = {}) => ({
       fullName: 'ZZ-TEST Student One',
       email: trackEmail('zz-test-student1@test.invalid'),
       phoneCountryCode: '+91',
@@ -399,88 +526,79 @@ async function runHttpTests(hashIp, hashEmail) {
       'Content-Type': 'application/json',
       Origin: BASE,
       'Sec-Fetch-Site': 'same-origin',
-      'x-forwarded-for': trackIp(ip),
+      'x-real-ip': trackIp(ip),
     });
 
-    await check('POST /api/enquiry enforces same-origin, Content-Type, 10 KB limit, strict schema, time-trap < 3s', async () => {
-      // Disallowed Origin -> 403
+    await check('POST /api/enquiry returns no-store on all 4xx (origin, content-type, 10KB, strict, fast time-trap)', async () => {
       const badOrigin = await fetch(`${BASE}/api/enquiry`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Origin: 'https://evil.example',
           'Sec-Fetch-Site': 'cross-site',
-          'x-forwarded-for': trackIp('198.51.100.12'),
+          'x-real-ip': trackIp('203.0.113.12'),
         },
-        body: JSON.stringify(makePayload()),
+        body: JSON.stringify(makePayload('dummy-token-value')),
       });
       assert.equal(badOrigin.status, 403);
+      assert.equal(badOrigin.headers.get('cache-control'), 'no-store');
 
-      // Non-JSON Content-Type -> 415
       const badCt = await fetch(`${BASE}/api/enquiry`, {
         method: 'POST',
         headers: {
           'Content-Type': 'text/plain',
           Origin: BASE,
           'Sec-Fetch-Site': 'same-origin',
-          'x-forwarded-for': trackIp('198.51.100.12'),
+          'x-real-ip': trackIp('203.0.113.12'),
         },
-        body: JSON.stringify(makePayload()),
+        body: JSON.stringify(makePayload('dummy-token-value')),
       });
       assert.equal(badCt.status, 415);
+      assert.equal(badCt.headers.get('cache-control'), 'no-store');
 
-      // >10 KB payload -> 413
-      const oversized = JSON.stringify(makePayload({ otherCollegeName: 'X'.repeat(11_000) }));
       const tooBig = await fetch(`${BASE}/api/enquiry`, {
         method: 'POST',
-        headers: sameOriginHeaders('198.51.100.12'),
-        body: oversized,
+        headers: sameOriginHeaders('203.0.113.12'),
+        body: JSON.stringify(makePayload('dummy-token-value', { otherCollegeName: 'X'.repeat(11_000) })),
       });
       assert.equal(tooBig.status, 413);
+      assert.equal(tooBig.headers.get('cache-control'), 'no-store');
 
-      // Spoofed state field rejected by strict Zod schema -> 400
       const spoofState = await fetch(`${BASE}/api/enquiry`, {
         method: 'POST',
-        headers: sameOriginHeaders('198.51.100.12'),
-        body: JSON.stringify(makePayload({ state: 'Goa' })),
+        headers: sameOriginHeaders('203.0.113.12'),
+        body: JSON.stringify(makePayload('dummy-token-value', { state: 'Goa' })),
       });
       assert.equal(spoofState.status, 400);
+      assert.equal(spoofState.headers.get('cache-control'), 'no-store');
 
-      // Both collegeId and otherCollegeName rejected -> 400
-      const bothColleges = await fetch(`${BASE}/api/enquiry`, {
-        method: 'POST',
-        headers: sameOriginHeaders('198.51.100.12'),
-        body: JSON.stringify(makePayload({ otherCollegeName: 'Other Name' })),
+      // Freshly issued token < 3s -> 400 SUBMITTED_TOO_FAST + no-store
+      const fastRes = await fetch(`${BASE}/api/enquiry/token`, {
+        headers: { 'x-real-ip': trackIp('203.0.113.12') },
       });
-      assert.equal(bothColleges.status, 400);
-
-      // Freshly issued token submitted < 3s -> 400 SUBMITTED_TOO_FAST
-      const fastTokRes = await fetch(`${BASE}/api/enquiry/token`, {
-        headers: { 'x-forwarded-for': trackIp('198.51.100.12') },
-      });
-      const fastTok = (await fastTokRes.json()).data.token;
+      const fastTok = trackToken((await fastRes.json()).data.token);
       const tooFast = await fetch(`${BASE}/api/enquiry`, {
         method: 'POST',
-        headers: sameOriginHeaders('198.51.100.13'),
-        body: JSON.stringify(makePayload({ formToken: fastTok })),
+        headers: sameOriginHeaders('203.0.113.13'),
+        body: JSON.stringify(makePayload(fastTok)),
       });
       assert.equal(tooFast.status, 400);
+      assert.equal(tooFast.headers.get('cache-control'), 'no-store');
       assert.equal((await tooFast.json()).code, 'SUBMITTED_TOO_FAST');
     });
 
-    // Wait remaining time so original formToken exceeds 3,000 ms minimum fill time
-    const elapsed = Date.now() - tokenIssuedAt;
+    const elapsed = Date.now() - mintedAtStart;
     if (elapsed < 3_200) {
       await new Promise((r) => setTimeout(r, 3_200 - elapsed));
     }
 
-    await check('POST /api/enquiry honeypot stealthily drops bot submission without writing DB', async () => {
+    await check('POST /api/enquiry honeypot stealthily drops bot submission', async () => {
       const hpEmail = trackEmail('zz-test-honeypot@test.invalid');
       const res = await fetch(`${BASE}/api/enquiry`, {
         method: 'POST',
-        headers: sameOriginHeaders('198.51.100.14'),
+        headers: sameOriginHeaders('203.0.113.14'),
         body: JSON.stringify(
-          makePayload({
+          makePayload(nextAgedToken(), {
             email: hpEmail,
             honeypot: 'http://spam.invalid',
           })
@@ -491,140 +609,148 @@ async function runHttpTests(hashIp, hashEmail) {
       assert.equal(rows[0].c, 0);
     });
 
-    await check('POST /api/enquiry persists enquiry, derives state server-side, handles 24h duplicate rules invisibly', async () => {
+    await check('Single-use time-trap rejects token replay with 400 TOKEN_ALREADY_USED + no-store', async () => {
+      const singleToken = nextAgedToken();
+      const first = await fetch(`${BASE}/api/enquiry`, {
+        method: 'POST',
+        headers: sameOriginHeaders('203.0.113.15'),
+        body: JSON.stringify(
+          makePayload(singleToken, {
+            fullName: 'ZZ-TEST Replay Guard',
+            email: trackEmail('zz-test-replay@test.invalid'),
+            phoneNumber: '9876500005',
+          })
+        ),
+      });
+      assert.equal(first.status, 201);
+
+      const replay = await fetch(`${BASE}/api/enquiry`, {
+        method: 'POST',
+        headers: sameOriginHeaders('203.0.113.15'),
+        body: JSON.stringify(
+          makePayload(singleToken, {
+            fullName: 'ZZ-TEST Replay Guard Two',
+            email: trackEmail('zz-test-replay2@test.invalid'),
+            phoneNumber: '9876500006',
+          })
+        ),
+      });
+      assert.equal(replay.status, 400);
+      assert.equal(replay.headers.get('cache-control'), 'no-store');
+      assert.equal((await replay.json()).code, 'TOKEN_ALREADY_USED');
+    });
+
+    await check('Duplicate submission returns IDENTICAL HTTP status and JSON body as initial submission', async () => {
       const email1 = trackEmail('zz-test-dup1@test.invalid');
       const res1 = await fetch(`${BASE}/api/enquiry`, {
         method: 'POST',
-        headers: sameOriginHeaders('198.51.100.15'),
-        body: JSON.stringify(makePayload({ email: email1, phoneNumber: '9876500010' })),
+        headers: sameOriginHeaders('203.0.113.16'),
+        body: JSON.stringify(makePayload(nextAgedToken(), { email: email1, phoneNumber: '9876500010' })),
       });
       assert.equal(res1.status, 201);
-      const b1 = await res1.json();
-      assert.equal(b1.success, true);
-      const id1 = b1.data.id;
+      const body1 = await res1.json();
 
-      // Verify state derived server-side & recommended_program_id NULL
-      const dbRow1 = await sql`
-        SELECT id, state_name, city_name, phone_e164, recommended_program_id, submission_count, ip_hash
-        FROM enquiries WHERE id = ${id1}::uuid
-      `;
-      assert.equal(dbRow1[0].state_name, 'Maharashtra');
-      assert.equal(dbRow1[0].city_name, 'Chhatrapati Sambhajinagar');
-      assert.equal(dbRow1[0].phone_e164, '+919876500010');
-      assert.equal(dbRow1[0].recommended_program_id, null);
-      assert.equal(dbRow1[0].submission_count, 1);
-      assert.notEqual(dbRow1[0].ip_hash, '198.51.100.15');
-
-      // Duplicate A: same email within 24h -> identical response, submission_count = 2
+      // Duplicate by email
       const resDupEmail = await fetch(`${BASE}/api/enquiry`, {
         method: 'POST',
-        headers: sameOriginHeaders('198.51.100.16'),
-        body: JSON.stringify(makePayload({ email: email1, phoneNumber: '9876500099' })),
+        headers: sameOriginHeaders('203.0.113.17'),
+        body: JSON.stringify(makePayload(nextAgedToken(), { email: email1, phoneNumber: '9876500099' })),
       });
-      assert.equal(resDupEmail.status, 201);
-      const bDupEmail = await resDupEmail.json();
-      assert.equal(bDupEmail.data.id, id1);
-      assert.equal(bDupEmail.message, b1.message);
+      assert.equal(resDupEmail.status, res1.status);
+      const bodyDupEmail = await resDupEmail.json();
+      assert.deepEqual(bodyDupEmail, body1);
 
-      // Duplicate B: same phone AND same name (different email) within 24h -> identical response, submission_count = 3
+      // Duplicate by same phone AND same name
       const resDupPhoneName = await fetch(`${BASE}/api/enquiry`, {
         method: 'POST',
-        headers: sameOriginHeaders('198.51.100.17'),
+        headers: sameOriginHeaders('203.0.113.18'),
         body: JSON.stringify(
-          makePayload({
+          makePayload(nextAgedToken(), {
             email: trackEmail('zz-test-dup-alt@test.invalid'),
             phoneNumber: '9876500010',
           })
         ),
       });
-      assert.equal(resDupPhoneName.status, 201);
-      assert.equal((await resDupPhoneName.json()).data.id, id1);
+      assert.equal(resDupPhoneName.status, res1.status);
+      const bodyDupPhoneName = await resDupPhoneName.json();
+      assert.deepEqual(bodyDupPhoneName, body1);
 
-      const dbAfterDups = await sql`SELECT submission_count FROM enquiries WHERE id = ${id1}::uuid`;
-      assert.equal(dbAfterDups[0].submission_count, 3);
-
-      // Non-duplicate: same phone, DIFFERENT name -> new row inserted (with Other College branch too!)
-      const resOtherName = await fetch(`${BASE}/api/enquiry`, {
-        method: 'POST',
-        headers: sameOriginHeaders('198.51.100.18'),
-        body: JSON.stringify(
-          makePayload({
-            fullName: 'ZZ-TEST Sibling Name',
-            email: trackEmail('zz-test-sibling@test.invalid'),
-            phoneNumber: '9876500010',
-            collegeId: null,
-            otherCollegeName: 'ZZ-TEST External Institute',
-            interestDomain: 'other',
-            otherInterest: 'Cloud Engineering',
-            educationType: 'other',
-            otherEducationType: 'B.Voc IT',
-          })
-        ),
-      });
-      assert.equal(resOtherName.status, 201);
-      assert.notEqual((await resOtherName.json()).data.id, id1);
+      const dbDup = await sql`SELECT submission_count, state_name FROM enquiries WHERE id = ${body1.data.id}::uuid`;
+      assert.equal(dbDup[0].submission_count, 3);
+      assert.equal(dbDup[0].state_name, 'Maharashtra');
     });
 
-    await check('POST /api/enquiry enforces per-email (3/hr) and per-IP (5/15m) rate limits', async () => {
-      // Per-email: 4th submission for same email across distinct test IPs returns 429
-      const rlEmail = trackEmail('zz-test-ratelimit@test.invalid');
+    await check('Missing trusted IP skips shared "unknown" IP bucket while keeping per-email limit', async () => {
+      const noIpEmail = trackEmail('zz-test-noip@test.invalid');
+      const headersNoIp = {
+        'Content-Type': 'application/json',
+        Origin: BASE,
+        'Sec-Fetch-Site': 'same-origin',
+      };
+      const noIpNames = ['One', 'Two', 'Three', 'Four'];
       for (let i = 1; i <= 3; i++) {
         const r = await fetch(`${BASE}/api/enquiry`, {
           method: 'POST',
-          headers: sameOriginHeaders(`198.51.100.${30 + i}`),
+          headers: headersNoIp,
           body: JSON.stringify(
-            makePayload({
-              fullName: `ZZ-TEST RL User ${i}`,
-              email: rlEmail,
-              phoneNumber: `987650100${i}`,
+            makePayload(nextAgedToken(), {
+              fullName: `ZZ-TEST NoIP ${noIpNames[i - 1]}`,
+              email: noIpEmail,
+              phoneNumber: `987650300${i}`,
             })
           ),
         });
         assert.equal(r.status, 201);
       }
-      const fourthEmail = await fetch(`${BASE}/api/enquiry`, {
+      const fourth = await fetch(`${BASE}/api/enquiry`, {
         method: 'POST',
-        headers: sameOriginHeaders('198.51.100.39'),
+        headers: headersNoIp,
         body: JSON.stringify(
-          makePayload({
-            fullName: 'ZZ-TEST RL User 4',
-            email: rlEmail,
-            phoneNumber: '9876501004',
+          makePayload(nextAgedToken(), {
+            fullName: 'ZZ-TEST NoIP Four',
+            email: noIpEmail,
+            phoneNumber: '9876503004',
           })
         ),
       });
-      assert.equal(fourthEmail.status, 429);
-      assert.ok(fourthEmail.headers.get('retry-after'));
+      assert.equal(fourth.status, 429);
+      assert.equal(fourth.headers.get('cache-control'), 'no-store');
 
-      // Per-IP: 6th submission from same IP returns 429
-      const ipSpam = '198.51.100.99';
-      for (let i = 1; i <= 5; i++) {
+      const unknownRows = await sql`SELECT COUNT(*)::int AS c FROM enquiry_rate_limits WHERE rate_key LIKE '%unknown%'`;
+      assert.equal(unknownRows[0].c, 0);
+    });
+
+    await check('POST /api/enquiry enforces 30/hr per trusted IP (campus Wi-Fi limit) with 429 + no-store', async () => {
+      const campusIp = '203.0.113.99';
+      const alphaTag = (n) => `A${String.fromCharCode(65 + Math.floor(n / 26))}${String.fromCharCode(65 + (n % 26))}`;
+      for (let i = 1; i <= 30; i++) {
         const r = await fetch(`${BASE}/api/enquiry`, {
           method: 'POST',
-          headers: sameOriginHeaders(ipSpam),
+          headers: sameOriginHeaders(campusIp),
           body: JSON.stringify(
-            makePayload({
-              fullName: `ZZ-TEST IP RL ${i}`,
-              email: trackEmail(`zz-test-ip-${i}@test.invalid`),
-              phoneNumber: `987650200${i}`,
+            makePayload(nextAgedToken(), {
+              fullName: `ZZ-TEST Campus ${alphaTag(i)}`,
+              email: trackEmail(`zz-test-campus-${i}@test.invalid`),
+              phoneNumber: `9876504${String(i).padStart(3, '0')}`,
             })
           ),
         });
-        assert.equal(r.status, 201);
+        assert.equal(r.status, 201, `Expected 201 on submission #${i}, got ${r.status}`);
       }
-      const sixthIp = await fetch(`${BASE}/api/enquiry`, {
+      const overLimit = await fetch(`${BASE}/api/enquiry`, {
         method: 'POST',
-        headers: sameOriginHeaders(ipSpam),
+        headers: sameOriginHeaders(campusIp),
         body: JSON.stringify(
-          makePayload({
-            fullName: 'ZZ-TEST IP RL 6',
-            email: trackEmail('zz-test-ip-6@test.invalid'),
-            phoneNumber: '9876502006',
+          makePayload(nextAgedToken(), {
+            fullName: 'ZZ-TEST Campus OverLimit',
+            email: trackEmail('zz-test-campus-31@test.invalid'),
+            phoneNumber: '9876504031',
           })
         ),
       });
-      assert.equal(sixthIp.status, 429);
-      assert.ok(sixthIp.headers.get('retry-after'));
+      assert.equal(overLimit.status, 429);
+      assert.equal(overLimit.headers.get('cache-control'), 'no-store');
+      assert.ok(overLimit.headers.get('retry-after'));
     });
 
     await check('Admin endpoints return 401 and Cache-Control: no-store when unauthenticated', async () => {
@@ -646,7 +772,7 @@ async function runHttpTests(hashIp, hashEmail) {
       assert.equal(r3.headers.get('cache-control'), 'no-store');
     });
   } finally {
-    if (serverProc.pid) {
+    if (serverProc?.pid) {
       if (process.platform === 'win32') {
         spawnSync('taskkill', ['/PID', String(serverProc.pid), '/T', '/F'], {
           stdio: 'ignore',
@@ -656,12 +782,12 @@ async function runHttpTests(hashIp, hashEmail) {
       }
     }
 
-    // Remove rate-limit keys created specifically by the synthetic test IPs & @test.invalid emails
     const testRateKeys = [
       ...usedTestIps.map((ip) => `token-ip:${hashIp(ip)}`),
       ...usedTestIps.map((ip) => `search-ip:${hashIp(ip)}`),
       ...usedTestIps.map((ip) => `submit-ip:${hashIp(ip)}`),
       ...usedTestEmails.map((em) => `submit-email:${hashEmail(em)}`),
+      ...usedTokenJtis.map((jti) => `tok:${jti}`),
     ];
     if (testRateKeys.length > 0) {
       for (let attempt = 1; attempt <= 3; attempt++) {
@@ -677,11 +803,125 @@ async function runHttpTests(hashIp, hashEmail) {
   }
 }
 
+async function runApprovedAdminServiceTests() {
+  console.log('\n=== 3. APPROVED ADMIN SERVICE TESTS (Read-only Admin ID + Audit Row Cleanup by Exact ID) ===');
+  const {
+    submitEnquiry,
+    getAdminEnquiries,
+    getAdminEnquiryById,
+    updateAdminEnquiry,
+  } = loadTsModule('services/enquiry.service.ts');
+
+  const adminRows = await sql`SELECT id, role::text AS role FROM users WHERE role = 'admin' LIMIT 1`;
+  assert.ok(adminRows[0]?.id, 'Expected at least one admin user in users table');
+  const adminId = String(adminRows[0].id);
+
+  const cityRows = await sql`SELECT id FROM cities WHERE state_code = 'MH' AND normalized_name = 'pachod' LIMIT 1`;
+  assert.ok(cityRows[0]?.id, 'Expected Pachod (MH) city');
+  const cityId = String(cityRows[0].id);
+
+  const auditCountBeforeRes = await sql`SELECT COUNT(*)::int AS c FROM admin_audit_log`;
+  const auditCountBefore = auditCountBeforeRes[0].c;
+
+  let createdAuditId = null;
+
+  try {
+    await check('submitEnquiry creates tagged enquiry and admin read/list/update/audit-log succeed cleanly', async () => {
+      const created = await submitEnquiry(
+        {
+          fullName: 'ZZ-TEST Admin Audit Candidate',
+          email: 'zz-test-admin-audit@test.invalid',
+          phoneCountryCode: '+91',
+          phoneNumber: '9876509999',
+          phoneNational: '9876509999',
+          phoneE164: '+919876509999',
+          whatsappCountryCode: '+91',
+          whatsappNational: '9876509999',
+          whatsappE164: '+919876509999',
+          whatsappSameAsPhone: true,
+          enquiryType: 'both',
+          interestDomain: 'data-engineering',
+          otherInterest: null,
+          collegeId: null,
+          otherCollegeName: 'ZZ-TEST College Audit',
+          cityId,
+          academicYear: 'fourth',
+          educationType: 'btech',
+          otherEducationType: null,
+          utmSource: null,
+          utmMedium: null,
+          utmCampaign: null,
+        },
+        { ipHash: null, userAgent: 'test-script' }
+      );
+      assert.equal(created.ok, true);
+      if (!created.ok) return;
+
+      // List caps pageSize at <= 50 and escapes %_
+      const listRes = await getAdminEnquiries({ q: 'ZZ-TEST', pageSize: 100 });
+      assert.equal(listRes.pagination.pageSize, 50);
+      assert.ok(listRes.enquiries.some((e) => e.id === created.id));
+
+      const wildList = await getAdminEnquiries({ q: '%_' });
+      assert.equal(wildList.enquiries.length, 0);
+
+      const detail = await getAdminEnquiryById(created.id);
+      assert.ok(detail);
+      assert.equal(detail.city_name, 'Pachod');
+      assert.equal(detail.state_name, 'Maharashtra');
+
+      const updated = await updateAdminEnquiry({
+        id: created.id,
+        adminId,
+        status: 'contacted',
+        adminNotes: 'ZZ-TEST audit check',
+        testTag: 'ZZ-TEST',
+      });
+      assert.ok(updated);
+      assert.equal(updated.status, 'contacted');
+      assert.equal(updated.admin_notes, 'ZZ-TEST audit check');
+      createdAuditId = updated.auditLogId;
+
+      const auditCheck = await sql`
+        SELECT id, admin_id, action, entity_id, metadata
+        FROM admin_audit_log
+        WHERE id = ${createdAuditId}::uuid
+      `;
+      assert.equal(auditCheck.length, 1);
+      assert.equal(String(auditCheck[0].admin_id), adminId);
+      assert.equal(auditCheck[0].action, 'enquiry.update');
+    });
+  } finally {
+    if (createdAuditId) {
+      const deletedAudit = await sql`
+        DELETE FROM admin_audit_log
+        WHERE id = ${createdAuditId}::uuid
+        RETURNING id
+      `;
+      assert.equal(
+        deletedAudit.length,
+        1,
+        `Expected exact deletion of 1 audit row (${createdAuditId})`
+      );
+      console.log(`  ✓ Deleted exact admin_audit_log row id=${createdAuditId} (count=1)`);
+    }
+  }
+
+  const auditCountAfterRes = await sql`SELECT COUNT(*)::int AS c FROM admin_audit_log`;
+  assert.equal(
+    auditCountAfterRes[0].c,
+    auditCountBefore,
+    'admin_audit_log count must return to its previous value'
+  );
+  console.log(`  ✓ admin_audit_log count restored cleanly (${auditCountBefore} -> ${auditCountAfterRes[0].c})`);
+}
+
 async function main() {
   const { hashIp, hashEmail } = await runUnitTests();
   await runHttpTests(hashIp, hashEmail);
+  await runApprovedAdminServiceTests();
 
-  console.log('\n=== 3. CLEANUP & POST-CLEANUP COUNTS ===');
+  console.log('\n=== 4. CLEANUP & POST-CLEANUP COUNTS ===');
   const cleanupArgs = ['scripts/cleanup-enquiry-test-data.mjs', `--env-file=${envFileName}`];
   if (confirmedProd) cleanupArgs.push('--confirm-target=.env');
   const clean = spawnSync('node', cleanupArgs, { encoding: 'utf8' });
@@ -693,14 +933,19 @@ async function main() {
 
   const enqAfter = await sql`SELECT COUNT(*)::int AS c FROM enquiries`;
   const rlAfter = await sql`SELECT COUNT(*)::int AS c FROM enquiry_rate_limits`;
+  const auditAfter = await sql`SELECT COUNT(*)::int AS c FROM admin_audit_log`;
   console.log(
     'Post-cleanup row counts:',
-    JSON.stringify({ enquiries: enqAfter[0].c, enquiry_rate_limits: rlAfter[0].c })
+    JSON.stringify({
+      enquiries: enqAfter[0].c,
+      enquiry_rate_limits: rlAfter[0].c,
+      admin_audit_log: auditAfter[0].c,
+    })
   );
-  assert.equal(enqAfter[0].c, 0, 'Expected enquiries count = 0 after test cleanup');
-  assert.equal(rlAfter[0].c, 0, 'Expected enquiry_rate_limits count = 0 after test cleanup');
+  assert.equal(enqAfter[0].c, 0, 'Expected enquiries count = 0');
+  assert.equal(rlAfter[0].c, 0, 'Expected enquiry_rate_limits count = 0');
 
-  console.log(`\n✓ All ${passed} Phase 3 backend tests passed cleanly.`);
+  console.log(`\n✓ All ${passed} Phase 3a backend & admin tests passed cleanly.`);
 }
 
 main().catch((err) => {

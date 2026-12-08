@@ -38,11 +38,11 @@ export const enquirySubmissionSchema = z
     fullName: z
       .string({ error: "Full name is required." })
       .transform(sanitizeEnquiryText)
-      .refine((v) => v.length >= 2 && v.length <= 120, {
-        message: "Full name must be between 2 and 120 characters.",
+      .refine((v) => v.length >= 2 && v.length <= 80, {
+        message: "Full name must be between 2 and 80 characters.",
       })
-      .refine((v) => (v.match(/[A-Za-z]/g) || []).length >= 2, {
-        message: "Enter a valid full name.",
+      .refine((v) => /^[\p{L}\s.'-]+$/u.test(v) && (v.match(/\p{L}/gu) || []).length >= 2, {
+        message: "Enter a valid full name using letters, spaces, periods, apostrophes, or hyphens.",
       }),
 
     email: z
@@ -158,13 +158,13 @@ export const enquirySubmissionSchema = z
       }
     }
 
-    const otherInterestClean = cleanOptionalText(data.otherInterest, 120);
+    const otherInterestClean = cleanOptionalText(data.otherInterest, 100);
     if (data.interestDomain === "other") {
       if (!otherInterestClean || otherInterestClean.length < 2) {
         ctx.addIssue({
           code: "custom",
           path: ["otherInterest"],
-          message: "Please specify your area of interest (min 2 characters).",
+          message: "Please specify your area of interest (2 to 100 characters).",
         });
       }
     } else if (otherInterestClean !== null) {
@@ -193,13 +193,13 @@ export const enquirySubmissionSchema = z
       });
     }
 
-    const otherEduClean = cleanOptionalText(data.otherEducationType, 120);
+    const otherEduClean = cleanOptionalText(data.otherEducationType, 100);
     if (data.educationType === "other") {
       if (!otherEduClean || otherEduClean.length < 2) {
         ctx.addIssue({
           code: "custom",
           path: ["otherEducationType"],
-          message: "Please specify your degree or qualification (min 2 characters).",
+          message: "Please specify your degree or qualification (2 to 100 characters).",
         });
       }
     } else if (otherEduClean !== null) {
@@ -311,7 +311,7 @@ export function parseAndNormalizeEnquiry(raw: unknown):
       interestDomain: input.interestDomain,
       otherInterest:
         input.interestDomain === "other"
-          ? cleanOptionalText(input.otherInterest, 120)
+          ? cleanOptionalText(input.otherInterest, 100)
           : null,
       collegeId: input.collegeId ?? null,
       otherCollegeName: input.collegeId
@@ -322,7 +322,7 @@ export function parseAndNormalizeEnquiry(raw: unknown):
       educationType: input.educationType,
       otherEducationType:
         input.educationType === "other"
-          ? cleanOptionalText(input.otherEducationType, 120)
+          ? cleanOptionalText(input.otherEducationType, 100)
           : null,
       utmSource: cleanOptionalText(input.utmSource, 120),
       utmMedium: cleanOptionalText(input.utmMedium, 120),

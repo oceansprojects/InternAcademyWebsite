@@ -1,4 +1,4 @@
-import { sql } from "../lib/db";
+import { sql, withReadRetry } from "../lib/db";
 import { normalizeSyllabusUrl, type NormalizedSyllabus } from "../lib/syllabus";
 import type { NormalizedEnquiryPayload } from "../validators/enquiry.validator";
 import type { EnquiryStatus } from "../constants/enquiry";
@@ -56,7 +56,7 @@ function normalizeLookupQuery(raw: string): string {
 export async function getPublishedEnquiryCourses(): Promise<
   PublicEnquiryCourse[]
 > {
-  const rows = await sql`
+  const rows = await withReadRetry("GET /api/enquiry/courses", () => sql`
     SELECT
       p.id,
       p.slug,
@@ -96,7 +96,7 @@ export async function getPublishedEnquiryCourses(): Promise<
     FROM programs p
     WHERE p.is_published = TRUE
     ORDER BY p.is_popular DESC, p.created_at ASC
-  `;
+  `);
 
   return rows.map((row) => ({
     id: String(row.id),
@@ -129,7 +129,8 @@ export async function getPublishedEnquiryCourses(): Promise<
 }
 
 /**
- * Search active colleges by prefix using LOWER() text_pattern_ops indexes and aliases.
+ * Search active colleges: ranks name-prefix matches first, and only includes
+ * alias/city-only matches when fewer than 5 name-prefix matches exist.
  */
 export async function searchEnquiryColleges(
   query: string,
@@ -142,39 +143,64 @@ export async function searchEnquiryColleges(
     return [];
   }
 
+  const normKey = normLower || rawLower;
   const rawPrefix = `${escapeLikePrefix(rawLower)}%`;
-  const normPrefix = `${escapeLikePrefix(normLower || rawLower)}%`;
+  const normPrefix = `${escapeLikePrefix(normKey)}%`;
 
-  const rows = await sql`
-    SELECT
-      id,
-      name,
-      city
-    FROM colleges
-    WHERE is_active = TRUE
-      AND (
-        LOWER(name) LIKE ${rawPrefix} ESCAPE '\'
-        OR LOWER(normalized_name) LIKE ${normPrefix} ESCAPE '\'
-        OR LOWER(city) LIKE ${rawPrefix} ESCAPE '\'
-        OR normalized_aliases @> ARRAY[${normLower || rawLower}]::text[]
-        OR EXISTS (
-          SELECT 1
-          FROM unnest(normalized_aliases) AS a
-          WHERE LOWER(a) LIKE ${normPrefix} ESCAPE '\'
+  const rows = await withReadRetry("GET /api/enquiry/colleges", () => sql`
+    WITH name_matches AS (
+      SELECT
+        id,
+        name,
+        city,
+        CASE
+          WHEN LOWER(normalized_name) = ${normKey} THEN 0
+          WHEN LOWER(normalized_name) LIKE ${normPrefix} ESCAPE '\' THEN 1
+          ELSE 2
+        END AS rank_score
+      FROM colleges
+      WHERE is_active = TRUE
+        AND (
+          LOWER(name) LIKE ${rawPrefix} ESCAPE '\'
+          OR LOWER(normalized_name) LIKE ${normPrefix} ESCAPE '\'
         )
-      )
-    ORDER BY
-      CASE
-        WHEN LOWER(normalized_name) = ${normLower || rawLower} THEN 0
-        WHEN LOWER(normalized_name) LIKE ${normPrefix} ESCAPE '\' THEN 1
-        WHEN LOWER(name) LIKE ${rawPrefix} ESCAPE '\' THEN 2
-        WHEN LOWER(city) LIKE ${rawPrefix} ESCAPE '\' THEN 3
-        ELSE 4
-      END,
-      name ASC,
-      city ASC
+      ORDER BY rank_score ASC, name ASC, city ASC
+      LIMIT ${safeLimit}
+    ),
+    alias_matches AS (
+      SELECT
+        id,
+        name,
+        city,
+        CASE
+          WHEN LOWER(city) LIKE ${rawPrefix} ESCAPE '\' THEN 3
+          ELSE 4
+        END AS rank_score
+      FROM colleges
+      WHERE is_active = TRUE
+        AND (SELECT COUNT(*) FROM name_matches) < 5
+        AND id NOT IN (SELECT id FROM name_matches)
+        AND (
+          LOWER(city) LIKE ${rawPrefix} ESCAPE '\'
+          OR normalized_aliases @> ARRAY[${normKey}]::text[]
+          OR EXISTS (
+            SELECT 1
+            FROM unnest(normalized_aliases) AS a
+            WHERE LOWER(a) LIKE ${normPrefix} ESCAPE '\'
+          )
+        )
+      ORDER BY rank_score ASC, name ASC, city ASC
+      LIMIT ${safeLimit}
+    )
+    SELECT id, name, city
+    FROM (
+      SELECT * FROM name_matches
+      UNION ALL
+      SELECT * FROM alias_matches
+    ) combined
+    ORDER BY rank_score ASC, name ASC, city ASC
     LIMIT ${safeLimit}
-  `;
+  `);
 
   return rows.map((r) => ({
     id: String(r.id),
@@ -184,7 +210,8 @@ export async function searchEnquiryColleges(
 }
 
 /**
- * Search active Indian cities by prefix using LOWER() text_pattern_ops indexes and aliases.
+ * Search active Indian cities: ranks name-prefix matches first, and only includes
+ * alias-only matches when fewer than 5 name-prefix matches exist.
  */
 export async function searchEnquiryCities(
   query: string,
@@ -197,40 +224,77 @@ export async function searchEnquiryCities(
     return [];
   }
 
+  const normKey = normLower || rawLower;
   const rawPrefix = `${escapeLikePrefix(rawLower)}%`;
-  const normPrefix = `${escapeLikePrefix(normLower || rawLower)}%`;
+  const normPrefix = `${escapeLikePrefix(normKey)}%`;
 
-  const rows = await sql`
-    SELECT
-      id,
-      name,
-      state_name,
-      state_code
-    FROM cities
-    WHERE is_active = TRUE
-      AND (
-        LOWER(name) LIKE ${rawPrefix} ESCAPE '\'
-        OR LOWER(normalized_name) LIKE ${normPrefix} ESCAPE '\'
-        OR normalized_aliases @> ARRAY[${normLower || rawLower}]::text[]
-        OR EXISTS (
-          SELECT 1
-          FROM unnest(normalized_aliases) AS a
-          WHERE LOWER(a) LIKE ${normPrefix} ESCAPE '\'
+  const rows = await withReadRetry("GET /api/enquiry/cities", () => sql`
+    WITH name_matches AS (
+      SELECT
+        id,
+        name,
+        state_name,
+        state_code,
+        CASE
+          WHEN LOWER(normalized_name) = ${normKey} THEN 0
+          WHEN LOWER(normalized_name) LIKE ${normPrefix} ESCAPE '\' THEN 1
+          ELSE 2
+        END AS rank_score
+      FROM cities
+      WHERE is_active = TRUE
+        AND (
+          LOWER(name) LIKE ${rawPrefix} ESCAPE '\'
+          OR LOWER(normalized_name) LIKE ${normPrefix} ESCAPE '\'
         )
-      )
+      ORDER BY
+        rank_score ASC,
+        CASE WHEN state_code = 'MH' THEN 0 ELSE 1 END,
+        name ASC,
+        state_name ASC
+      LIMIT ${safeLimit}
+    ),
+    alias_matches AS (
+      SELECT
+        id,
+        name,
+        state_name,
+        state_code,
+        CASE
+          WHEN normalized_aliases @> ARRAY[${normKey}]::text[] THEN 3
+          ELSE 4
+        END AS rank_score
+      FROM cities
+      WHERE is_active = TRUE
+        AND (SELECT COUNT(*) FROM name_matches) < 5
+        AND id NOT IN (SELECT id FROM name_matches)
+        AND (
+          normalized_aliases @> ARRAY[${normKey}]::text[]
+          OR EXISTS (
+            SELECT 1
+            FROM unnest(normalized_aliases) AS a
+            WHERE LOWER(a) LIKE ${normPrefix} ESCAPE '\'
+          )
+        )
+      ORDER BY
+        rank_score ASC,
+        CASE WHEN state_code = 'MH' THEN 0 ELSE 1 END,
+        name ASC,
+        state_name ASC
+      LIMIT ${safeLimit}
+    )
+    SELECT id, name, state_name, state_code
+    FROM (
+      SELECT * FROM name_matches
+      UNION ALL
+      SELECT * FROM alias_matches
+    ) combined
     ORDER BY
-      CASE
-        WHEN LOWER(normalized_name) = ${normLower || rawLower} THEN 0
-        WHEN LOWER(normalized_name) LIKE ${normPrefix} ESCAPE '\' THEN 1
-        WHEN LOWER(name) LIKE ${rawPrefix} ESCAPE '\' THEN 2
-        WHEN normalized_aliases @> ARRAY[${normLower || rawLower}]::text[] THEN 3
-        ELSE 4
-      END,
+      rank_score ASC,
       CASE WHEN state_code = 'MH' THEN 0 ELSE 1 END,
       name ASC,
       state_name ASC
     LIMIT ${safeLimit}
-  `;
+  `);
 
   return rows.map((r) => ({
     id: String(r.id),
@@ -245,16 +309,11 @@ export type SubmitEnquiryResult =
   | { ok: false; code: "INVALID_CITY" | "INVALID_COLLEGE"; message: string };
 
 /**
- * Persist or deduplicate an enquiry submission.
- * - Derives city_name and state_name server-side from cities(id)
- * - Verifies college_id exists when provided
- * - Duplicate rule (within 24h): same email OR (same phone_e164 AND same full_name)
- *   -> updates submission_count and last_submitted_at and returns identical success id
- * - recommended_program_id stays NULL until domain mappings are added in Phase 4.
+ * Persist or deduplicate an enquiry submission (never retried automatically).
  */
 export async function submitEnquiry(
   payload: NormalizedEnquiryPayload,
-  meta: { ipHash: string; userAgent: string | null }
+  meta: { ipHash: string | null; userAgent: string | null }
 ): Promise<SubmitEnquiryResult> {
   const cityRows = await sql`
     SELECT id, name, state_name
@@ -394,7 +453,7 @@ export interface AdminEnquiriesQuery {
 
 export async function getAdminEnquiries(params: AdminEnquiriesQuery = {}) {
   const page = Math.max(1, Number(params.page) || 1);
-  const pageSize = Math.min(100, Math.max(1, Number(params.pageSize) || 20));
+  const pageSize = Math.min(50, Math.max(1, Number(params.pageSize) || 20));
   const offset = (page - 1) * pageSize;
   const q = (params.q || "").trim();
   const qLower = q.toLowerCase();
@@ -404,67 +463,70 @@ export async function getAdminEnquiries(params: AdminEnquiriesQuery = {}) {
   const status = (params.status || "all").trim();
   const sort = params.sort || "newest";
 
-  const rows = await sql`
-    SELECT
-      e.id,
-      e.full_name,
-      e.email,
-      e.phone_e164,
-      e.whatsapp_e164,
-      e.whatsapp_same_as_phone,
-      e.enquiry_type,
-      e.interest_domain,
-      e.other_interest,
-      e.college_id,
-      COALESCE(c.name, e.other_college_name) AS college_name,
-      e.city_id,
-      e.city_name,
-      e.state_name,
-      e.academic_year,
-      e.education_type,
-      e.other_education_type,
-      e.recommended_program_id,
-      e.status,
-      e.submission_count,
-      e.last_submitted_at,
-      e.created_at,
-      e.updated_at
-    FROM enquiries e
-    LEFT JOIN colleges c ON c.id = e.college_id
-    WHERE (
-      ${q === ""}
-      OR LOWER(e.full_name) LIKE ${qContains} ESCAPE '\'
-      OR LOWER(e.email) LIKE ${qContains} ESCAPE '\'
-      OR e.phone_e164 LIKE ${qContains} ESCAPE '\'
-      OR LOWER(COALESCE(c.name, e.other_college_name, '')) LIKE ${qContains} ESCAPE '\'
-      OR LOWER(e.city_name) LIKE ${qContains} ESCAPE '\'
-    )
-      AND (${type === "all"} OR e.enquiry_type = ${type})
-      AND (${domain === "all"} OR e.interest_domain = ${domain})
-      AND (${status === "all"} OR e.status = ${status})
-    ORDER BY
-      CASE WHEN ${sort === "oldest"} THEN EXTRACT(EPOCH FROM e.created_at) END ASC,
-      CASE WHEN ${sort === "last_submitted"} THEN EXTRACT(EPOCH FROM e.last_submitted_at) END DESC,
-      CASE WHEN ${sort !== "oldest" && sort !== "last_submitted"} THEN EXTRACT(EPOCH FROM e.created_at) END DESC
-    LIMIT ${pageSize} OFFSET ${offset}
-  `;
-
-  const countRows = await sql`
-    SELECT COUNT(*)::int AS total
-    FROM enquiries e
-    LEFT JOIN colleges c ON c.id = e.college_id
-    WHERE (
-      ${q === ""}
-      OR LOWER(e.full_name) LIKE ${qContains} ESCAPE '\'
-      OR LOWER(e.email) LIKE ${qContains} ESCAPE '\'
-      OR e.phone_e164 LIKE ${qContains} ESCAPE '\'
-      OR LOWER(COALESCE(c.name, e.other_college_name, '')) LIKE ${qContains} ESCAPE '\'
-      OR LOWER(e.city_name) LIKE ${qContains} ESCAPE '\'
-    )
-      AND (${type === "all"} OR e.enquiry_type = ${type})
-      AND (${domain === "all"} OR e.interest_domain = ${domain})
-      AND (${status === "all"} OR e.status = ${status})
-  `;
+  const [rows, countRows] = await withReadRetry("GET /api/admin/enquiries", () =>
+    Promise.all([
+      sql`
+        SELECT
+          e.id,
+          e.full_name,
+          e.email,
+          e.phone_e164,
+          e.whatsapp_e164,
+          e.whatsapp_same_as_phone,
+          e.enquiry_type,
+          e.interest_domain,
+          e.other_interest,
+          e.college_id,
+          COALESCE(c.name, e.other_college_name) AS college_name,
+          e.city_id,
+          e.city_name,
+          e.state_name,
+          e.academic_year,
+          e.education_type,
+          e.other_education_type,
+          e.recommended_program_id,
+          e.status,
+          e.submission_count,
+          e.last_submitted_at,
+          e.created_at,
+          e.updated_at
+        FROM enquiries e
+        LEFT JOIN colleges c ON c.id = e.college_id
+        WHERE (
+          ${q === ""}
+          OR LOWER(e.full_name) LIKE ${qContains} ESCAPE '\'
+          OR LOWER(e.email) LIKE ${qContains} ESCAPE '\'
+          OR e.phone_e164 LIKE ${qContains} ESCAPE '\'
+          OR LOWER(COALESCE(c.name, e.other_college_name, '')) LIKE ${qContains} ESCAPE '\'
+          OR LOWER(e.city_name) LIKE ${qContains} ESCAPE '\'
+        )
+          AND (${type === "all"} OR e.enquiry_type = ${type})
+          AND (${domain === "all"} OR e.interest_domain = ${domain})
+          AND (${status === "all"} OR e.status = ${status})
+        ORDER BY
+          CASE WHEN ${sort === "oldest"} THEN EXTRACT(EPOCH FROM e.created_at) END ASC,
+          CASE WHEN ${sort === "last_submitted"} THEN EXTRACT(EPOCH FROM e.last_submitted_at) END DESC,
+          CASE WHEN ${sort !== "oldest" && sort !== "last_submitted"} THEN EXTRACT(EPOCH FROM e.created_at) END DESC
+        LIMIT ${pageSize} OFFSET ${offset}
+      `,
+      sql`
+        SELECT COUNT(*)::int AS total
+        FROM enquiries e
+        LEFT JOIN colleges c ON c.id = e.college_id
+        WHERE (
+          ${q === ""}
+          OR LOWER(e.full_name) LIKE ${qContains} ESCAPE '\'
+          OR LOWER(e.email) LIKE ${qContains} ESCAPE '\'
+          OR e.phone_e164 LIKE ${qContains} ESCAPE '\'
+          OR LOWER(COALESCE(c.name, e.other_college_name, '')) LIKE ${qContains} ESCAPE '\'
+          OR LOWER(e.city_name) LIKE ${qContains} ESCAPE '\'
+        )
+          AND (${type === "all"} OR e.enquiry_type = ${type})
+          AND (${domain === "all"} OR e.interest_domain = ${domain})
+          AND (${status === "all"} OR e.status = ${status})
+      `,
+    ])
+  );
 
   const total = Number(countRows[0]?.total ?? 0);
 
@@ -480,7 +542,7 @@ export async function getAdminEnquiries(params: AdminEnquiriesQuery = {}) {
 }
 
 export async function getAdminEnquiryById(id: string) {
-  const rows = await sql`
+  const rows = await withReadRetry("GET /api/admin/enquiries/[id]", () => sql`
     SELECT
       e.id,
       e.full_name,
@@ -525,7 +587,7 @@ export async function getAdminEnquiryById(id: string) {
     LEFT JOIN programs p ON p.id = e.recommended_program_id
     WHERE e.id = ${id}::uuid
     LIMIT 1
-  `;
+  `);
 
   return rows[0] ?? null;
 }
@@ -577,7 +639,7 @@ export async function updateAdminEnquiry(params: {
     auditMetadata.test_tag = params.testTag;
   }
 
-  await sql`
+  const auditRows = await sql`
     INSERT INTO admin_audit_log (
       admin_id,
       action,
@@ -592,7 +654,11 @@ export async function updateAdminEnquiry(params: {
       ${params.id}::uuid,
       ${JSON.stringify(auditMetadata)}::jsonb
     )
+    RETURNING id
   `;
 
-  return updated;
+  return {
+    ...updated,
+    auditLogId: String(auditRows[0].id),
+  };
 }

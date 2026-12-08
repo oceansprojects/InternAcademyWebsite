@@ -25,7 +25,7 @@ export async function GET(req: Request) {
     const rawSort = searchParams.get("sort") || "newest";
     const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
     const pageSize = Math.min(
-      100,
+      50,
       Math.max(1, parseInt(searchParams.get("pageSize") || "20", 10) || 20)
     );
 

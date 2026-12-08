@@ -72,9 +72,24 @@ export async function PATCH(
       );
     }
 
+    const contentType = req.headers.get("content-type")?.toLowerCase() || "";
+    if (!contentType.includes("application/json")) {
+      return NextResponse.json(
+        { success: false, message: "Content-Type must be application/json.", code: "INVALID_CONTENT_TYPE" },
+        { status: 415, headers: NO_STORE_HEADERS }
+      );
+    }
+
     let rawBody: unknown;
     try {
-      rawBody = await req.json();
+      const buf = await req.arrayBuffer();
+      if (buf.byteLength > 10 * 1024) {
+        return NextResponse.json(
+          { success: false, message: "Payload exceeds 10 KB limit.", code: "PAYLOAD_TOO_LARGE" },
+          { status: 413, headers: NO_STORE_HEADERS }
+        );
+      }
+      rawBody = JSON.parse(Buffer.from(buf).toString("utf8"));
     } catch {
       return NextResponse.json(
         { success: false, message: "Malformed JSON body.", code: "INVALID_JSON" },

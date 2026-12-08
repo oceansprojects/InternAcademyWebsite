@@ -1,5 +1,24 @@
 import { sql } from "./db";
 
+export const ENQUIRY_RATE_LIMITS = {
+  submitPerIp: {
+    limit: 30,
+    windowSeconds: 60 * 60, // 30 / hour per IP (shared campus Wi-Fi)
+  },
+  submitPerEmail: {
+    limit: 3,
+    windowSeconds: 60 * 60, // 3 / hour per email
+  },
+  lookupPerIp: {
+    limit: 300,
+    windowSeconds: 60, // 300 / min per IP for college/city search
+  },
+  tokenPerIp: {
+    limit: 30,
+    windowSeconds: 60, // 30 / min per IP
+  },
+} as const;
+
 export interface RateLimitResult {
   allowed: boolean;
   count: number;
@@ -46,4 +65,21 @@ export async function checkEnquiryRateLimit(
     limit,
     retryAfterSeconds,
   };
+}
+
+/**
+ * Atomically mark a signed time-trap token jti as consumed in `enquiry_rate_limits`.
+ * Returns true if freshly consumed, false if the token jti was already used (unless expired).
+ */
+export async function consumeSingleUseTokenKey(
+  rateKey: string,
+  expiresAtIso: string
+): Promise<boolean> {
+  const rows = await sql`
+    INSERT INTO enquiry_rate_limits (rate_key, window_start, request_count, expires_at)
+    VALUES (${rateKey}, NOW(), 1, ${expiresAtIso}::timestamptz)
+    ON CONFLICT (rate_key) DO NOTHING
+    RETURNING rate_key
+  `;
+  return Boolean(rows[0]?.rate_key);
 }
