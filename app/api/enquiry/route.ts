@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
-import { extractDbErrorCause } from "@/lib/db";
+import { extractDbErrorCause, isTransientNetworkError } from "@/lib/db";
 import {
   getTrustedClientIp,
   hashEmail,
@@ -230,6 +230,18 @@ export async function POST(req: Request) {
     );
   } catch (error) {
     console.error("[POST /api/enquiry Error]:", extractDbErrorCause(error));
+    if (isTransientNetworkError(error)) {
+      return errorJson(
+        {
+          success: false,
+          message:
+            "Unable to reach our servers right now due to a temporary network issue. Please try submitting again.",
+          code: "DB_UNAVAILABLE",
+        },
+        503,
+        { "Retry-After": "3" }
+      );
+    }
     return errorJson(
       {
         success: false,

@@ -1,4 +1,4 @@
-import { sql, withReadRetry } from "../lib/db";
+import { sql, withPreConnectRetry, withReadRetry } from "../lib/db";
 import { normalizeSyllabusUrl, type NormalizedSyllabus } from "../lib/syllabus";
 import type { NormalizedEnquiryPayload } from "../validators/enquiry.validator";
 import type { EnquiryStatus } from "../constants/enquiry";
@@ -309,19 +309,21 @@ export type SubmitEnquiryResult =
   | { ok: false; code: "INVALID_CITY" | "INVALID_COLLEGE"; message: string };
 
 /**
- * Persist or deduplicate an enquiry submission (never retried automatically).
+ * Persist or deduplicate an enquiry submission. Uses pre-connect DNS retry
+ * (ENOTFOUND/EAI_AGAIN/ECONNREFUSED only) so transient Windows/local DNS hiccups
+ * recover without risking duplicate writes after a request reaches Postgres.
  */
 export async function submitEnquiry(
   payload: NormalizedEnquiryPayload,
   meta: { ipHash: string | null; userAgent: string | null }
 ): Promise<SubmitEnquiryResult> {
-  const cityRows = await sql`
+  const cityRows = await withReadRetry("POST /api/enquiry city-lookup", () => sql`
     SELECT id, name, state_name
     FROM cities
     WHERE id = ${payload.cityId}::uuid
       AND is_active = TRUE
     LIMIT 1
-  `;
+  `);
 
   const cityRow = cityRows[0];
   if (!cityRow) {
@@ -333,13 +335,13 @@ export async function submitEnquiry(
   }
 
   if (payload.collegeId) {
-    const collegeRows = await sql`
+    const collegeRows = await withReadRetry("POST /api/enquiry college-lookup", () => sql`
       SELECT id
       FROM colleges
       WHERE id = ${payload.collegeId}::uuid
         AND is_active = TRUE
       LIMIT 1
-    `;
+    `);
     if (!collegeRows[0]) {
       return {
         ok: false,
@@ -349,7 +351,7 @@ export async function submitEnquiry(
     }
   }
 
-  const dupRows = await sql`
+  const dupRows = await withReadRetry("POST /api/enquiry dedup-lookup", () => sql`
     SELECT id
     FROM enquiries
     WHERE last_submitted_at >= NOW() - INTERVAL '24 hours'
@@ -362,21 +364,21 @@ export async function submitEnquiry(
       )
     ORDER BY last_submitted_at DESC
     LIMIT 1
-  `;
+  `);
 
   if (dupRows[0]) {
-    const updated = await sql`
+    const updated = await withPreConnectRetry("POST /api/enquiry dedup-update", () => sql`
       UPDATE enquiries
       SET
         submission_count = submission_count + 1,
         last_submitted_at = NOW()
       WHERE id = ${String(dupRows[0].id)}::uuid
       RETURNING id
-    `;
+    `);
     return { ok: true, id: String(updated[0].id) };
   }
 
-  const inserted = await sql`
+  const inserted = await withPreConnectRetry("POST /api/enquiry insert", () => sql`
     INSERT INTO enquiries (
       full_name,
       email,
@@ -436,7 +438,7 @@ export async function submitEnquiry(
       ${meta.userAgent ? meta.userAgent.slice(0, 300) : null}
     )
     RETURNING id
-  `;
+  `);
 
   return { ok: true, id: String(inserted[0].id) };
 }

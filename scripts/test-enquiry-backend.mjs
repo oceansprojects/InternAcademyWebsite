@@ -120,7 +120,7 @@ async function runUnitTests() {
   console.log('\n=== 1. UNIT TESTS (Secrets, IP Trust, Retry Helper, Phone, Syllabus, Time-Trap, Validators) ===');
   const { normalizePhone } = loadTsModule('lib/phone.ts');
   const { validateSyllabusUrl, normalizeSyllabusUrl } = loadTsModule('lib/syllabus.ts');
-  const { withReadRetry } = loadTsModule('lib/db.ts');
+  const { withReadRetry, withPreConnectRetry } = loadTsModule('lib/db.ts');
   const {
     getEnquiryTokenSecret,
     getEnquiryIpSalt,
@@ -243,6 +243,60 @@ async function runUnitTests() {
     assert.ok(!serialized.includes('ZZ-TEST-UUID-SENTINEL-LEAK'), 'Postgres error log must never leak offending input string');
     assert.ok(!serialized.includes('invalid input syntax'), 'Postgres error log must never leak PG message');
     assert.ok(!serialized.includes('secret-detail'), 'Postgres error log must never leak PG detail');
+  });
+
+  await check('withPreConnectRetry retries ENOTFOUND/ECONNREFUSED safely, never ECONNRESET or SQL errors', async () => {
+    let callsDns = 0;
+    const recovered = await withPreConnectRetry(
+      'unit-test-preconnect',
+      async () => {
+        callsDns++;
+        if (callsDns <= 2) {
+          const err = new Error('Error connecting to database: TypeError: fetch failed');
+          err.cause = { code: 'ENOTFOUND', errno: -3008 };
+          throw err;
+        }
+        return 'ok';
+      },
+      10
+    );
+    assert.equal(recovered, 'ok');
+    assert.equal(callsDns, 3);
+
+    let callsReset = 0;
+    await assert.rejects(
+      () =>
+        withPreConnectRetry(
+          'unit-test-reset-no-retry',
+          async () => {
+            callsReset++;
+            const err = new Error('socket hang up');
+            err.cause = { code: 'ECONNRESET' };
+            throw err;
+          },
+          10
+        ),
+      /socket hang up/
+    );
+    assert.equal(callsReset, 1);
+
+    let callsPg = 0;
+    await assert.rejects(
+      () =>
+        withPreConnectRetry(
+          'unit-test-pg-no-retry',
+          async () => {
+            callsPg++;
+            const err = new Error('duplicate key');
+            err.severity = 'ERROR';
+            err.code = '23505';
+            throw err;
+          },
+          10
+        ),
+      /duplicate key/
+    );
+    assert.equal(callsPg, 1);
   });
 
   await check('Phone normalization (+91 and international E.164 rules)', () => {

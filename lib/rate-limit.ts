@@ -1,4 +1,4 @@
-import { sql } from "./db";
+import { sql, withPreConnectRetry } from "./db";
 
 export const ENQUIRY_RATE_LIMITS = {
   submitPerIp: {
@@ -68,7 +68,7 @@ export async function checkEnquiryRateLimit(
   windowSeconds: number
 ): Promise<RateLimitResult> {
   maybeOpportunisticPurge();
-  const rows = await sql`
+  const rows = await withPreConnectRetry("checkEnquiryRateLimit", () => sql`
     INSERT INTO enquiry_rate_limits (rate_key, window_start, request_count, expires_at)
     VALUES (${rateKey}, NOW(), 1, NOW() + (${windowSeconds} * INTERVAL '1 second'))
     ON CONFLICT (rate_key) DO UPDATE SET
@@ -87,7 +87,7 @@ export async function checkEnquiryRateLimit(
     RETURNING
       request_count,
       GREATEST(1, CEIL(EXTRACT(EPOCH FROM (expires_at - NOW()))))::int AS retry_after
-  `;
+  `);
 
   const row = rows[0];
   const count = Number(row?.request_count ?? 1);
@@ -110,11 +110,11 @@ export async function consumeSingleUseTokenKey(
   expiresAtIso: string
 ): Promise<boolean> {
   maybeOpportunisticPurge();
-  const rows = await sql`
+  const rows = await withPreConnectRetry("consumeSingleUseTokenKey", () => sql`
     INSERT INTO enquiry_rate_limits (rate_key, window_start, request_count, expires_at)
     VALUES (${rateKey}, NOW(), 1, ${expiresAtIso}::timestamptz)
     ON CONFLICT (rate_key) DO NOTHING
     RETURNING rate_key
-  `;
+  `);
   return Boolean(rows[0]?.rate_key);
 }

@@ -14,6 +14,12 @@ const TRANSIENT_NET_CODES = new Set([
   "UND_ERR_CONNECT_TIMEOUT",
 ]);
 
+const PRECONNECT_NET_CODES = new Set([
+  "ENOTFOUND",
+  "EAI_AGAIN",
+  "ECONNREFUSED",
+]);
+
 export interface SafeDbCauseInfo {
   message?: string;
   code?: string;
@@ -66,6 +72,56 @@ export function isTransientNetworkError(error: unknown): boolean {
     return true;
   }
   return false;
+}
+
+/**
+ * True ONLY for local pre-connect failures (DNS/refused) before any bytes leave
+ * the client, making automatic retry safe even for write queries.
+ */
+export function isPreConnectNetworkError(error: unknown): boolean {
+  const err = error as Record<string, any> | undefined;
+  if (!err || err.severity) return false;
+
+  const info = extractDbErrorCause(err);
+  if (info.code && PRECONNECT_NET_CODES.has(info.code)) return true;
+
+  const srcMsg = String(err.sourceError?.message || "");
+  if (
+    (info.message && /ENOTFOUND|EAI_AGAIN|ECONNREFUSED/i.test(info.message)) ||
+    /ENOTFOUND|EAI_AGAIN|ECONNREFUSED/i.test(srcMsg)
+  ) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Write-safe helper: retries ONLY on strict pre-connect failures (ENOTFOUND,
+ * EAI_AGAIN, ECONNREFUSED) where no request was ever transmitted to Postgres.
+ */
+export async function withPreConnectRetry<T>(
+  tag: string,
+  fn: () => Promise<T>,
+  delayMs = 300
+): Promise<T> {
+  const maxRetries = 2;
+  let attempt = 0;
+  while (true) {
+    try {
+      return await fn();
+    } catch (error) {
+      if (!isPreConnectNetworkError(error) || attempt >= maxRetries) {
+        throw error;
+      }
+      attempt++;
+      const waitMs = delayMs * attempt;
+      console.warn(
+        `[${tag}] Pre-connect DB DNS/network error (attempt ${attempt}/${maxRetries}), retrying in ${waitMs}ms:`,
+        extractDbErrorCause(error)
+      );
+      await new Promise((resolve) => setTimeout(resolve, waitMs));
+    }
+  }
 }
 
 /**
