@@ -60,29 +60,29 @@ export default function JobsListingPage() {
       <SiteHeader />
 
       <main className="flex-1 pt-[68px] sm:pt-[76px]">
-        {/* Hero Section: Compact Pale Blue Surface (#F1F6FF) with exact 10px Y padding */}
-        <section className="relative overflow-hidden bg-[#F1F6FF] border-b border-slate-200/70 py-[10px]">
+        {/* Hero Section: Responsive Pale Blue Surface (#F1F6FF) with Stitch 8pt alignment & bag visible on mobile/Android */}
+        <section className="relative overflow-hidden bg-[#F1F6FF] border-b border-[#e2e8f0] py-[10px]">
           {/* Subtle decorative pale-blue curved backdrop shape on right */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-12 h-56 w-80 rounded-full bg-[#E5EFFF]/80 hidden md:block"
+            className="pointer-events-none absolute -right-14 -top-10 h-40 w-44 sm:-right-20 sm:h-48 sm:w-64 md:-right-24 md:-top-12 md:h-56 md:w-80 rounded-full bg-[#E5EFFF]/80"
           />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid grid-cols-1 md:grid-cols-12 md:items-center gap-4">
-              <div className="md:col-span-8 text-center md:text-left">
-                <h1 className="font-montserrat text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold text-slate-900 tracking-tight leading-tight">
+            <div className="flex items-center justify-between gap-3 sm:gap-5 md:grid md:grid-cols-12 md:items-center md:gap-4">
+              <div className="flex-1 min-w-0 md:col-span-8 text-left">
+                <h1 className="font-montserrat text-[1.375rem] leading-[1.2] sm:text-3xl lg:text-[2.25rem] font-extrabold text-slate-900 tracking-tight">
                   Explore{" "}
                   <span className="text-[#004aad]">Opportunities</span>
                 </h1>
 
-                <p className="mt-1.5 max-w-2xl mx-auto md:mx-0 text-sm text-slate-600">
+                <p className="mt-1 sm:mt-1.5 max-w-2xl text-xs sm:text-sm text-slate-600 leading-relaxed">
                   Kickstart your career with the right opportunities
                 </p>
               </div>
 
-              <div className="hidden md:flex md:col-span-4 justify-end items-center">
-                <JobsHeroIllustration className="w-36 lg:w-44 h-auto shrink-0" />
+              <div className="shrink-0 flex md:col-span-4 justify-end items-center">
+                <JobsHeroIllustration className="w-24 sm:w-32 md:w-36 lg:w-44 h-auto shrink-0" />
               </div>
             </div>
           </div>
