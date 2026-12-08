@@ -1,4 +1,4 @@
-import { sql } from "@/lib/db";
+import { sql, withReadRetry } from "@/lib/db";
 import type { Opportunity, OpportunityPayload, OpportunityStatus } from "@/types/company";
 
 export async function createOpportunity(
@@ -59,7 +59,7 @@ export async function getOpportunitiesByCompany(companyId: string): Promise<Oppo
 }
 
 export async function getOpportunityById(id: string): Promise<Opportunity | null> {
-  const rows = await sql`
+  const rows = await withReadRetry("getOpportunityById", () => sql`
     SELECT
       o.*,
       c.name AS company_name,
@@ -71,7 +71,7 @@ export async function getOpportunityById(id: string): Promise<Opportunity | null
     LEFT JOIN companies c ON c.id = o.company_id
     WHERE o.id = ${id}
     LIMIT 1
-  `;
+  `);
   return (rows[0] as unknown as Opportunity) ?? null;
 }
 
@@ -137,7 +137,7 @@ export async function getPublicOpportunities(filters: {
   const offset = (page - 1) * limit;
 
   // We fetch active opportunities with joined company info
-  const rows = await sql`
+  const rows = await withReadRetry("getPublicOpportunities", () => sql`
     SELECT
       o.id,
       o.company_id,
@@ -174,7 +174,7 @@ export async function getPublicOpportunities(filters: {
       )
     ORDER BY o.created_at DESC
     LIMIT ${limit} OFFSET ${offset}
-  `;
+  `);
 
   return rows as unknown as Opportunity[];
 }

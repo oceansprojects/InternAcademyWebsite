@@ -1,33 +1,33 @@
-import { sql } from "@/lib/db";
+import { sql, withReadRetry, extractDbErrorCause } from "@/lib/db";
 import { programs as fallbackPrograms } from "@/lib/seed-data";
 
 export async function getPrograms() {
   try {
-    const programs = await sql`
+    const programs = await withReadRetry("getPrograms", () => sql`
       SELECT *
       FROM programs
       ORDER BY created_at DESC;
-    `;
+    `);
 
     return programs;
   } catch (error) {
-    console.error("Error fetching programs from database:", error);
+    console.error("[getPrograms] DB error:", extractDbErrorCause(error));
     return [];
   }
 }
 
 export async function getPublishedPrograms() {
   try {
-    const programs = await sql`
+    const programs = await withReadRetry("getPublishedPrograms", () => sql`
       SELECT *
       FROM programs
       WHERE is_published = TRUE
       ORDER BY created_at DESC;
-    `;
+    `);
 
     return programs;
   } catch (error) {
-    console.error("Error fetching published programs from database:", error);
+    console.error("[getPublishedPrograms] DB error:", extractDbErrorCause(error));
     return [];
   }
 }
@@ -118,11 +118,11 @@ export async function createProgram(data: {
 }
 
 export async function getProgramById(id: string) {
-  const result = await sql`
+  const result = await withReadRetry("getProgramById", () => sql`
     SELECT *
     FROM programs
     WHERE id = ${id};
-  `;
+  `);
 
   return result[0] ?? null;
 }
@@ -204,16 +204,16 @@ export async function deleteProgram(id: string) {
 
 export async function getProgramBySlug(slug: string) {
   try {
-    const rows = await sql`
+    const rows = await withReadRetry("getProgramBySlug", () => sql`
       SELECT *
       FROM programs
       WHERE slug = ${slug}
       LIMIT 1
-    `;
+    `);
 
     return rows[0] ?? null;
   } catch (error) {
-    console.error(`Error fetching program by slug (${slug}):`, error);
+    console.error(`[getProgramBySlug:${slug}] DB error:`, extractDbErrorCause(error));
     return null;
   }
 }
@@ -234,12 +234,12 @@ function getFallbackFeaturedPrograms() {
 
 export async function getFeaturedPrograms() {
   try {
-    const programs = await sql`
+    const programs = await withReadRetry("getFeaturedPrograms", () => sql`
       SELECT *
       FROM programs
       ORDER BY created_at DESC
       LIMIT 4;
-    `;
+    `);
 
     if (!programs || programs.length === 0) {
       return getFallbackFeaturedPrograms();
@@ -248,14 +248,14 @@ export async function getFeaturedPrograms() {
     const result = await Promise.all(
       programs.map(async (program: any) => {
         try {
-          const technologies = await sql`
+          const technologies = await withReadRetry("getFeaturedProgramTech", () => sql`
             SELECT
               label,
               icon_url
             FROM program_technologies
             WHERE program_id = ${program.id}
             ORDER BY sort_order ASC;
-          `;
+          `);
 
           return {
             ...program,
@@ -272,7 +272,7 @@ export async function getFeaturedPrograms() {
 
     return result;
   } catch (error) {
-    console.error("Error fetching featured programs from database, falling back to seed data:", error);
+    console.error("[getFeaturedPrograms] Falling back to seed data:", extractDbErrorCause(error));
     return getFallbackFeaturedPrograms();
   }
 }
