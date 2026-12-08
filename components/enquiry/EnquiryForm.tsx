@@ -57,10 +57,68 @@ export interface EnquiryFormProps {
 
 const selectClasses = (hasError: boolean) =>
   cn(
-    "h-11 w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 text-base text-slate-900 transition-colors outline-none md:text-sm",
+    "h-11 w-full rounded-xl border border-slate-200 bg-[#F8FAFC] pl-3.5 pr-8 text-base text-slate-900 transition-colors outline-none truncate md:text-sm",
     "hover:border-slate-300 focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15",
     hasError && "border-destructive bg-white focus-visible:border-destructive focus-visible:ring-destructive/15"
   );
+
+function getFocusableFormControls(formEl: HTMLFormElement): HTMLElement[] {
+  const candidates = Array.from(
+    formEl.querySelectorAll<HTMLElement>(
+      'input:not([type="hidden"]):not([tabindex="-1"]):not([disabled]):not([readonly]), select:not([disabled]), textarea:not([disabled]):not([readonly]), button[role="combobox"]:not([disabled]), button[type="submit"]:not([disabled])'
+    )
+  );
+  return candidates.filter((el) => {
+    if (el.closest('[aria-hidden="true"]')) return false;
+    const style = window.getComputedStyle(el);
+    return style.display !== "none" && style.visibility !== "hidden" && el.getClientRects().length > 0;
+  });
+}
+
+function scrollActiveFieldIntoView(formEl: HTMLFormElement | null): void {
+  if (!formEl || typeof window === "undefined") return;
+  const active = document.activeElement as HTMLElement | null;
+  if (!active || !formEl.contains(active)) return;
+  const tag = active.tagName;
+  if (
+    tag !== "INPUT" &&
+    tag !== "SELECT" &&
+    tag !== "TEXTAREA" &&
+    active.getAttribute("role") !== "combobox"
+  ) {
+    return;
+  }
+
+  const measureTarget =
+    (active.classList.contains("sr-only") ? active.closest("label") : null) ||
+    active.closest<HTMLElement>('[data-combobox-panel="true"]') ||
+    active.closest<HTMLElement>(".space-y-1\\.5") ||
+    active;
+
+  const rect = measureTarget.getBoundingClientRect();
+  if (!rect || (rect.width === 0 && rect.height === 0)) return;
+
+  const vv = window.visualViewport;
+  const viewportTop = vv ? vv.offsetTop : 0;
+  const viewportHeight = vv ? vv.height : window.innerHeight;
+  const minTop = viewportTop + 88;
+  const maxBottom = viewportTop + viewportHeight - 84;
+
+  let delta = 0;
+  if (rect.top < minTop) {
+    delta = rect.top - (minTop + 12);
+  } else if (rect.bottom > maxBottom) {
+    const preferredTop = Math.max(
+      minTop + 12,
+      Math.min(minTop + 56, maxBottom - rect.height)
+    );
+    delta = rect.top - preferredTop;
+  }
+
+  if (Math.abs(delta) > 8) {
+    window.scrollBy({ top: delta, behavior: "smooth" });
+  }
+}
 
 function focusFieldByKey(key: EnquiryFieldKey | null): void {
   if (!key || typeof document === "undefined") return;
@@ -97,7 +155,61 @@ export function EnquiryForm({
     fullName: string;
   } | null>(null);
 
+  const htmlFormRef = React.useRef<HTMLFormElement | null>(null);
+  const scrollTimerRef = React.useRef<number | null>(null);
   const tokenRef = React.useRef<EnquiryTokenSession | null>(null);
+
+  const scheduleScrollIntoView = React.useCallback((delayMs = 110) => {
+    if (typeof window === "undefined") return;
+    if (scrollTimerRef.current !== null) {
+      window.clearTimeout(scrollTimerRef.current);
+    }
+    scrollTimerRef.current = window.setTimeout(() => {
+      scrollTimerRef.current = null;
+      scrollActiveFieldIntoView(htmlFormRef.current);
+    }, delayMs);
+  }, []);
+
+  React.useEffect(() => {
+    const vv = typeof window !== "undefined" ? window.visualViewport : null;
+    if (!vv) return;
+    const handleViewportResize = () => {
+      scheduleScrollIntoView(90);
+    };
+    vv.addEventListener("resize", handleViewportResize);
+    return () => {
+      vv.removeEventListener("resize", handleViewportResize);
+      if (scrollTimerRef.current !== null) {
+        window.clearTimeout(scrollTimerRef.current);
+      }
+    };
+  }, [scheduleScrollIntoView]);
+
+  const handleFormKeyDown = React.useCallback(
+    (e: React.KeyboardEvent<HTMLFormElement>) => {
+      if (e.key !== "Enter") return;
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      const tag = target.tagName;
+      if (tag === "TEXTAREA" || tag === "BUTTON") return;
+      if (tag !== "INPUT" && tag !== "SELECT") return;
+      if (target.getAttribute("type") === "submit") return;
+      if (target.closest('[data-combobox-panel="true"]')) return;
+
+      const formEl = htmlFormRef.current;
+      if (!formEl) return;
+      e.preventDefault();
+
+      const focusables = getFocusableFormControls(formEl);
+      const idx = focusables.indexOf(target);
+      if (idx >= 0 && idx + 1 < focusables.length) {
+        const nextControl = focusables[idx + 1];
+        nextControl.focus();
+        scheduleScrollIntoView(80);
+      }
+    },
+    [scheduleScrollIntoView]
+  );
 
   const fetchTokenSession =
     React.useCallback(async (): Promise<EnquiryTokenSession | null> => {
@@ -371,9 +483,12 @@ export function EnquiryForm({
 
   return (
     <form
+      ref={htmlFormRef}
       onSubmit={handleSubmit}
+      onFocusCapture={() => scheduleScrollIntoView(120)}
+      onKeyDown={handleFormKeyDown}
       noValidate
-      className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-8 space-y-7"
+      className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-8 space-y-7 pb-10 sm:pb-8"
     >
       {/* Hidden anti-spam honeypot field */}
       <div className="sr-only" aria-hidden="true">
@@ -416,6 +531,7 @@ export function EnquiryForm({
             label="Full Name"
             required
             autoComplete="name"
+            enterKeyHint="next"
             placeholder="Enter your full name"
             maxLength={80}
             value={form.fullName}
@@ -431,6 +547,7 @@ export function EnquiryForm({
             name="email"
             type="email"
             inputMode="email"
+            enterKeyHint="next"
             autoComplete="email"
             label="Email Address"
             required
@@ -451,6 +568,7 @@ export function EnquiryForm({
             label="Phone Number"
             required
             autoComplete="tel-national"
+            enterKeyHint="next"
             countryCode={form.phoneCountryCode}
             number={form.phoneNumber}
             onCountryCodeChange={(cc) =>
@@ -474,6 +592,7 @@ export function EnquiryForm({
             label="WhatsApp Number"
             required
             autoComplete="off"
+            enterKeyHint="next"
             countryCode={form.whatsappCountryCode}
             number={form.whatsappNumber}
             readOnly={form.whatsappSameAsPhone}
@@ -570,7 +689,7 @@ export function EnquiryForm({
             }
             className={selectClasses(Boolean(errors.interestDomain))}
           >
-            <option value="">Select your preferred field or technology</option>
+            <option value="">Select field or technology</option>
             {INTEREST_DOMAIN_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
@@ -593,6 +712,7 @@ export function EnquiryForm({
               name="otherInterest"
               label="Specify Field or Technology"
               required
+              enterKeyHint="next"
               maxLength={100}
               placeholder="e.g., Cybersecurity, Cloud DevOps, Embedded Systems"
               value={form.otherInterest}
@@ -673,6 +793,7 @@ export function EnquiryForm({
               name="otherCollegeName"
               label="College Name"
               required
+              enterKeyHint="next"
               maxLength={200}
               placeholder="Enter your full college or institution name"
               value={form.otherCollegeName}
@@ -797,7 +918,7 @@ export function EnquiryForm({
               }
               className={selectClasses(Boolean(errors.educationType))}
             >
-              <option value="">Select degree / qualification</option>
+              <option value="">Select degree or stream</option>
               {EDUCATION_TYPE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
                   {opt.label}
@@ -822,6 +943,7 @@ export function EnquiryForm({
             name="otherEducationType"
             label="Specify Degree or Qualification"
             required
+            enterKeyHint="next"
             maxLength={100}
             placeholder="e.g., B.Voc, PG Diploma, Integrated M.Sc."
             value={form.otherEducationType}

@@ -14,6 +14,7 @@ export interface TextFieldProps {
   onBlur?: () => void;
   type?: React.HTMLInputTypeAttribute;
   inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
+  enterKeyHint?: React.HTMLAttributes<HTMLInputElement>["enterKeyHint"];
   autoComplete?: string;
   placeholder?: string;
   required?: boolean;
@@ -34,6 +35,7 @@ export function TextField({
   onBlur,
   type = "text",
   inputMode,
+  enterKeyHint,
   autoComplete,
   placeholder,
   required = false,
@@ -68,6 +70,7 @@ export function TextField({
         name={name}
         type={type}
         inputMode={inputMode}
+        enterKeyHint={enterKeyHint}
         autoComplete={autoComplete}
         value={value}
         onChange={(e) => onChange(e.target.value)}

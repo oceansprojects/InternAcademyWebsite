@@ -3,11 +3,6 @@
 import * as React from "react";
 import { Check, ChevronsUpDown, Loader2, AlertCircle, RotateCcw } from "lucide-react";
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import {
   Command,
   CommandEmpty,
   CommandGroup,
@@ -76,10 +71,53 @@ export function SearchCombobox<T>({
   const [fetchError, setFetchError] = React.useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = React.useState(0);
 
+  const containerRef = React.useRef<HTMLDivElement | null>(null);
+  const triggerRef = React.useRef<HTMLButtonElement | null>(null);
+  const inputRef = React.useRef<HTMLInputElement | null>(null);
+
   const errorId = error ? `${id}-error` : undefined;
   const helperId = helperText ? `${id}-helper` : undefined;
+  const listboxId = `${id}-listbox`;
   const describedBy =
     [errorId, helperId].filter(Boolean).join(" ") || undefined;
+
+  React.useEffect(() => {
+    if (!open) return;
+
+    const rafId = window.requestAnimationFrame(() => {
+      inputRef.current?.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [open]);
+
+  React.useEffect(() => {
+    if (!open) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setOpen(false);
+        onBlur?.();
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        setOpen(false);
+        triggerRef.current?.focus({ preventScroll: true });
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open, onBlur]);
 
   React.useEffect(() => {
     if (!open) return;
@@ -121,17 +159,17 @@ export function SearchCombobox<T>({
     };
   }, [open, query, minChars, debounceMs, fetcher, reloadNonce]);
 
-  const handleOpenChange = (nextOpen: boolean) => {
-    setOpen(nextOpen);
-    if (!nextOpen) {
-      onBlur?.();
-    }
-  };
+  const closeAndKeepScroll = React.useCallback(() => {
+    setOpen(false);
+    window.requestAnimationFrame(() => {
+      triggerRef.current?.focus({ preventScroll: true });
+    });
+  }, []);
 
   const trimmedQuery = query.trim();
 
   return (
-    <div className="space-y-1.5">
+    <div ref={containerRef} className="relative space-y-1.5">
       <Label htmlFor={id} className="text-sm font-medium text-foreground">
         <span>{label}</span>
         {required && (
@@ -141,46 +179,55 @@ export function SearchCombobox<T>({
         )}
       </Label>
 
-      <Popover open={open} onOpenChange={handleOpenChange}>
-        <PopoverTrigger
-          render={
-            <button
-              id={id}
-              type="button"
-              role="combobox"
-              aria-expanded={open}
-              aria-haspopup="listbox"
-              aria-invalid={Boolean(error)}
-              aria-describedby={describedBy}
-              className={cn(
-                "flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2 text-left text-base transition-colors outline-none md:text-sm",
-                "hover:border-slate-300 focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15",
-                selectedLabel ? "text-slate-900" : "text-slate-400",
-                error && "border-destructive bg-white focus-visible:border-destructive focus-visible:ring-destructive/15"
-              )}
-            >
-              <span className="truncate">{selectedLabel || placeholder}</span>
-              <ChevronsUpDown
-                className="size-4 shrink-0 text-muted-foreground"
-                aria-hidden="true"
-              />
-            </button>
-          }
+      <button
+        ref={triggerRef}
+        id={id}
+        type="button"
+        role="combobox"
+        aria-expanded={open}
+        aria-controls={open ? listboxId : undefined}
+        aria-haspopup="listbox"
+        aria-invalid={Boolean(error)}
+        aria-describedby={describedBy}
+        onClick={() => {
+          setOpen((prev) => {
+            const next = !prev;
+            if (!next) onBlur?.();
+            return next;
+          });
+        }}
+        className={cn(
+          "flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2 text-left text-base transition-colors outline-none md:text-sm",
+          "hover:border-slate-300 focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15",
+          selectedLabel ? "text-slate-900" : "text-slate-400",
+          error && "border-destructive bg-white focus-visible:border-destructive focus-visible:ring-destructive/15"
+        )}
+      >
+        <span className="truncate">{selectedLabel || placeholder}</span>
+        <ChevronsUpDown
+          className="size-4 shrink-0 text-muted-foreground"
+          aria-hidden="true"
         />
+      </button>
 
-        <PopoverContent
-          align="start"
-          sideOffset={6}
-          className="w-[var(--anchor-width)] min-w-[280px] rounded-lg border border-border bg-popover p-0 shadow-sm ring-0"
+      {open && (
+        <div
+          id={listboxId}
+          data-combobox-panel="true"
+          className="absolute left-0 right-0 top-full z-30 mt-1.5 w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg"
         >
-          <Command shouldFilter={false} className="bg-popover text-popover-foreground">
+          <Command shouldFilter={false} className="bg-white text-slate-900">
             <CommandInput
+              ref={inputRef}
               value={query}
               onValueChange={setQuery}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
+              inputMode="search"
+              enterKeyHint="search"
+              className="text-base md:text-sm"
             />
-            <CommandList className="max-h-64">
+            <CommandList className="max-h-48 sm:max-h-64">
               {loading && (
                 <div
                   role="status"
@@ -235,7 +282,7 @@ export function SearchCombobox<T>({
                         value={getOptionValue(item)}
                         onSelect={() => {
                           onSelectItem(item);
-                          setOpen(false);
+                          closeAndKeepScroll();
                         }}
                         className="flex min-h-11 items-start gap-2.5 rounded-md px-2.5 py-2 text-foreground data-[selected=true]:bg-muted"
                       >
@@ -268,7 +315,7 @@ export function SearchCombobox<T>({
                     value={extraOption.value}
                     onSelect={() => {
                       extraOption.onSelect();
-                      setOpen(false);
+                      closeAndKeepScroll();
                     }}
                     className="flex min-h-11 items-start gap-2.5 rounded-md px-2.5 py-2 text-foreground data-[selected=true]:bg-muted"
                   >
@@ -294,8 +341,8 @@ export function SearchCombobox<T>({
               )}
             </CommandList>
           </Command>
-        </PopoverContent>
-      </Popover>
+        </div>
+      )}
 
       {helperText && !error && (
         <p id={helperId} className="text-xs text-muted-foreground">

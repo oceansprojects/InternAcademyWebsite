@@ -20,6 +20,7 @@ export interface PhoneFieldProps {
   error?: string;
   helperText?: string;
   autoComplete?: string;
+  enterKeyHint?: React.HTMLAttributes<HTMLInputElement>["enterKeyHint"];
   headerAction?: React.ReactNode;
 }
 
@@ -37,6 +38,7 @@ export function PhoneField({
   error,
   helperText,
   autoComplete = "tel-national",
+  enterKeyHint,
   headerAction,
 }: PhoneFieldProps) {
   const ccId = `${idPrefix}-cc`;
@@ -94,6 +96,7 @@ export function PhoneField({
           name={numId}
           type="tel"
           inputMode="tel"
+          enterKeyHint={enterKeyHint}
           autoComplete={autoComplete}
           value={number}
           onChange={(e) => onNumberChange(e.target.value)}

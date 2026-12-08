@@ -105,7 +105,7 @@ export function SiteFooter() {
         {/* Bottom Bar */}
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200 pt-6 text-xs text-slate-500">
           <p>&copy; {new Date().getFullYear()} InternAcademy. All rights reserved.</p>
-          <div className="flex gap-6 font-medium">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 font-medium">
             <Link href="#" className="hover:text-[#004aad] transition-colors">Privacy Policy</Link>
             <Link href="#" className="hover:text-[#004aad] transition-colors">Terms of Service</Link>
             <Link href="#" className="hover:text-[#004aad] transition-colors">Cookie Policy</Link>

@@ -172,8 +172,16 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
+    scroll-padding-top: 84px;
     overflow-x: hidden;
     width: 100%;
+  }
+  input,
+  select,
+  textarea,
+  [role="combobox"] {
+    scroll-margin-top: 96px;
+    scroll-margin-bottom: 140px;
   }
 }
 
