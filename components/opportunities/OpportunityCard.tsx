@@ -26,8 +26,8 @@ const TYPE_STYLES: Record<
   },
   full_time: {
     label: "FULL TIME",
-    bg: "bg-[#eff6ff]",
-    text: "text-[#004aad]",
+    bg: "bg-[#EFF6FF]",
+    text: "text-[#004AAD]",
   },
   part_time: {
     label: "PART TIME",
@@ -65,11 +65,11 @@ export default function OpportunityCard({ opportunity }: OpportunityCardProps) {
     Boolean(opportunity.company_logo_url?.trim()) && !logoFailed;
 
   return (
-    <article className="group flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 sm:p-6 transition-colors hover:border-[#004aad]/40">
+    <article className="group flex h-full flex-col justify-between rounded-xl border border-[#E7EBF0] bg-white p-5 transition-colors hover:border-[#004aad]/40">
       <div>
-        {/* Top Row: Company Icon + Single-Line Name + Badge + 2-Line Clamped Title */}
-        <div className="flex items-start gap-3.5">
-          <div className="size-11 shrink-0 rounded-lg bg-[#eff6ff] border border-blue-100/80 flex items-center justify-center overflow-hidden">
+        {/* Top Section: Light-blue icon box + Single-line Company Name + Badge + 2-line Title */}
+        <div className="flex items-start gap-3">
+          <div className="size-10 shrink-0 rounded-lg bg-[#EFF6FF] border border-[#DBEAFE] flex items-center justify-center overflow-hidden">
             {hasValidLogo ? (
               <img
                 src={opportunity.company_logo_url!}
@@ -79,7 +79,7 @@ export default function OpportunityCard({ opportunity }: OpportunityCardProps) {
               />
             ) : (
               <Building2
-                className="size-5 text-[#004aad]"
+                className="size-5 text-[#004AAD]"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -99,45 +99,45 @@ export default function OpportunityCard({ opportunity }: OpportunityCardProps) {
               </span>
             </div>
 
-            <h3 className="mt-1 min-h-[2.75rem] overflow-hidden text-ellipsis break-words font-montserrat text-[16px] font-bold leading-snug text-slate-900 line-clamp-2 group-hover:text-[#004aad] transition-colors">
+            <h3 className="mt-1 min-h-[2.5rem] overflow-hidden text-ellipsis break-words font-montserrat text-[15.5px] font-bold leading-[1.28] text-slate-900 line-clamp-2 group-hover:text-[#004aad] transition-colors">
               {opportunity.title}
             </h3>
           </div>
         </div>
 
-        {/* Middle: Consistent 2-Line Description Area */}
-        <div className="mt-3.5 min-h-[2.75rem]">
+        {/* Middle Section: Compact 2-Line Clamped Description */}
+        <div className="mt-2.5 min-h-[2.25rem]">
           {opportunity.description?.trim() ? (
-            <p className="overflow-hidden text-ellipsis break-words text-[13px] leading-relaxed text-slate-600 line-clamp-2">
+            <p className="overflow-hidden text-ellipsis break-words text-xs leading-[1.5] text-slate-600 line-clamp-2">
               {opportunity.description}
             </p>
           ) : (
-            <p className="overflow-hidden text-ellipsis break-words text-[13px] leading-relaxed text-slate-400 line-clamp-2">
+            <p className="overflow-hidden text-ellipsis break-words text-xs leading-[1.5] text-slate-400 line-clamp-2">
               View opportunity details for responsibilities and requirements.
             </p>
           )}
         </div>
       </div>
 
-      {/* Bottom Metadata & Action Row */}
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-slate-100 pt-3.5">
-        <div className="flex min-w-0 flex-wrap items-center gap-x-3.5 gap-y-1 text-xs text-slate-500">
-          <span className="inline-flex items-center gap-1 whitespace-nowrap">
+      {/* Bottom Section: Single Horizontal Row (Metadata Left | View Details Right) */}
+      <div className="mt-4 flex flex-nowrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+        <div className="flex min-w-0 flex-1 items-center gap-x-2.5 overflow-hidden text-[11.5px] text-slate-500">
+          <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap">
             <MapPin className="size-3.5 shrink-0 text-slate-400" aria-hidden="true" />
             <span>{workModeLabel}</span>
           </span>
 
           {experienceLabel && (
-            <span className="inline-flex items-center gap-1 whitespace-nowrap">
+            <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap">
               <Clock className="size-3.5 shrink-0 text-slate-400" aria-hidden="true" />
               <span>{experienceLabel}</span>
             </span>
           )}
 
           {openingsLabel && (
-            <span className="inline-flex items-center gap-1 whitespace-nowrap">
+            <span className="inline-flex min-w-0 items-center gap-1 whitespace-nowrap">
               <Users className="size-3.5 shrink-0 text-slate-400" aria-hidden="true" />
-              <span>{openingsLabel}</span>
+              <span className="truncate">{openingsLabel}</span>
             </span>
           )}
         </div>

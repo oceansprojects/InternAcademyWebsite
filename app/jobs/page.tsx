@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { InternBotWidget } from "@/components/internbot-widget";
 import OpportunityCard from "@/components/opportunities/OpportunityCard";
 import { JobsHeroIllustration } from "@/components/opportunities/JobsHeroIllustration";
-import { Search, Briefcase, Sparkles } from "lucide-react";
+import { Search, Briefcase } from "lucide-react";
 import type { Opportunity } from "@/types/company";
 
 export default function JobsListingPage() {
@@ -56,39 +56,43 @@ export default function JobsListingPage() {
   }, [selectedType, selectedWorkMode, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen bg-[#F8FAFC] flex flex-col">
       <SiteHeader />
 
       <main className="flex-1">
-        {/* Hero Section (Preserves Career Launchpad, Heading, Subtitle, Search Bar + Briefcase Illustration) */}
-        <section className="relative overflow-hidden bg-white border-b border-slate-200 pt-26 sm:pt-28 pb-12 sm:pb-14">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid grid-cols-1 md:grid-cols-12 md:items-center gap-6 md:gap-8">
-              <div className="md:col-span-8 text-center md:text-left">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[#004aad] text-xs font-bold mb-4 uppercase tracking-wider">
-                  <Sparkles className="size-3.5" aria-hidden="true" />
-                  <span>Career Launchpad</span>
-                </div>
+        {/* Hero Section: Pale Blue Surface (#F1F6FF) with clear top clearance below fixed navbar */}
+        <section className="relative overflow-hidden bg-[#F1F6FF] border-b border-slate-200/70 pt-28 sm:pt-32 pb-10 sm:pb-12">
+          {/* Subtle decorative pale-blue curved backdrop shape on right */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-12 h-72 w-96 rounded-full bg-[#E5EFFF]/80 hidden md:block"
+          />
 
-                <h1 className="font-montserrat text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-3.5">
-                  Explore High-Impact{" "}
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="grid grid-cols-1 md:grid-cols-12 md:items-center gap-6">
+              <div className="md:col-span-8 text-center md:text-left">
+                <h1 className="font-montserrat text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-slate-900 tracking-tight leading-tight">
+                  Explore{" "}
                   <span className="text-[#004aad]">Opportunities</span>
                 </h1>
 
-                <p className="max-w-2xl mx-auto md:mx-0 text-sm sm:text-base text-slate-600">
-                  Discover verified internships and full-time positions from leading tech companies and start-ups looking for top talent.
+                <p className="mt-2.5 max-w-2xl mx-auto md:mx-0 text-sm sm:text-base text-slate-600">
+                  Kickstart your career with the right opportunities
                 </p>
               </div>
 
-              {/* Right-side Blue Briefcase Illustration (responsive: scales on md, hidden on mobile <768px) */}
               <div className="hidden md:flex md:col-span-4 justify-end items-center">
-                <JobsHeroIllustration className="w-52 lg:w-72 xl:w-80 h-auto shrink-0" />
+                <JobsHeroIllustration className="w-48 lg:w-64 h-auto shrink-0" />
               </div>
             </div>
+          </div>
+        </section>
 
-            {/* Preserved Search & Filter Bar */}
-            <div className="mt-8 max-w-4xl mx-auto md:mx-0 bg-white p-2.5 sm:p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row gap-2">
-              <div className="relative flex-1 flex items-center">
+        {/* Preserved Search & Filter Bar below hero on cool-grey surface */}
+        <section className="bg-[#F8FAFC] pt-6 sm:pt-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-4xl mx-auto bg-white p-2 sm:p-2.5 rounded-xl border border-[#E7EBF0] flex flex-col sm:flex-row gap-2">
+              <div className="relative flex-1 flex items-center min-w-0">
                 <Search
                   className="absolute left-3.5 size-4 text-slate-400 pointer-events-none"
                   aria-hidden="true"
@@ -99,16 +103,16 @@ export default function JobsListingPage() {
                   placeholder="Search by job title, company name, role, or tech stack..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 text-sm rounded-lg bg-slate-50 border border-transparent focus:border-[#004aad] focus:bg-white outline-none transition-colors"
+                  className="w-full pl-10 pr-4 py-2 text-sm rounded-lg bg-[#F8FAFC] border border-transparent focus:border-[#004aad] focus:bg-white outline-none transition-colors"
                 />
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-2">
+              <div className="flex flex-col sm:flex-row gap-2 shrink-0">
                 <select
                   aria-label="Filter by job type"
                   value={selectedType}
                   onChange={(e) => setSelectedType(e.target.value)}
-                  className="px-3.5 py-2.5 text-xs font-semibold rounded-lg bg-slate-50 border border-slate-200 text-slate-700 outline-none focus:border-[#004aad] cursor-pointer"
+                  className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#F8FAFC] border border-[#E7EBF0] text-slate-700 outline-none focus:border-[#004aad] cursor-pointer"
                 >
                   <option value="all">All Types</option>
                   <option value="internship">Internship</option>
@@ -121,7 +125,7 @@ export default function JobsListingPage() {
                   aria-label="Filter by work mode"
                   value={selectedWorkMode}
                   onChange={(e) => setSelectedWorkMode(e.target.value)}
-                  className="px-3.5 py-2.5 text-xs font-semibold rounded-lg bg-slate-50 border border-slate-200 text-slate-700 outline-none focus:border-[#004aad] cursor-pointer"
+                  className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#F8FAFC] border border-[#E7EBF0] text-slate-700 outline-none focus:border-[#004aad] cursor-pointer"
                 >
                   <option value="all">All Work Modes</option>
                   <option value="on_site">On-Site</option>
@@ -133,108 +137,110 @@ export default function JobsListingPage() {
           </div>
         </section>
 
-        {/* Listings Section */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-          {/* Quick Filters / Counts Bar */}
-          <div className="flex items-center justify-between flex-wrap gap-4 mb-7">
-            <span className="text-sm font-bold text-slate-900">
-              {opportunities.length}{" "}
-              {opportunities.length === 1 ? "Opportunity" : "Opportunities"}{" "}
-              Available
-            </span>
+        {/* Job Listing Section: Cool Light Grey (#F8FAFC) containing Pure White (#FFFFFF) Cards */}
+        <section className="bg-[#F8FAFC] py-7 sm:py-9">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Listing Header */}
+            <div className="flex items-center justify-between flex-wrap gap-4 mb-6">
+              <span className="text-sm font-bold text-slate-900">
+                {opportunities.length}{" "}
+                {opportunities.length === 1 ? "Opportunity" : "Opportunities"}{" "}
+                Available
+              </span>
 
-            <div
-              role="tablist"
-              aria-label="Quick opportunity type filter"
-              className="inline-flex items-center rounded-full border border-slate-200 bg-white p-1"
-            >
-              {(
-                [
-                  { value: "all", label: "All" },
-                  { value: "internship", label: "Internships" },
-                  { value: "full_time", label: "Full-Time" },
-                ] as const
-              ).map((tab) => {
-                const isActive = selectedType === tab.value;
-                return (
-                  <button
-                    key={tab.value}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setSelectedType(tab.value)}
-                    className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                      isActive
-                        ? "bg-[#004aad] text-white"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Cards Grid */}
-          {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-              {[1, 2, 3, 4, 5, 6].map((idx) => (
-                <div
-                  key={idx}
-                  className="h-52 rounded-xl bg-white border border-slate-200 p-6 animate-pulse flex flex-col justify-between"
-                >
-                  <div className="space-y-3.5">
-                    <div className="flex items-start gap-3.5">
-                      <div className="size-11 rounded-lg bg-blue-50 shrink-0" />
-                      <div className="space-y-2 flex-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="h-3 bg-slate-200 rounded w-1/2" />
-                          <div className="h-4 bg-slate-100 rounded-full w-20" />
-                        </div>
-                        <div className="h-4 bg-slate-200 rounded w-3/4" />
-                      </div>
-                    </div>
-                    <div className="h-3 bg-slate-100 rounded w-full" />
-                    <div className="h-3 bg-slate-100 rounded w-4/5" />
-                  </div>
-                  <div className="pt-3 border-t border-slate-100 flex justify-between">
-                    <div className="h-3 bg-slate-100 rounded w-1/2" />
-                    <div className="h-3 bg-blue-100 rounded w-16" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : opportunities.length === 0 ? (
-            <div className="rounded-xl border border-slate-200 bg-white p-12 text-center max-w-lg mx-auto">
-              <div className="size-14 rounded-xl bg-blue-50 text-[#004aad] flex items-center justify-center mx-auto mb-4">
-                <Briefcase className="size-7" />
-              </div>
-              <h2 className="font-montserrat text-lg font-bold text-slate-900 mb-2">
-                No Opportunities Found
-              </h2>
-              <p className="text-xs text-slate-500 mb-6 leading-relaxed">
-                We couldn&apos;t find any opportunities matching your current search or filter criteria. Try adjusting your keywords or filters.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchQuery("");
-                  setSelectedType("all");
-                  setSelectedWorkMode("all");
-                }}
-                className="text-xs font-bold px-4 py-2 rounded-lg bg-[#004aad] text-white hover:bg-[#003087] transition-colors cursor-pointer"
+              <div
+                role="tablist"
+                aria-label="Quick opportunity type filter"
+                className="inline-flex items-center rounded-full border border-[#E7EBF0] bg-white p-1"
               >
-                Clear All Filters
-              </button>
+                {(
+                  [
+                    { value: "all", label: "All" },
+                    { value: "internship", label: "Internships" },
+                    { value: "full_time", label: "Full-Time" },
+                  ] as const
+                ).map((tab) => {
+                  const isActive = selectedType === tab.value;
+                  return (
+                    <button
+                      key={tab.value}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setSelectedType(tab.value)}
+                      className={`rounded-full px-4 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                        isActive
+                          ? "bg-[#004aad] text-white"
+                          : "text-slate-600 hover:text-slate-900"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-              {opportunities.map((opp) => (
-                <OpportunityCard key={opp.id} opportunity={opp} />
-              ))}
-            </div>
-          )}
+
+            {/* Cards Grid */}
+            {loading ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+                {[1, 2, 3, 4, 5, 6].map((idx) => (
+                  <div
+                    key={idx}
+                    className="h-44 rounded-xl bg-white border border-[#E7EBF0] p-5 animate-pulse flex flex-col justify-between"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-start gap-3">
+                        <div className="size-10 rounded-lg bg-[#EFF6FF] shrink-0" />
+                        <div className="space-y-1.5 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="h-2.5 bg-slate-200 rounded w-1/2" />
+                            <div className="h-4 bg-slate-100 rounded-full w-16" />
+                          </div>
+                          <div className="h-4 bg-slate-200 rounded w-3/4" />
+                        </div>
+                      </div>
+                      <div className="h-3 bg-slate-100 rounded w-full" />
+                      <div className="h-3 bg-slate-100 rounded w-4/5" />
+                    </div>
+                    <div className="pt-3 border-t border-slate-100 flex justify-between">
+                      <div className="h-3 bg-slate-100 rounded w-1/2" />
+                      <div className="h-3 bg-blue-100 rounded w-16" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : opportunities.length === 0 ? (
+              <div className="rounded-xl border border-[#E7EBF0] bg-white p-12 text-center max-w-lg mx-auto">
+                <div className="size-14 rounded-xl bg-[#EFF6FF] text-[#004aad] flex items-center justify-center mx-auto mb-4">
+                  <Briefcase className="size-7" />
+                </div>
+                <h2 className="font-montserrat text-lg font-bold text-slate-900 mb-2">
+                  No Opportunities Found
+                </h2>
+                <p className="text-xs text-slate-500 mb-6 leading-relaxed">
+                  We couldn&apos;t find any opportunities matching your current search or filter criteria. Try adjusting your keywords or filters.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setSelectedType("all");
+                    setSelectedWorkMode("all");
+                  }}
+                  className="text-xs font-bold px-4 py-2 rounded-lg bg-[#004aad] text-white hover:bg-[#003087] transition-colors cursor-pointer"
+                >
+                  Clear All Filters
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+                {opportunities.map((opp) => (
+                  <OpportunityCard key={opp.id} opportunity={opp} />
+                ))}
+              </div>
+            )}
+          </div>
         </section>
       </main>
 

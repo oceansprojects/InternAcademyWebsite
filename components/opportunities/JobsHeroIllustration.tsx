@@ -1,63 +1,51 @@
 import * as React from "react";
 
 /**
- * Clean geometric blue briefcase hero illustration consistent with the
- * InternAcademy Stitch design tokens (#004aad primary, #eff6ff soft backdrop).
+ * Clean flat vector blue briefcase illustration matching the approved
+ * /jobs hero reference on a subtle pale-blue curved backdrop.
  */
 export function JobsHeroIllustration({ className }: { className?: string }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 320 260"
+      viewBox="0 0 300 220"
       fill="none"
       aria-hidden="true"
       className={className}
     >
-      {/* Soft light-blue organic backdrop */}
-      <path
-        d="M248.5 34.2C278.4 55.8 299.2 92.6 296.4 128.4C293.6 164.2 267.2 199 234.8 219.6C202.4 240.2 164 246.6 127.6 240.8C91.2 235 56.8 217 37.6 187.4C18.4 157.8 14.4 116.6 29.2 82.8C44 49 77.6 22.6 116.8 14.4C156 6.2 200.8 16.2 248.5 34.2Z"
-        fill="#EFF6FF"
-      />
-      <circle cx="62" cy="64" r="9" fill="#DBEAFE" />
-      <circle cx="268" cy="194" r="12" fill="#DBEAFE" />
-      <circle cx="252" cy="54" r="5" fill="#BFDBFE" />
+      {/* Subtle pale-blue decorative circle behind briefcase */}
+      <circle cx="165" cy="112" r="88" fill="#E3EDFF" />
 
-      {/* Subtle motion accent lines (matching reference) */}
+      {/* Ground oval */}
+      <ellipse cx="162" cy="186" rx="78" ry="8" fill="#D5E3FC" />
+
+      {/* 3 small accent dashes top-left of briefcase (matching reference) */}
       <path
-        d="M52 84L64 96M42 108H58M62 66L70 80"
+        d="M84 54L74 42M70 72H54M98 46L94 30"
         stroke="#004AAD"
-        strokeWidth="4"
+        strokeWidth="4.5"
         strokeLinecap="round"
-        opacity="0.7"
       />
 
-      {/* Flat ground oval (no blur/drop-shadow) */}
-      <rect x="86" y="198" width="148" height="10" rx="5" fill="#DBEAFE" />
-
-      {/* Tilted briefcase group */}
-      <g transform="rotate(6 160 140)">
+      {/* Briefcase */}
+      <g transform="rotate(6 162 122)">
         {/* Handle */}
         <path
-          d="M132 84V70C132 63.3726 137.373 58 144 58H176C182.627 58 188 63.3726 188 70V84"
+          d="M138 74V62C138 56.4772 142.477 52 148 52H176C181.523 52 186 56.4772 186 62V74"
           stroke="#003087"
-          strokeWidth="10"
+          strokeWidth="9"
           strokeLinecap="round"
         />
-        {/* Main body */}
-        <rect x="76" y="84" width="168" height="110" rx="14" fill="#004AAD" />
+        {/* Body */}
+        <rect x="92" y="74" width="140" height="96" rx="12" fill="#004AAD" />
         {/* Darker top flap */}
         <path
-          d="M76 98C76 90.268 82.268 84 90 84H230C237.732 84 244 90.268 244 98V128C244 135.732 237.732 142 230 142H90C82.268 142 76 135.732 76 128V98Z"
+          d="M92 86C92 79.3726 97.3726 74 104 74H220C226.627 74 232 79.3726 232 86V114C232 120.627 226.627 126 220 126H104C97.3726 126 92 120.627 92 114V86Z"
           fill="#1D4ED8"
         />
-        {/* Accent divider stripe */}
-        <rect x="76" y="128" width="168" height="5" fill="#3B82F6" />
-        {/* Center clasp */}
-        <rect x="148" y="120" width="24" height="28" rx="6" fill="#FFFFFF" />
-        <rect x="154" y="128" width="12" height="12" rx="3" fill="#004AAD" />
-        {/* Subtle geometric pocket accents */}
-        <rect x="96" y="158" width="44" height="6" rx="3" fill="#3B82F6" />
-        <rect x="96" y="170" width="28" height="6" rx="3" fill="#60A5FA" />
+        {/* Clasp */}
+        <rect x="152" y="114" width="20" height="22" rx="4" fill="#E5EFFF" />
+        <rect x="157" y="120" width="10" height="10" rx="2" fill="#004AAD" />
       </g>
     </svg>
   );
