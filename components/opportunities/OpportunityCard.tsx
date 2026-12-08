@@ -155,7 +155,7 @@ export default function OpportunityCard({ opportunity }: OpportunityCardProps) {
               {companyName}
             </p>
 
-            <h3 className="mt-1 font-sans text-lg font-bold leading-snug text-[#172554] line-clamp-2 group-hover:text-[#1769D2] transition-colors">
+            <h3 className="mt-1.5 font-sans text-[21px] sm:text-[22px] font-extrabold leading-[1.22] tracking-[-0.02em] text-[#004aad] line-clamp-2 group-hover:text-[#1769D2] transition-colors">
               {opportunity.title}
             </h3>
           </div>
