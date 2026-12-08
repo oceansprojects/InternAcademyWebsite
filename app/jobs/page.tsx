@@ -155,12 +155,13 @@ export default function JobsListingPage() {
                 </select>
               </div>
             </div>
+
+            <hr className="mt-5 sm:mt-6 border-0 border-t border-[#e2e8f0]" />
           </div>
         </section>
-        <hr className="w-[90%] mx-auto "></hr>
 
-        {/* Job Listing Section: Cool Light Grey (#F8FAFC) containing Pure White (#FFFFFF) Cards */}
-        <section className="bg-white py-7 sm:py-9">
+        {/* Job Listing Section */}
+        <section className="bg-white pt-5 sm:pt-6 pb-8 sm:pb-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Listing Header */}
             
