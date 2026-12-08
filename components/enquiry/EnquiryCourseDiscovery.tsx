@@ -13,11 +13,16 @@ interface EnquiryCourseDiscoveryProps {
   interestDomain: InterestDomain | "";
 }
 
+interface EnrichedEnquiryCourse extends PublicEnquiryCourse {
+  base_price?: number;
+  discounted_price?: number;
+}
+
 export function EnquiryCourseDiscovery({
   enquiryType,
   interestDomain,
 }: EnquiryCourseDiscoveryProps) {
-  const [courses, setCourses] = React.useState<PublicEnquiryCourse[]>([]);
+  const [courses, setCourses] = React.useState<EnrichedEnquiryCourse[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
 
@@ -25,16 +30,52 @@ export function EnquiryCourseDiscovery({
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/enquiry/courses", {
-        method: "GET",
-        signal,
-      });
-      const json = await res.json();
-      if (!res.ok || !json?.success || !Array.isArray(json?.data)) {
+      const [enquiryRes, programsRes] = await Promise.allSettled([
+        fetch("/api/enquiry/courses", { method: "GET", signal }),
+        fetch("/api/programs", { method: "GET", signal }),
+      ]);
+
+      if (enquiryRes.status !== "fulfilled") {
+        throw enquiryRes.reason;
+      }
+
+      const json = await enquiryRes.value.json();
+      if (!enquiryRes.value.ok || !json?.success || !Array.isArray(json?.data)) {
         throw new Error(json?.message || "Failed to load courses.");
       }
+
+      const priceMap = new Map<
+        string,
+        { base_price?: number; discounted_price?: number }
+      >();
+      if (programsRes.status === "fulfilled" && programsRes.value.ok) {
+        try {
+          const pJson = await programsRes.value.json();
+          if (pJson?.success && Array.isArray(pJson?.data)) {
+            for (const p of pJson.data) {
+              if (p?.slug) {
+                priceMap.set(String(p.slug), {
+                  base_price:
+                    typeof p.base_price === "number" ? p.base_price : undefined,
+                  discounted_price:
+                    typeof p.discounted_price === "number"
+                      ? p.discounted_price
+                      : undefined,
+                });
+              }
+            }
+          }
+        } catch {
+          // Pricing enrichment is optional; continue with core course catalog
+        }
+      }
+
       if (!signal?.aborted) {
-        setCourses(json.data as PublicEnquiryCourse[]);
+        const merged = (json.data as PublicEnquiryCourse[]).map((c) => {
+          const prices = priceMap.get(c.slug);
+          return prices ? { ...c, ...prices } : c;
+        });
+        setCourses(merged);
       }
     } catch (err) {
       if ((err as Error)?.name === "AbortError") return;
@@ -150,22 +191,13 @@ export function EnquiryCourseDiscovery({
             {[1, 2, 3].map((idx) => (
               <div
                 key={idx}
-                className="overflow-hidden rounded-xl border border-border bg-card animate-pulse flex flex-col justify-between"
+                className="bg-white rounded-[24px] p-3.5 border border-slate-200/60 shadow-sm animate-pulse"
               >
-                <div>
-                  <div className="h-44 bg-muted" />
-                  <div className="p-5 space-y-3">
-                    <div className="h-4 w-28 rounded-full bg-muted" />
-                    <div className="h-5 w-3/4 rounded bg-muted" />
-                    <div className="space-y-1.5">
-                      <div className="h-3 w-full rounded bg-muted" />
-                      <div className="h-3 w-5/6 rounded bg-muted" />
-                    </div>
-                  </div>
-                </div>
-                <div className="border-t border-border px-5 py-4 flex gap-2.5">
-                  <div className="h-8 flex-1 rounded-lg bg-muted" />
-                  <div className="h-8 flex-1 rounded-lg bg-muted" />
+                <div className="h-40 rounded-[18px] bg-slate-200" />
+                <div className="pt-4 px-1 space-y-3">
+                  <div className="h-4 bg-slate-200 rounded w-3/4" />
+                  <div className="h-3 bg-slate-100 rounded w-1/2" />
+                  <div className="h-8 bg-slate-100 rounded-full mt-4" />
                 </div>
               </div>
             ))}
