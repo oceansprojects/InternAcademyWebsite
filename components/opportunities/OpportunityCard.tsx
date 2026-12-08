@@ -166,7 +166,7 @@ export default function OpportunityCard({ opportunity }: OpportunityCardProps) {
           </div>
 
           {/* Role Overview (Fixed 3-line slot for vertical alignment across all cards) */}
-          <div className="mt-4">
+          {/* <div className="mt-4">
             <p className="h-4 font-sans text-[11px] font-bold uppercase tracking-wider leading-4 text-[#64748B]">
               ROLE OVERVIEW
             </p>
@@ -177,7 +177,7 @@ export default function OpportunityCard({ opportunity }: OpportunityCardProps) {
             >
               {summary.text}
             </p>
-          </div>
+          </div> */}
 
           {/* Key Skills (Fixed 2-row slot: max 4 chips + '+X more' badge when more exist) */}
           <div className="mt-4">

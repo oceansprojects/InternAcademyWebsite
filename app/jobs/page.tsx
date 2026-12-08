@@ -59,9 +59,9 @@ export default function JobsListingPage() {
     <div className="min-h-screen bg-white text-[#172554] font-inter flex flex-col">
       <SiteHeader />
 
-      <main className="flex-1 pt-[68px] sm:pt-[76px]">
+      <main className="flex-1 pt-[64px] sm:pt-[74px]">
         {/* Hero Section: Pale-Blue Surface pairing Deep Navy (#172554) & Primary Blue (#1769D2) */}
-        <section className="relative overflow-hidden bg-[#EFF4FF] border-b border-[#E2E8F0] py-[10px]">
+        <section className="relative overflow-hidden bg-[#EFF4FF] border-b border-[#E2E8F0] py-[16px]">
           {/* Subtle decorative pale-blue curved backdrop shape on right */}
           <div
             aria-hidden="true"
