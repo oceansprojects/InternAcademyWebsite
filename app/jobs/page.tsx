@@ -56,7 +56,7 @@ export default function JobsListingPage() {
   }, [selectedType, selectedWorkMode, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-[#F8F8F4] text-[#172554] font-inter flex flex-col">
+    <div className="min-h-screen bg-white text-[#172554] font-inter flex flex-col">
       <SiteHeader />
 
       <main className="flex-1 pt-[68px] sm:pt-[76px]">
@@ -89,7 +89,7 @@ export default function JobsListingPage() {
         </section>
 
         {/* Single-line Responsive Filter Tabs + Search + Work Mode Bar */}
-        <section className="bg-[#F8F8F4] pt-6 sm:pt-7">
+        <section className="bg-white pt-6 sm:pt-7">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
               {/* Left: Segmented Type Tabs */}
@@ -116,7 +116,7 @@ export default function JobsListingPage() {
                       className={`flex-1 sm:flex-initial rounded-full px-4 py-1.5 font-sans text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                         isActive
                           ? "bg-[#1769D2] text-white"
-                          : "text-[#475569] hover:text-[#172554] hover:bg-[#F8F8F4]"
+                          : "text-[#475569] hover:text-[#172554] hover:bg-white"
                       }`}
                     >
                       {tab.label}
@@ -161,36 +161,52 @@ export default function JobsListingPage() {
         </section>
 
         {/* Job Listing Section: Warm Off-White (#F8F8F4) Canvas containing Flat White (#FFFFFF) Cards */}
-        <section className="bg-[#F8F8F4] pt-6 sm:pt-7 pb-10 sm:pb-12">
+        <section className="bg-white pt-6 sm:pt-7 pb-10 sm:pb-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Cards Grid */}
             {loading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                 {[1, 2, 3, 4, 5, 6].map((idx) => (
-                  <div key={idx} className="h-full pt-8">
-                    <div className="relative rounded-xl rounded-tl-none bg-[#FFFFFF] border border-[#E2E8F0] p-6 animate-pulse flex flex-col justify-between">
-                      <div className="absolute bottom-full left-[-1px] rounded-t-[14px] border border-b-0 border-[#E2E8F0] bg-[#FFFFFF] px-2.5 pt-[7px] pb-[5px] after:pointer-events-none after:content-[''] after:absolute after:inset-x-[1px] after:-bottom-[2px] after:h-[3px] after:bg-[#FFFFFF]">
-                        <div className="h-5 bg-[#D1FAE5]/70 rounded-full w-20" />
-                      </div>
+                  <div key={idx} className="relative h-full pt-8">
+                    <div className="absolute top-0 left-0 z-20 inline-flex items-center rounded-t-[14px] border border-b-0 border-[#E2E8F0] bg-[#FFFFFF] px-2.5 pt-[7px] pb-[7px]">
+                      <div className="h-[19px] bg-[#D1FAE5]/70 rounded-full w-20" />
+                    </div>
+                    <div className="relative z-10 h-full rounded-xl rounded-tl-none bg-[#FFFFFF] border border-[#E2E8F0] p-6 animate-pulse flex flex-col justify-between">
                       <div>
-                        <div className="h-3 bg-[#E2E8F0] rounded w-1/3" />
-                        <div className="mt-2 h-5 bg-[#CBD5E1]/70 rounded w-3/4" />
-                        <div className="mt-4 h-2.5 bg-[#E2E8F0] rounded w-24" />
-                        <div className="mt-2 space-y-2">
-                          <div className="h-3 bg-[#F1F5F9] rounded w-full" />
-                          <div className="h-3 bg-[#F1F5F9] rounded w-11/12" />
-                          <div className="h-3 bg-[#F1F5F9] rounded w-3/4" />
+                        <div className="h-4 flex items-center">
+                          <div className="h-3 bg-[#E2E8F0] rounded w-1/3" />
                         </div>
-                        <div className="mt-4 h-2.5 bg-[#E2E8F0] rounded w-20" />
-                        <div className="mt-2 flex gap-1.5">
-                          <div className="h-6 bg-[#F8F8F4] border border-[#E2E8F0] rounded-md w-14" />
-                          <div className="h-6 bg-[#F8F8F4] border border-[#E2E8F0] rounded-md w-16" />
-                          <div className="h-6 bg-[#F8F8F4] border border-[#E2E8F0] rounded-md w-14" />
+                        <div className="mt-1.5 h-[26px] flex items-center">
+                          <div className="h-5 bg-[#CBD5E1]/70 rounded w-3/4" />
+                        </div>
+                        <div className="mt-4">
+                          <div className="h-4 flex items-center">
+                            <div className="h-2.5 bg-[#E2E8F0] rounded w-24" />
+                          </div>
+                          <div className="mt-1.5 h-[63px] space-y-2 py-0.5">
+                            <div className="h-3 bg-[#F1F5F9] rounded w-full" />
+                            <div className="h-3 bg-[#F1F5F9] rounded w-11/12" />
+                            <div className="h-3 bg-[#F1F5F9] rounded w-3/4" />
+                          </div>
+                        </div>
+                        <div className="mt-4">
+                          <div className="h-4 flex items-center">
+                            <div className="h-2.5 bg-[#E2E8F0] rounded w-20" />
+                          </div>
+                          <div className="mt-2 h-[60px] flex flex-wrap content-start gap-1.5">
+                            <div className="h-[26px] bg-white border border-[#E2E8F0] rounded-md w-14" />
+                            <div className="h-[26px] bg-white border border-[#E2E8F0] rounded-md w-16" />
+                            <div className="h-[26px] bg-white border border-[#E2E8F0] rounded-md w-14" />
+                          </div>
+                        </div>
+                        <div className="mt-4 h-5 flex items-center gap-3">
+                          <div className="h-3 bg-[#F1F5F9] rounded w-16" />
+                          <div className="h-3 bg-[#F1F5F9] rounded w-16" />
+                          <div className="h-3 bg-[#F1F5F9] rounded w-20" />
                         </div>
                       </div>
-                      <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex justify-between">
-                        <div className="h-3 bg-[#F1F5F9] rounded w-1/2" />
-                        <div className="h-3 bg-[#DBEAFE] rounded w-20" />
+                      <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex justify-end">
+                        <div className="h-4 bg-[#DBEAFE] rounded w-20" />
                       </div>
                     </div>
                   </div>
