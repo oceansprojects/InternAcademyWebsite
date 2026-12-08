@@ -1,24 +1,28 @@
-import { sql } from "@/lib/db";
+import { sql, withPreConnectRetry, withReadRetry } from "@/lib/db";
 import bcrypt from "bcryptjs";
 
 export async function getUserByEmail(email: string) {
-  const result = await sql`
-    SELECT *
-    FROM users
-    WHERE email = ${email}
-    LIMIT 1;
-  `;
+  const result = await withPreConnectRetry("getUserByEmail preconnect", () =>
+    withReadRetry("getUserByEmail", () => sql`
+      SELECT *
+      FROM users
+      WHERE email = ${email}
+      LIMIT 1;
+    `)
+  );
 
   return result[0] ?? null;
 }
 
 export async function getUserById(id: string) {
-  const result = await sql`
-    SELECT *
-    FROM users
-    WHERE id = ${id}
-    LIMIT 1;
-  `;
+  const result = await withPreConnectRetry("getUserById preconnect", () =>
+    withReadRetry("getUserById", () => sql`
+      SELECT *
+      FROM users
+      WHERE id = ${id}
+      LIMIT 1;
+    `)
+  );
 
   return result[0] ?? null;
 }

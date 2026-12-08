@@ -49,37 +49,24 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       },
 
       async authorize(credentials) {
-        console.log("=== LOGIN ATTEMPT ===");
-        console.log(credentials);
-
         if (!credentials?.email || !credentials?.password) {
-          console.log("Missing credentials");
           return null;
         }
 
         const user = await getUserByEmail(String(credentials.email));
 
-        console.log("User:", user);
-
         if (!user) {
-          console.log("User not found");
           return null;
         }
-
-        console.log("is_active:", user.is_active);
 
         const validPassword = await bcrypt.compare(
           String(credentials.password),
           user.password_hash
         );
 
-        console.log("Password valid:", validPassword);
-
         if (!validPassword) {
           return null;
         }
-
-        console.log("LOGIN SUCCESS");
 
         return {
           id: user.id,

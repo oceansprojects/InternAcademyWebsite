@@ -1,6 +1,7 @@
 "use server"
 
 import { signIn, signOut } from "@/auth"
+import { isTransientNetworkError } from "@/lib/db"
 import { AuthError } from "next-auth"
 
 export async function adminSignIn(
@@ -18,6 +19,10 @@ export async function adminSignIn(
     // Auth.js throws a NEXT_REDIRECT (not an AuthError) on success  re-throw it
     // so Next.js performs the redirect.
     if (error instanceof AuthError) {
+      const rootCause = (error as { cause?: { err?: unknown } }).cause?.err ?? error.cause
+      if (isTransientNetworkError(rootCause)) {
+        return "Temporary network error connecting to the database. Please try signing in again."
+      }
       // Only swallow credential/auth errors; show a user-friendly message.
       return "Invalid email or password."
     }
