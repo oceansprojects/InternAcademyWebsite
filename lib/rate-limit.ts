@@ -27,6 +27,39 @@ export interface RateLimitResult {
 }
 
 /**
+ * Bounded batch purge of expired rows (`expires_at <= NOW()`) in `enquiry_rate_limits`.
+ * Safe to invoke opportunistically in production on ~1% of rate-limit calls.
+ */
+export async function pruneExpiredEnquiryRateLimits(
+  batchLimit = 100
+): Promise<number> {
+  const safeLimit = Math.min(500, Math.max(1, Math.floor(batchLimit)));
+  const rows = await sql`
+    DELETE FROM enquiry_rate_limits
+    WHERE rate_key IN (
+      SELECT rate_key
+      FROM enquiry_rate_limits
+      WHERE expires_at <= NOW()
+      ORDER BY expires_at ASC
+      LIMIT ${safeLimit}
+    )
+    RETURNING rate_key
+  `;
+  return rows.length;
+}
+
+function maybeOpportunisticPurge(): void {
+  if (Math.random() < 0.01) {
+    void pruneExpiredEnquiryRateLimits(100).catch((err) => {
+      console.warn(
+        "[enquiry_rate_limits] Opportunistic purge skipped:",
+        err instanceof Error ? err.message : "unknown_error"
+      );
+    });
+  }
+}
+
+/**
  * Atomic PostgreSQL fixed-window rate limiter backed by `enquiry_rate_limits`.
  */
 export async function checkEnquiryRateLimit(
@@ -34,6 +67,7 @@ export async function checkEnquiryRateLimit(
   limit: number,
   windowSeconds: number
 ): Promise<RateLimitResult> {
+  maybeOpportunisticPurge();
   const rows = await sql`
     INSERT INTO enquiry_rate_limits (rate_key, window_start, request_count, expires_at)
     VALUES (${rateKey}, NOW(), 1, NOW() + (${windowSeconds} * INTERVAL '1 second'))
@@ -75,6 +109,7 @@ export async function consumeSingleUseTokenKey(
   rateKey: string,
   expiresAtIso: string
 ): Promise<boolean> {
+  maybeOpportunisticPurge();
   const rows = await sql`
     INSERT INTO enquiry_rate_limits (rate_key, window_start, request_count, expires_at)
     VALUES (${rateKey}, NOW(), 1, ${expiresAtIso}::timestamptz)

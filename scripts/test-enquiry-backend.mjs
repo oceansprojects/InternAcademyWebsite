@@ -297,9 +297,21 @@ async function runUnitTests() {
       assert.equal(ok.data.whatsappE164, '+919876543210');
     }
 
-    // Unicode fullName supported, >80 rejected
-    assert.equal(parseAndNormalizeEnquiry({ ...validBase, fullName: 'ZZ-TEST José Patil' }).ok, true);
-    assert.equal(parseAndNormalizeEnquiry({ ...validBase, fullName: 'A'.repeat(81) }).ok, false);
+    // Unicode Devanagari (\p{L}\p{M}), typographic apostrophe, ASCII apostrophe, hyphen, and >80 rejection
+    for (const validName of ['सुनील पाटील', 'D’Souza', "O'Brien", 'Ramesh-Kumar', 'अंजली']) {
+      assert.equal(
+        parseAndNormalizeEnquiry({ ...validBase, fullName: validName }).ok,
+        true,
+        `Expected valid fullName: ${validName}`
+      );
+    }
+    for (const invalidName of ['Ramesh 123', '<script>', '<script>alert(1)</script>', 'Ramesh 😀', 'A'.repeat(81)]) {
+      assert.equal(
+        parseAndNormalizeEnquiry({ ...validBase, fullName: invalidName }).ok,
+        false,
+        `Expected invalid fullName: ${invalidName}`
+      );
+    }
 
     // Reject unknown keys (.strict)
     assert.equal(parseAndNormalizeEnquiry({ ...validBase, stateName: 'Spoofed' }).ok, false);
@@ -319,6 +331,26 @@ async function runUnitTests() {
     assert.equal(adminEnquiryPatchSchema.safeParse({ status: 'invalid_status' }).success, false);
     assert.equal(adminEnquiryPatchSchema.safeParse({}).success, false);
     assert.equal(adminEnquiryPatchSchema.safeParse({ status: 'contacted', adminNotes: 'Called student' }).success, true);
+  });
+
+  const { checkEnquiryRateLimit, pruneExpiredEnquiryRateLimits } = loadTsModule('lib/rate-limit.ts');
+
+  await check('pruneExpiredEnquiryRateLimits removes expired rows in bounded batches while keeping active rows', async () => {
+    await sql`
+      INSERT INTO enquiry_rate_limits (rate_key, window_start, request_count, expires_at)
+      VALUES
+        ('zz-test:expired-purge', NOW() - INTERVAL '10 minutes', 2, NOW() - INTERVAL '5 minutes'),
+        ('zz-test:active-keep', NOW(), 1, NOW() + INTERVAL '5 minutes')
+      ON CONFLICT (rate_key) DO UPDATE SET expires_at = EXCLUDED.expires_at
+    `;
+    const pruned = await pruneExpiredEnquiryRateLimits(50);
+    assert.ok(pruned >= 1);
+    const expiredLeft = await sql`SELECT COUNT(*)::int AS c FROM enquiry_rate_limits WHERE rate_key = 'zz-test:expired-purge'`;
+    const activeLeft = await sql`SELECT COUNT(*)::int AS c FROM enquiry_rate_limits WHERE rate_key = 'zz-test:active-keep'`;
+    assert.equal(expiredLeft[0].c, 0);
+    assert.equal(activeLeft[0].c, 1);
+    assert.ok(typeof checkEnquiryRateLimit === 'function');
+    await sql`DELETE FROM enquiry_rate_limits WHERE rate_key = 'zz-test:active-keep'`;
   });
 
   return { hashIp, hashEmail };
@@ -770,6 +802,46 @@ async function runHttpTests(hashIp, hashEmail) {
       });
       assert.equal(r3.status, 401);
       assert.equal(r3.headers.get('cache-control'), 'no-store');
+
+      const r4 = await fetch(`${BASE}/api/admin/programs`);
+      assert.equal(r4.status, 401);
+      assert.equal(r4.headers.get('cache-control'), 'no-store');
+
+      const r5 = await fetch(`${BASE}/api/admin/programs`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({}),
+      });
+      assert.equal(r5.status, 401);
+      assert.equal(r5.headers.get('cache-control'), 'no-store');
+
+      const r6 = await fetch(`${BASE}/api/admin/programs/${dummyId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: 'nope' }),
+      });
+      assert.equal(r6.status, 401);
+      assert.equal(r6.headers.get('cache-control'), 'no-store');
+
+      const r7 = await fetch(`${BASE}/api/admin/programs/test-syllabus`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: 'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/view' }),
+      });
+      assert.equal(r7.status, 401);
+      assert.equal(r7.headers.get('cache-control'), 'no-store');
+
+      const r8 = await fetch(`${BASE}/api/admin/programs/${dummyId}/enquiry-domains`);
+      assert.equal(r8.status, 401);
+      assert.equal(r8.headers.get('cache-control'), 'no-store');
+
+      const r9 = await fetch(`${BASE}/api/admin/programs/${dummyId}/enquiry-domains`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ domains: ['python-full-stack'] }),
+      });
+      assert.equal(r9.status, 401);
+      assert.equal(r9.headers.get('cache-control'), 'no-store');
     });
   } finally {
     if (serverProc?.pid) {

@@ -17,6 +17,7 @@ import {
   Award,
   Building2,
   Briefcase,
+  Inbox,
 } from "lucide-react";
 import { useState } from "react";
 import { ToastProvider } from "@/components/ui/toast";
@@ -59,6 +60,11 @@ export default function AdminLayout({
       href: "/admin/subscribers",
       label: "Subscribed Mail",
       icon: Mail,
+    },
+    {
+      href: "/admin/enquiries",
+      label: "Enquiries",
+      icon: Inbox,
     },
     {
       href: "/admin/programs",

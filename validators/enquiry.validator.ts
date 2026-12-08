@@ -41,9 +41,15 @@ export const enquirySubmissionSchema = z
       .refine((v) => v.length >= 2 && v.length <= 80, {
         message: "Full name must be between 2 and 80 characters.",
       })
-      .refine((v) => /^[\p{L}\s.'-]+$/u.test(v) && (v.match(/\p{L}/gu) || []).length >= 2, {
-        message: "Enter a valid full name using letters, spaces, periods, apostrophes, or hyphens.",
-      }),
+      .refine(
+        (v) =>
+          /^[\p{L}\p{M}\s.'\u2019-]+$/u.test(v) &&
+          (v.match(/\p{L}/gu) || []).length >= 2,
+        {
+          message:
+            "Enter a valid full name using letters, combining marks, spaces, periods, apostrophes, or hyphens.",
+        }
+      ),
 
     email: z
       .string({ error: "Email address is required." })
