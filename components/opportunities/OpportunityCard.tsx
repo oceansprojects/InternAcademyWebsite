@@ -161,7 +161,7 @@ export default function OpportunityCard({ opportunity }: OpportunityCardProps) {
           </div>
 
           {/* Role Overview */}
-          <div className="mt-4">
+          {/* <div className="mt-4">
             <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
               ROLE OVERVIEW
             </p>
@@ -172,7 +172,7 @@ export default function OpportunityCard({ opportunity }: OpportunityCardProps) {
             >
               {summary.text}
             </p>
-          </div>
+          </div> */}
 
           {/* Key Skills (rendered only when employer specified tech_stack) */}
           {skills.length > 0 && (
@@ -192,11 +192,9 @@ export default function OpportunityCard({ opportunity }: OpportunityCardProps) {
               </div>
             </div>
           )}
-        </div>
 
-        {/* Bottom Divider + Metadata Left + View Details Right */}
-        <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex flex-nowrap items-center justify-between gap-2">
-          <div className="flex min-w-0 flex-1 items-center gap-x-2.5 overflow-hidden font-inter text-xs text-[#475569]">
+          {/* Work Mode, Experience & Openings */}
+          <div className="mt-4 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 font-inter text-xs text-[#475569]">
             <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap">
               <MapPin className="size-3.5 shrink-0 text-[#64748B]" aria-hidden="true" />
               <span>{workModeLabel}</span>
@@ -216,7 +214,10 @@ export default function OpportunityCard({ opportunity }: OpportunityCardProps) {
               </span>
             )}
           </div>
+        </div>
 
+        {/* Bottom Divider + Right-Aligned View Details */}
+        <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex items-center justify-end">
           <Link
             href={`/jobs/${opportunity.id}`}
             className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-sans text-xs font-bold text-[#1769D2] hover:text-[#1557B0] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769D2]/30 rounded"
