@@ -59,99 +59,44 @@ export default function JobsListingPage() {
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col">
       <SiteHeader />
 
-      <main className="flex-1">
-        {/* Hero Section: Pale Blue Surface (#F1F6FF) with clear top clearance below fixed navbar */}
-        <section className="relative overflow-hidden bg-[#F1F6FF] border-b border-slate-200/70 pt-28 sm:pt-32 pb-10 sm:pb-12">
+      <main className="flex-1 pt-[68px] sm:pt-[76px]">
+        {/* Hero Section: Compact Pale Blue Surface (#F1F6FF) with exact 10px Y padding */}
+        <section className="relative overflow-hidden bg-[#F1F6FF] border-b border-slate-200/70 py-[10px]">
           {/* Subtle decorative pale-blue curved backdrop shape on right */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-12 h-72 w-96 rounded-full bg-[#E5EFFF]/80 hidden md:block"
+            className="pointer-events-none absolute -right-24 -top-12 h-56 w-80 rounded-full bg-[#E5EFFF]/80 hidden md:block"
           />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid grid-cols-1 md:grid-cols-12 md:items-center gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-12 md:items-center gap-4">
               <div className="md:col-span-8 text-center md:text-left">
-                <h1 className="font-montserrat text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-slate-900 tracking-tight leading-tight">
+                <h1 className="font-montserrat text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold text-slate-900 tracking-tight leading-tight">
                   Explore{" "}
                   <span className="text-[#004aad]">Opportunities</span>
                 </h1>
 
-                <p className="mt-2.5 max-w-2xl mx-auto md:mx-0 text-sm sm:text-base text-slate-600">
+                <p className="mt-1.5 max-w-2xl mx-auto md:mx-0 text-sm text-slate-600">
                   Kickstart your career with the right opportunities
                 </p>
               </div>
 
               <div className="hidden md:flex md:col-span-4 justify-end items-center">
-                <JobsHeroIllustration className="w-48 lg:w-64 h-auto shrink-0" />
+                <JobsHeroIllustration className="w-36 lg:w-44 h-auto shrink-0" />
               </div>
             </div>
           </div>
         </section>
 
-        {/* Preserved Search & Filter Bar below hero on cool-grey surface */}
-        <section className="bg-[#F8FAFC] pt-6 sm:pt-8">
+        {/* Single-line Responsive Filter Tabs + Search + Work Mode Bar */}
+        <section className="bg-white pt-6 sm:pt-8">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-4xl mx-auto bg-white p-2 sm:p-2.5 rounded-xl border border-[#E7EBF0] flex flex-col sm:flex-row gap-2">
-              <div className="relative flex-1 flex items-center min-w-0">
-                <Search
-                  className="absolute left-3.5 size-4 text-slate-400 pointer-events-none"
-                  aria-hidden="true"
-                />
-                <input
-                  type="text"
-                  aria-label="Search opportunities"
-                  placeholder="Search by job title, company name, role, or tech stack..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 text-sm rounded-lg bg-[#F8FAFC] border border-transparent focus:border-[#004aad] focus:bg-white outline-none transition-colors"
-                />
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-2 shrink-0">
-                <select
-                  aria-label="Filter by job type"
-                  value={selectedType}
-                  onChange={(e) => setSelectedType(e.target.value)}
-                  className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#F8FAFC] border border-[#E7EBF0] text-slate-700 outline-none focus:border-[#004aad] cursor-pointer"
-                >
-                  <option value="all">All Types</option>
-                  <option value="internship">Internship</option>
-                  <option value="full_time">Full-Time</option>
-                  <option value="part_time">Part-Time</option>
-                  <option value="contract">Contract</option>
-                </select>
-
-                <select
-                  aria-label="Filter by work mode"
-                  value={selectedWorkMode}
-                  onChange={(e) => setSelectedWorkMode(e.target.value)}
-                  className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#F8FAFC] border border-[#E7EBF0] text-slate-700 outline-none focus:border-[#004aad] cursor-pointer"
-                >
-                  <option value="all">All Work Modes</option>
-                  <option value="on_site">On-Site</option>
-                  <option value="remote">Remote</option>
-                  <option value="hybrid">Hybrid</option>
-                </select>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Job Listing Section: Cool Light Grey (#F8FAFC) containing Pure White (#FFFFFF) Cards */}
-        <section className="bg-[#F8FAFC] py-7 sm:py-9">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Listing Header */}
-            <div className="flex items-center justify-between flex-wrap gap-4 mb-6">
-              <span className="text-sm font-bold text-slate-900">
-                {opportunities.length}{" "}
-                {opportunities.length === 1 ? "Opportunity" : "Opportunities"}{" "}
-                Available
-              </span>
-
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+              {/* Left: Segmented Type Tabs */}
               <div
                 role="tablist"
                 aria-label="Quick opportunity type filter"
-                className="inline-flex items-center rounded-full border border-[#E7EBF0] bg-white p-1"
+                className="inline-flex w-full sm:w-auto items-center rounded-full border border-[#E7EBF0] bg-[#F8FAFC] p-1 shrink-0"
               >
                 {(
                   [
@@ -168,7 +113,7 @@ export default function JobsListingPage() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setSelectedType(tab.value)}
-                      className={`rounded-full px-4 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`flex-1 sm:flex-initial rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                         isActive
                           ? "bg-[#004aad] text-white"
                           : "text-slate-600 hover:text-slate-900"
@@ -179,8 +124,46 @@ export default function JobsListingPage() {
                   );
                 })}
               </div>
-            </div>
 
+              {/* Right: Search Input + Work Mode Dropdown */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full lg:w-auto lg:min-w-[440px] xl:min-w-[520px]">
+                <div className="relative flex-1 flex items-center min-w-0">
+                  <Search
+                    className="absolute left-3.5 size-4 text-slate-400 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="text"
+                    aria-label="Search opportunities"
+                    placeholder="Search jobs, companies, roles..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-10 pr-4 py-2 text-sm rounded-full bg-[#F8FAFC] border border-[#E7EBF0] focus:border-[#004aad] focus:bg-white outline-none transition-colors"
+                  />
+                </div>
+
+                <select
+                  aria-label="Filter by work mode"
+                  value={selectedWorkMode}
+                  onChange={(e) => setSelectedWorkMode(e.target.value)}
+                  className="px-4 py-2 text-xs font-semibold rounded-full bg-[#F8FAFC] border border-[#E7EBF0] text-slate-700 outline-none focus:border-[#004aad] focus:bg-white cursor-pointer shrink-0"
+                >
+                  <option value="all">All Work Modes</option>
+                  <option value="on_site">On-Site</option>
+                  <option value="remote">Remote</option>
+                  <option value="hybrid">Hybrid</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+        <hr className="w-[90%] mx-auto "></hr>
+
+        {/* Job Listing Section: Cool Light Grey (#F8FAFC) containing Pure White (#FFFFFF) Cards */}
+        <section className="bg-white py-7 sm:py-9">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Listing Header */}
+            
             {/* Cards Grid */}
             {loading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
