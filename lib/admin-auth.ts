@@ -13,7 +13,7 @@ export async function verifyAdminSession() {
       authorized: false,
       response: NextResponse.json(
         { success: false, message: "Unauthorized. Admin access required." },
-        { status: 401 }
+        { status: 401, headers: { "Cache-Control": "no-store" } }
       ),
     };
   }
