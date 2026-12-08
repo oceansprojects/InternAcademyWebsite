@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import { verifyAdminSession } from "@/lib/admin-auth";
 import {
   updateCurriculumTopic,
   deleteCurriculumTopic,
@@ -9,6 +10,9 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ topicId: string }> }
 ) {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   const { topicId } = await params;
 
   const body = await req.json();
@@ -29,6 +33,9 @@ export async function DELETE(
   req: NextRequest,
   { params }: { params: Promise<{ topicId: string }> }
 ) {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   const { topicId } = await params;
 
   await deleteCurriculumTopic(topicId);

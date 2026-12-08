@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import { verifyAdminSession } from "@/lib/admin-auth";
 import {
   getCurriculumTopics,
   createCurriculumTopic,
@@ -9,6 +10,9 @@ export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ moduleId: string }> }
 ) {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   const { moduleId } = await params;
 
   const topics = await getCurriculumTopics(moduleId);
@@ -23,6 +27,9 @@ export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ moduleId: string }> }
 ) {
+  const authCheck = await verifyAdminSession();
+  if (!authCheck.authorized) return authCheck.response!;
+
   const { moduleId } = await params;
 
   const body = await req.json();
