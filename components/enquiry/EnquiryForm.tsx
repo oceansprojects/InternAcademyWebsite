@@ -91,6 +91,27 @@ function scrollActiveFieldIntoView(formEl: HTMLFormElement | null): void {
   const rect = measureTarget.getBoundingClientRect();
   if (!rect || (rect.width === 0 && rect.height === 0)) return;
 
+  const formStyle = window.getComputedStyle(formEl);
+  const isFormScrollable =
+    (formStyle.overflowY === "auto" || formStyle.overflowY === "scroll") &&
+    formEl.scrollHeight > formEl.clientHeight + 2;
+
+  if (isFormScrollable) {
+    const formRect = formEl.getBoundingClientRect();
+    const minTop = formRect.top + 16;
+    const maxBottom = formRect.bottom - 16;
+    let delta = 0;
+    if (rect.top < minTop) {
+      delta = rect.top - (minTop + 8);
+    } else if (rect.bottom > maxBottom) {
+      delta = rect.bottom - maxBottom + 12;
+    }
+    if (Math.abs(delta) > 6) {
+      formEl.scrollBy({ top: delta, behavior: "smooth" });
+    }
+    return;
+  }
+
   const vv = window.visualViewport;
   const viewportTop = vv ? vv.offsetTop : 0;
   const viewportHeight = vv ? vv.height : window.innerHeight;
@@ -121,11 +142,11 @@ function focusFieldByKey(key: EnquiryFieldKey | null): void {
   if (key === "enquiryType") {
     const firstRadio = el.querySelector<HTMLInputElement>("input[type='radio']");
     firstRadio?.focus();
-    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.scrollIntoView({ behavior: "smooth", block: "nearest" });
     return;
   }
   el.focus();
-  el.scrollIntoView({ behavior: "smooth", block: "center" });
+  el.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 export function EnquiryForm({
@@ -487,11 +508,12 @@ export function EnquiryForm({
   return (
     <form
       ref={htmlFormRef}
+      data-enquiry-form="true"
       onSubmit={handleSubmit}
       onFocusCapture={() => scheduleScrollIntoView(120)}
       onKeyDown={handleFormKeyDown}
       noValidate
-      className="w-full max-w-full min-w-0 rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-8 space-y-7 pb-10 sm:pb-8"
+      className="w-full max-w-full min-w-0 rounded-2xl border border-[#E4EAF2] bg-white p-5 sm:p-6 lg:p-8 shadow-[0_6px_28px_rgba(16,29,56,0.04)] space-y-6 pb-10 sm:pb-8 md:max-h-[calc(100vh-7.5rem)] md:overflow-y-auto md:overflow-x-hidden md:overscroll-y-auto no-scrollbar"
     >
       {/* Hidden anti-spam honeypot field */}
       <div className="sr-only" aria-hidden="true">
@@ -509,19 +531,19 @@ export function EnquiryForm({
         />
       </div>
 
-      <div className="space-y-1 border-b border-slate-100 pb-4">
-        <h2 className="font-heading text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+      <div className="space-y-1 border-b border-[#E4EAF2] pb-4">
+        <h2 className="font-heading text-xl font-bold tracking-tight text-[#101D38] sm:text-2xl">
           Enquiry Form
         </h2>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-[#53647D]">
           Takes under a minute — fields marked with <span className="text-destructive">*</span> are required.
         </p>
       </div>
 
       {/* Step 1: Contact Info */}
       <fieldset className="min-w-0 w-full space-y-4">
-        <legend className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-slate-900">
-          <span className="flex size-6 items-center justify-center rounded-full bg-[#EFF6FF] text-xs font-bold text-[#004aad] border border-[#DBEAFE]">
+        <legend className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#101D38]">
+          <span className="flex size-6 items-center justify-center rounded-full bg-[#EAF3FF] text-xs font-bold text-[#0755B8] border border-[#D4E6FF]">
             1
           </span>
           <span>Contact Info</span>
@@ -629,7 +651,7 @@ export function EnquiryForm({
                       ["whatsappNumber"]
                     );
                   }}
-                  className="size-4 rounded border-slate-300 accent-[#004aad]"
+                  className="size-4 rounded border-[#CBD7E6] accent-[#0755B8]"
                 />
                 <span>Same as phone</span>
               </label>
@@ -639,9 +661,9 @@ export function EnquiryForm({
       </fieldset>
 
       {/* Step 2: Goals & Interest */}
-      <fieldset className="min-w-0 w-full space-y-4 border-t border-slate-100 pt-6">
-        <legend className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-slate-900">
-          <span className="flex size-6 items-center justify-center rounded-full bg-[#EFF6FF] text-xs font-bold text-[#004aad] border border-[#DBEAFE]">
+      <fieldset className="min-w-0 w-full space-y-4 border-t border-[#E4EAF2] pt-6">
+        <legend className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#101D38]">
+          <span className="flex size-6 items-center justify-center rounded-full bg-[#EAF3FF] text-xs font-bold text-[#0755B8] border border-[#D4E6FF]">
             2
           </span>
           <span>Goals &amp; Interest</span>
@@ -707,9 +729,9 @@ export function EnquiryForm({
       </fieldset>
 
       {/* Step 3: Academic Details */}
-      <fieldset className="min-w-0 w-full space-y-4 border-t border-slate-100 pt-6">
-        <legend className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-slate-900">
-          <span className="flex size-6 items-center justify-center rounded-full bg-[#EFF6FF] text-xs font-bold text-[#004aad] border border-[#DBEAFE]">
+      <fieldset className="min-w-0 w-full space-y-4 border-t border-[#E4EAF2] pt-6">
+        <legend className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#101D38]">
+          <span className="flex size-6 items-center justify-center rounded-full bg-[#EAF3FF] text-xs font-bold text-[#0755B8] border border-[#D4E6FF]">
             3
           </span>
           <span>Academic Details</span>
@@ -893,7 +915,7 @@ export function EnquiryForm({
       )}
 
       {/* Consent + Submit + Privacy statement */}
-      <div className="space-y-4 border-t border-slate-100 pt-6">
+      <div className="space-y-4 border-t border-[#E4EAF2] pt-6">
         <div className="min-w-0 w-full space-y-1.5">
           <label
             htmlFor={ENQUIRY_FIELD_DOM_IDS.consent}
@@ -901,7 +923,7 @@ export function EnquiryForm({
               "flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm leading-relaxed transition-colors",
               errors.consent
                 ? "border-destructive bg-destructive/5"
-                : "border-slate-200 bg-[#F8FAFC] hover:border-slate-300"
+                : "border-[#E4EAF2] bg-[#F7F9FC] hover:border-[#CBD7E6]"
             )}
           >
             <input
@@ -919,9 +941,9 @@ export function EnquiryForm({
               aria-describedby={
                 errors.consent ? "enquiry-consent-error" : undefined
               }
-              className="mt-0.5 size-4 shrink-0 rounded border-slate-300 accent-[#004aad]"
+              className="mt-0.5 size-4 shrink-0 rounded border-[#CBD7E6] accent-[#0755B8]"
             />
-            <span className="text-slate-700">
+            <span className="text-[#53647D]">
               I agree to allow InternAcademy to store these details and contact me by phone, WhatsApp, or email regarding training programs and internship opportunities.
             </span>
           </label>
@@ -938,19 +960,19 @@ export function EnquiryForm({
 
         <SubmitButton loading={submitting} />
 
-        <p className="flex flex-wrap items-center justify-center gap-1.5 text-center text-xs leading-relaxed text-slate-500">
-          <Lock className="size-3.5 shrink-0 text-[#004aad]" aria-hidden="true" />
+        {/* <p className="flex flex-wrap items-center justify-center gap-1.5 text-center text-xs leading-relaxed text-[#53647D]">
+          <Lock className="size-3.5 shrink-0 text-[#0755B8]" aria-hidden="true" />
           <span>
             We keep your details only as long as needed for admissions and student support. Contact{" "}
             <a
               href={`mailto:${ENQUIRY_PRIVACY_CONTACT_EMAIL}`}
-              className="font-medium text-slate-700 underline underline-offset-2 hover:text-[#004aad]"
+              className="font-medium text-[#101D38] underline underline-offset-2 hover:text-[#0755B8]"
             >
               {ENQUIRY_PRIVACY_CONTACT_EMAIL}
             </a>{" "}
             with any privacy questions.
           </span>
-        </p>
+        </p> */}
       </div>
     </form>
   );

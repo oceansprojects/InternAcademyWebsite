@@ -2,7 +2,7 @@ import { auth } from "@/auth";
 import { NextResponse } from "next/server";
 
 import { createEnrollment } from "@/services/enrollment.service";
-import { getProgramBySlug } from "@/services/program.service";
+import { getProgramBySlugOrAlias } from "@/services/program.service";
 
 interface Props {
   params: Promise<{
@@ -25,12 +25,22 @@ export async function POST(
 
   const { slug } = await params;
 
-  const program = await getProgramBySlug(slug);
+  const program = await getProgramBySlugOrAlias(slug);
 
   if (!program) {
     return NextResponse.json(
       { message: "Program not found" },
       { status: 404 }
+    );
+  }
+
+  if (!program.is_published || Number(program.discounted_price) <= 0) {
+    return NextResponse.json(
+      {
+        message:
+          "This course is not open for direct self-serve enrollment. Please submit an enquiry.",
+      },
+      { status: 400 }
     );
   }
 

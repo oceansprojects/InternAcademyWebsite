@@ -23,6 +23,8 @@ export async function PATCH(
 
     if (body.action === "expire") {
       targetStatus = "expired";
+    } else if (body.action === "reopen" || body.action === "activate") {
+      targetStatus = "active";
     } else if (body.action === "remove" || body.action === "close") {
       targetStatus = "closed";
     } else if (["active", "expired", "closed"].includes(body.status)) {

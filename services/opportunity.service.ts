@@ -164,6 +164,8 @@ export async function getPublicOpportunities(filters: {
     FROM internship_opportunities o
     LEFT JOIN companies c ON c.id = o.company_id
     WHERE o.status = 'active'
+      AND o.is_active = TRUE
+      AND (o.application_deadline IS NULL OR o.application_deadline > NOW())
       AND (${!filters.type || filters.type === "all"} OR o.type = ${filters.type}::opportunity_type)
       AND (${!filters.work_mode || filters.work_mode === "all"} OR o.work_mode = ${filters.work_mode}::work_mode)
       AND (

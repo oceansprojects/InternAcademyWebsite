@@ -31,7 +31,12 @@ export default async function AdminOpportunityDetailPage({ params }: Props) {
     notFound();
   }
 
+  const oppData = opp as Record<string, any>;
   const applicants = opp.applicants || [];
+  const rawDeadline = oppData.application_deadline || oppData.deadline;
+  const deadlinePassed = Boolean(
+    rawDeadline && new Date(rawDeadline).getTime() < Date.now()
+  );
 
   return (
     <div className="space-y-8">
@@ -62,16 +67,16 @@ export default async function AdminOpportunityDetailPage({ params }: Props) {
               <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-50 text-[#004aad] border border-blue-200">
                 {opp.type?.replace("_", " ")}
               </span>
-              {opp.status === "active" && (
+              {oppData.status === "active" && !deadlinePassed && (
                 <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1.5">
                   <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   Active Listing
                 </span>
               )}
-              {opp.status === "expired" && (
+              {((oppData.status === "active" && deadlinePassed) || oppData.status === "expired") && (
                 <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 inline-flex items-center gap-1.5">
                   <span className="size-1.5 rounded-full bg-amber-500" />
-                  Expired
+                  {deadlinePassed ? "Expired (deadline passed)" : "Expired"}
                 </span>
               )}
               {opp.status === "closed" && (

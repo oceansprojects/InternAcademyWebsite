@@ -53,7 +53,7 @@ export function PhoneField({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Label
           htmlFor={numId}
-          className="text-sm font-medium text-foreground"
+          className="text-sm font-medium text-[#101D38]"
         >
           <span>{label}</span>
           {required && (
@@ -78,8 +78,8 @@ export function PhoneField({
             disabled={disabled || readOnly}
             aria-label={`${label} country code`}
             className={cn(
-              "h-11 w-full max-w-[116px] min-w-0 rounded-xl border border-slate-200 bg-[#F8FAFC] px-2.5 text-base font-medium text-slate-900 transition-colors outline-none focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15 md:text-sm",
-              (disabled || readOnly) && "bg-slate-100/80 text-slate-500 cursor-not-allowed",
+              "h-11 w-full max-w-[116px] min-w-0 rounded-xl border border-[#E4EAF2] bg-[#F7F9FC] px-2.5 text-base font-medium text-[#101D38] transition-colors outline-none hover:border-[#CBD7E6] focus-visible:bg-white focus-visible:border-[#0755B8] focus-visible:ring-2 focus-visible:ring-[#0755B8]/12 md:text-sm",
+              (disabled || readOnly) && "bg-[#F1F5FA] text-[#53647D] cursor-not-allowed hover:border-[#E4EAF2]",
               error && "border-destructive"
             )}
           >
@@ -109,8 +109,8 @@ export function PhoneField({
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy}
           className={cn(
-            "h-11 min-w-0 flex-1 rounded-xl border-slate-200 bg-[#F8FAFC] px-3.5 text-base text-slate-900 placeholder:text-slate-400 transition-colors focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15 md:text-sm",
-            readOnly && "bg-slate-100/80 text-slate-600 cursor-default",
+            "h-11 min-w-0 flex-1 rounded-xl border-[#E4EAF2] bg-[#F7F9FC] px-3.5 text-base text-[#101D38] placeholder:text-[#8A98AD] transition-colors hover:border-[#CBD7E6] focus-visible:bg-white focus-visible:border-[#0755B8] focus-visible:ring-2 focus-visible:ring-[#0755B8]/12 md:text-sm",
+            readOnly && "bg-[#F1F5FA] text-[#53647D] cursor-default hover:border-[#E4EAF2]",
             error && "border-destructive bg-white focus-visible:border-destructive focus-visible:ring-destructive/15"
           )}
         />

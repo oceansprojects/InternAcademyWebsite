@@ -304,19 +304,19 @@ async function runUnitTests() {
     const mockCourses = [
       {
         id: '1',
-        slug: 'python-full-stack-development',
-        title: 'Python Full Stack Development',
+        slug: 'full-stack-development',
+        title: 'Full Stack Development',
         subtitle: null,
-        description: 'Python course',
+        description: 'Full stack course',
         category: 'Engineering',
-        duration_weeks: 16,
+        duration_weeks: 24,
         batch_mode: 'offline',
         location: null,
         cohort_start: null,
         card_image_url: null,
         is_popular: true,
-        technologies: [{ label: 'Python', icon_url: null }],
-        domain_keys: ['python-full-stack'],
+        technologies: [{ label: 'React', icon_url: null }],
+        domain_keys: ['full-stack'],
         syllabus: {
           viewUrl: 'https://drive.google.com/file/d/abc1234567890/preview',
           downloadUrl: 'https://drive.google.com/uc?export=download&id=abc1234567890',
@@ -390,14 +390,23 @@ async function runUnitTests() {
     assert.equal(c2.orderedCourses[0].course.slug, 'applied-ai-ml-cohort');
     assert.equal(c2.orderedCourses[0].recommended, true);
 
+    // Backward compatibility: legacy 'python-full-stack' prioritizes 'full-stack' course and vice versa
+    const cLegacy = prioritizeEnquiryCourses(mockCourses, 'training', 'python-full-stack');
+    assert.equal(cLegacy.mode, 'prioritized');
+    assert.equal(cLegacy.orderedCourses[0].course.slug, 'full-stack-development');
+
+    const cFull = prioritizeEnquiryCourses(mockCourses, 'training', 'full-stack');
+    assert.equal(cFull.mode, 'prioritized');
+    assert.equal(cFull.orderedCourses[0].course.slug, 'full-stack-development');
+
     // Case 3: internship -> no training prioritization
-    const c3 = prioritizeEnquiryCourses(mockCourses, 'internship', 'python-full-stack');
+    const c3 = prioritizeEnquiryCourses(mockCourses, 'internship', 'full-stack');
     assert.equal(c3.mode, 'internship_browse');
     assert.equal(c3.recommendedCount, 0);
     assert.ok(c3.orderedCourses.every((x) => !x.recommended));
 
     // Case 4: exploring -> neutral
-    const c4 = prioritizeEnquiryCourses(mockCourses, 'exploring', 'python-full-stack');
+    const c4 = prioritizeEnquiryCourses(mockCourses, 'exploring', 'full-stack');
     assert.equal(c4.mode, 'neutral');
     assert.equal(c4.recommendedCount, 0);
 
@@ -1100,7 +1109,7 @@ async function runHttpTests(hashIp, hashEmail) {
       const pageRes = await fetch(`${BASE}/enquiry`);
       assert.equal(pageRes.status, 200);
       const html = await pageRes.text();
-      assert.ok(html.includes('Start your tech training or internship journey.'));
+      assert.ok(html.includes('Find your right tech training or internship track.'));
       assert.ok(html.includes('GeoNames'));
 
       const cityRes = await fetch(`${BASE}/api/enquiry/cities?q=pach`, {
@@ -1172,6 +1181,18 @@ async function runHttpTests(hashIp, hashEmail) {
       assert.equal(saved[0].whatsapp_same_as_phone, true);
       assert.equal(saved[0].utm_source, 'zz-test-ui');
       assert.ok(saved[0].consent_given_at);
+
+      const legacyRedirectRes = await fetch(`${BASE}/courses/python-full-stack-development`, {
+        redirect: 'manual',
+      });
+      assert.equal(legacyRedirectRes.status, 301);
+      assert.ok((legacyRedirectRes.headers.get('location') || '').includes('/courses/full-stack-development'));
+
+      const apiRedirectRes = await fetch(`${BASE}/api/programs/python-full-stack-development`, {
+        redirect: 'manual',
+      });
+      assert.equal(apiRedirectRes.status, 301);
+      assert.ok((apiRedirectRes.headers.get('location') || '').includes('/api/programs/full-stack-development'));
 
       const coursePageRes = await fetch(`${BASE}/courses/python-full-stack-development`);
       assert.equal(coursePageRes.status, 200);

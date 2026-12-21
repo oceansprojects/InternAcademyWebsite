@@ -21,9 +21,14 @@ type Program = {
   batch_mode: "online" | "offline" | "hybrid"
   schedule: string | null
   location: string | null
-  base_price: number
-  discounted_price: number
+  base_price?: number
+  discounted_price?: number
+  price_visible?: boolean
+  can_enroll?: boolean
+  is_popular?: boolean
+  technologies?: Array<{ label: string }>
   card_image_url: string | null
+  syllabus?: { viewUrl: string; downloadUrl: string } | null
 }
 
 export default function CoursesPage() {
@@ -34,21 +39,10 @@ export default function CoursesPage() {
   const [selectedLevel, setSelectedLevel] = useState<string>("All")
   const [sortBy, setSortBy] = useState<"popular" | "rating" | "price-asc" | "price-desc">("popular")
 
-  // useEffect(() => {
-  //   fetch("/api/programs")
-  //     .then((r) => r.json())
-  //     .then((res) => {
-  //       if (res.success) setPrograms(res.data)
-  //     })
-  //     .catch(console.error)
-  //     .finally(() => setLoading(false))
-  // }, [])
-
   useEffect(() => {
     fetch("/api/programs")
       .then((r) => r.json())
       .then((res) => {
-        console.log(res.data); // <-- Add this
         if (res.success) setPrograms(res.data);
       })
       .catch(console.error)
@@ -61,6 +55,10 @@ export default function CoursesPage() {
   )
   const categories = ["All", ...dbCategories]
   const levels = ["All", "Beginner", "Intermediate", "Advanced"]
+
+  const anyPriceVisible = programs.some(
+    (p) => p.price_visible === true && typeof p.discounted_price === "number" && p.discounted_price > 0
+  )
 
   const filteredPrograms = programs
     .filter((p) => {
@@ -76,8 +74,12 @@ export default function CoursesPage() {
       return matchesSearch && matchesCategory && matchesLevel
     })
     .sort((a, b) => {
-      if (sortBy === "price-asc") return a.discounted_price - b.discounted_price
-      if (sortBy === "price-desc") return b.discounted_price - a.discounted_price
+      if (anyPriceVisible && sortBy === "price-asc") {
+        return (a.discounted_price ?? Number.MAX_SAFE_INTEGER) - (b.discounted_price ?? Number.MAX_SAFE_INTEGER)
+      }
+      if (anyPriceVisible && sortBy === "price-desc") {
+        return (b.discounted_price ?? 0) - (a.discounted_price ?? 0)
+      }
       // "popular" and "rating" fallback to newest first (DB order)
       return 0
     })
@@ -117,7 +119,7 @@ export default function CoursesPage() {
                 <div className="h-8 w-px bg-slate-200" />
                 <div className="text-left px-2">
                   <div className="text-xl font-bold text-slate-800">100%</div>
-                  <div className="text-[9px] uppercase font-bold text-slate-400 tracking-wider mt-0.5">Offline</div>
+                  <div className="text-[9px] uppercase font-bold text-slate-400 tracking-wider mt-0.5">Hybrid</div>
                 </div>
               </div>
             </div>
@@ -152,8 +154,12 @@ export default function CoursesPage() {
                 >
                   <option value="popular">Most Popular</option>
                   <option value="rating">Highest Rated</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
+                  {anyPriceVisible && (
+                    <>
+                      <option value="price-asc">Price: Low to High</option>
+                      <option value="price-desc">Price: High to Low</option>
+                    </>
+                  )}
                 </select>
               </div>
             </div>

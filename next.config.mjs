@@ -6,6 +6,32 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-}
+  outputFileTracingIncludes: {
+    "/": ["./public/images/courses/**/*"],
+    "/api/syllabus/[slug]": ["./public/syllabus/**/*"],
+    "/api/programs": ["./public/syllabus/**/*", "./public/images/courses/**/*"],
+    "/api/programs/[slug]": ["./public/syllabus/**/*", "./public/images/courses/**/*"],
+    "/api/enquiry/courses": ["./public/syllabus/**/*", "./public/images/courses/**/*"],
+    "/api/admin/programs": ["./public/syllabus/**/*", "./public/images/courses/**/*"],
+    "/api/admin/programs/[id]": ["./public/syllabus/**/*", "./public/images/courses/**/*"],
+    "/courses": ["./public/syllabus/**/*", "./public/images/courses/**/*"],
+    "/courses/[slug]": ["./public/syllabus/**/*", "./public/images/courses/**/*"],
+    "/enquiry": ["./public/images/courses/**/*"],
+  },
+  async redirects() {
+    return [
+      {
+        source: "/courses/python-full-stack-development",
+        destination: "/courses/full-stack-development",
+        statusCode: 301,
+      },
+      {
+        source: "/courses/python-full-stack-development/:path*",
+        destination: "/courses/full-stack-development/:path*",
+        statusCode: 301,
+      },
+    ];
+  },
+};
 
-export default nextConfig
+export default nextConfig;

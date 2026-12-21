@@ -43,7 +43,7 @@ export const ENQUIRY_TYPE_OPTIONS: ReadonlyArray<{
  * The 7 mappable technical domains that can be linked to programs in `program_enquiry_domains`.
  */
 export const MAPPABLE_INTEREST_DOMAINS = [
-  "python-full-stack",
+  "full-stack",
   "java-full-stack",
   "web-development",
   "data-science",
@@ -54,8 +54,13 @@ export const MAPPABLE_INTEREST_DOMAINS = [
 
 export type MappableInterestDomain = (typeof MAPPABLE_INTEREST_DOMAINS)[number];
 
+export const LEGACY_INTEREST_DOMAIN_VALUES = [
+  "python-full-stack",
+] as const;
+
 export const INTEREST_DOMAIN_VALUES = [
   ...MAPPABLE_INTEREST_DOMAINS,
+  ...LEGACY_INTEREST_DOMAIN_VALUES,
   "not-sure",
   "other",
 ] as const;
@@ -66,7 +71,7 @@ export const INTEREST_DOMAIN_OPTIONS: ReadonlyArray<{
   value: InterestDomain;
   label: string;
 }> = [
-  { value: "python-full-stack", label: "Python Full Stack Development" },
+  { value: "full-stack", label: "Full Stack Development" },
   { value: "java-full-stack", label: "Java Full Stack Development" },
   { value: "web-development", label: "Web Development" },
   { value: "data-science", label: "Data Science" },
@@ -82,7 +87,7 @@ export const MAPPABLE_DOMAIN_OPTIONS: ReadonlyArray<{
   label: string;
 }> = INTEREST_DOMAIN_OPTIONS.filter(
   (opt): opt is { value: MappableInterestDomain; label: string } =>
-    opt.value !== "not-sure" && opt.value !== "other"
+    opt.value !== "not-sure" && opt.value !== "other" && opt.value !== "python-full-stack"
 );
 
 export const ACADEMIC_YEAR_VALUES = [
@@ -194,5 +199,11 @@ export function getOptionLabel<T extends string>(
   value: string | null | undefined
 ): string {
   if (!value) return "";
+  if (value === "python-full-stack") {
+    return (
+      options.find((opt) => (opt.value as string) === "full-stack")?.label ??
+      "Full Stack Development"
+    );
+  }
   return options.find((opt) => opt.value === value)?.label ?? value;
 }

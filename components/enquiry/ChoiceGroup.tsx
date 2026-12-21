@@ -46,7 +46,7 @@ export function ChoiceGroup<T extends string>({
     >
       <legend
         id={legendId}
-        className="text-sm font-medium text-foreground"
+        className="text-sm font-medium text-[#101D38]"
       >
         <span>{label}</span>
         {required && (
@@ -70,10 +70,10 @@ export function ChoiceGroup<T extends string>({
               htmlFor={inputId}
               className={cn(
                 "group relative flex min-h-11 min-w-0 w-full cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 transition-colors",
-                "focus-within:border-[#004aad] focus-within:ring-2 focus-within:ring-[#004aad]/15",
+                "focus-within:border-[#0755B8] focus-within:ring-2 focus-within:ring-[#0755B8]/12",
                 isSelected
-                  ? "border-[#004aad] bg-[#EFF6FF] text-slate-900"
-                  : "border-slate-200 bg-[#F8FAFC] text-slate-900 hover:border-slate-300 hover:bg-white",
+                  ? "border-[#0755B8] bg-[#EAF3FF]/70 text-[#101D38]"
+                  : "border-[#E4EAF2] bg-[#F7F9FC] text-[#101D38] hover:border-[#CBD7E6] hover:bg-white",
                 error && !isSelected && "border-destructive/60"
               )}
             >
@@ -94,19 +94,19 @@ export function ChoiceGroup<T extends string>({
                 className={cn(
                   "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors",
                   isSelected
-                    ? "border-[#004aad] bg-[#004aad] text-white"
-                    : "border-slate-300 bg-white"
+                    ? "border-[#0755B8] bg-[#0755B8] text-white"
+                    : "border-[#CBD7E6] bg-white"
                 )}
               >
                 {isSelected && <Check className="size-2.5 stroke-[3]" />}
               </span>
 
               <span className="min-w-0 flex-1 space-y-0.5">
-                <span className="block text-sm font-semibold leading-snug text-foreground">
+                <span className="block text-sm font-semibold leading-snug text-[#101D38]">
                   {opt.label}
                 </span>
                 {opt.description && (
-                  <span className="block text-xs leading-relaxed text-muted-foreground">
+                  <span className="block text-xs leading-relaxed text-[#53647D]">
                     {opt.description}
                   </span>
                 )}

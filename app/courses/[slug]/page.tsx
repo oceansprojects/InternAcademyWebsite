@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { useParams } from "next/navigation"
+import { useParams, useRouter } from "next/navigation"
 import Link from "next/link"
 import {
   ChevronDown,
@@ -20,11 +20,11 @@ import {
   X,
   Star,
   Download,
-  DollarSign
 } from "lucide-react"
 import SiteHeader from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { normalizeSyllabusUrl } from "@/lib/syllabus"
+import { ProgramSummarySection } from "@/components/courses/ProgramSummarySection"
 
 // ─── DB types ────────────────────────────────────────────────────────────────
 type Program = {
@@ -37,10 +37,13 @@ type Program = {
   batch_mode: string
   schedule: string | null
   location: string | null
-  base_price: number
-  discounted_price: number
+  base_price?: number
+  discounted_price?: number
+  price_visible?: boolean
+  can_enroll?: boolean
   is_popular: boolean
   cohort_start: string | null
+  card_image_url?: string | null
   syllabus_url: string | null
   demo_video_url: string | null
   demo_video_duration_mins: number | null
@@ -130,8 +133,15 @@ type Testimonial = {
   is_published: boolean
 }
 
+type ProgramSectionConfig = {
+  section: string
+  is_enabled: boolean
+  sort_order: number
+}
+
 type PageData = {
   program: Program
+  syllabus?: { viewUrl: string; downloadUrl: string } | null
   overview: Overview
   summaryCards: SummaryCard[]
   technologies: Technology[]
@@ -139,6 +149,7 @@ type PageData = {
   curriculum: CurriculumModule[]
   faculty: FacultyMember[]
   testimonials: Testimonial[]
+  sections?: ProgramSectionConfig[]
 }
 
 // ─── Visual config (cosmetic only, not in DB) ────────────────────────────────
@@ -152,20 +163,6 @@ const CATEGORY_BG: Record<string, string> = {
 
 function thumbnailBg(category: string | null) {
   return CATEGORY_BG[category ?? ""] ?? CATEGORY_BG.default
-}
-
-// Icon lookup for summary-card labels
-function SummaryIcon({ icon, label }: { icon: string; label: string }) {
-  const l = label.toLowerCase()
-  if (l.includes("duration") || l.includes("week")) return <Clock className="size-5" />
-  if (l.includes("eligib") || l.includes("batch")) return <Users className="size-5" />
-  if (l.includes("mode") || l.includes("location")) return <MapPin className="size-5" />
-  if (l.includes("certif")) return <Award className="size-5" />
-  if (l.includes("intern")) return <Briefcase className="size-5" />
-  if (l.includes("placement") || l.includes("career")) return <TrendingUp className="size-5" />
-  if (l.includes("start") || l.includes("date")) return <Calendar className="size-5" />
-  if (icon) return <span className="text-base">{icon}</span>
-  return <DollarSign className="size-5" />
 }
 
 // Navigation sections
@@ -198,6 +195,7 @@ function capitalize(s: string) {
 // ─── Page component ──────────────────────────────────────────────────────────
 export default function CourseDetailPage() {
   const { slug } = useParams()
+  const router = useRouter()
 
   const [data, setData] = useState<PageData | null>(null)
   const [loading, setLoading] = useState(true)
@@ -210,18 +208,25 @@ export default function CourseDetailPage() {
   const [verificationInput, setVerificationInput] = useState("")
   const [verificationResult, setVerificationResult] = useState<string | null>(null)
   const [isCertificateVerified, setIsCertificateVerified] = useState(false)
+  const [cardImageFailed, setCardImageFailed] = useState(false)
 
   useEffect(() => {
     if (!slug) return
     fetch(`/api/programs/${slug}`)
       .then(r => r.json())
       .then(res => {
-        if (res.success) setData(res.data)
-        else setNotFound(true)
+        if (res.success) {
+          setData(res.data)
+          if (res.data?.program?.slug && res.data.program.slug !== slug) {
+            router.replace(`/courses/${res.data.program.slug}`)
+          }
+        } else {
+          setNotFound(true)
+        }
       })
       .catch(() => setNotFound(true))
       .finally(() => setLoading(false))
-  }, [slug])
+  }, [slug, router])
 
   const handleNavClick = (id: string) => {
     setActiveSection(id)
@@ -275,16 +280,51 @@ export default function CourseDetailPage() {
     )
   }
 
-  const { program, overview, summaryCards, technologies, projects, curriculum, faculty, testimonials } = data
+  const { program, overview, summaryCards, technologies, projects, curriculum, faculty, testimonials, sections: sectionConfigs } = data
+
+  const UI_TO_DB_SECTION: Record<string, string> = {
+    overview: "overview",
+    "program-summary": "program_summary",
+    "demo-video": "demo_video",
+    curriculum: "curriculum",
+    technologies: "technologies",
+    projects: "projects",
+    internship: "internship_details",
+    faculty: "faculty",
+    career: "career_opportunities",
+    testimonials: "testimonials",
+    certification: "certification",
+    faqs: "faqs",
+  }
+
+  const visibleSections = sections.filter((sect) => {
+    if (sect.id === "projects" && projects.length === 0) return false
+    const dbKey = UI_TO_DB_SECTION[sect.id]
+    const match = sectionConfigs?.find((c) => c.section === dbKey)
+    if (match && match.is_enabled === false) return false
+    return true
+  })
 
   // Derived display values
   const bg = thumbnailBg(program.category)
-  const discount = program.base_price > program.discounted_price
-    ? Math.round(((program.base_price - program.discounted_price) / program.base_price) * 100) + "% OFF"
-    : null
-  const saveAmt = program.base_price - program.discounted_price
+  const cardImageUrl = program.card_image_url?.trim() || null
+  const hasCardImage = Boolean(cardImageUrl) && !cardImageFailed
+  const basePrice = Number(program.base_price) || 0
+  const discountedPrice = Number(program.discounted_price) || 0
+  const showPrice =
+    program.price_visible === true && discountedPrice > 0
+  const canEnroll =
+    program.can_enroll !== undefined
+      ? Boolean(program.can_enroll)
+      : discountedPrice > 0
+  const discount =
+    showPrice && basePrice > discountedPrice
+      ? Math.round(((basePrice - discountedPrice) / basePrice) * 100) + "% OFF"
+      : null
+  const saveAmt = showPrice && basePrice > discountedPrice ? basePrice - discountedPrice : 0
   const overviewData = parseOverview(overview?.intro_text)
-  const syllabus = normalizeSyllabusUrl(program.syllabus_url)
+  const syllabus = data.syllabus !== undefined ? data.syllabus : normalizeSyllabusUrl(program.syllabus_url)
+  const isLocalSyllabus = Boolean(syllabus?.downloadUrl?.startsWith("/api/syllabus/"))
 
   return (
     <div className="min-h-screen lg:h-screen lg:max-h-screen bg-slate-50 text-slate-900 custom-scrollbar scroll-smooth flex flex-col overflow-hidden lg:overflow-hidden pt-[68px] sm:pt-[76px]">
@@ -296,7 +336,7 @@ export default function CourseDetailPage() {
         <aside className="hidden lg:block w-64 xl:w-72 border-r border-slate-200 bg-white flex-shrink-0 h-full overflow-y-auto no-scrollbar py-6 px-4">
           <span className="text-[9px] font-extrabold uppercase tracking-widest text-[#00b4d8] mb-2 block">Course Outline</span>
           <nav className="flex flex-col space-y-0.5" aria-label="Course Sections">
-            {sections.map((sect) => (
+            {visibleSections.map((sect) => (
               <button
                 key={sect.id}
                 onClick={() => handleNavClick(sect.id)}
@@ -329,42 +369,76 @@ export default function CourseDetailPage() {
         {/* Mobile Card */}
         <div className="lg:hidden bg-white border-b border-slate-200 p-6 space-y-4">
           <div className={`h-44 ${bg} rounded-xl p-4 text-white flex flex-col justify-between overflow-hidden relative`}>
-            <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full blur-xl transform translate-x-8 -translate-y-8" />
-            <div className="flex justify-between items-start">
+            {hasCardImage && cardImageUrl ? (
+              <img
+                src={cardImageUrl}
+                alt={program.title}
+                onError={() => setCardImageFailed(true)}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            ) : (
+              <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full blur-xl transform translate-x-8 -translate-y-8" />
+            )}
+            <div className="relative z-10 flex justify-between items-start">
               <span className="bg-white/25 backdrop-blur-sm px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase">
-                {program.duration_weeks} Weeks
+                {program.duration_weeks >= 8 && program.duration_weeks % 4 === 0
+                  ? `${program.duration_weeks / 4} Months (${program.duration_weeks}w)`
+                  : `${program.duration_weeks} Weeks`}
               </span>
               {program.is_popular && (
                 <span className="bg-[#f5c518] text-[#004aad] font-black px-2 py-0.5 rounded text-[9px] uppercase tracking-wider">Most Popular</span>
               )}
             </div>
-            <div>
-              <h3 className="font-montserrat text-base font-extrabold leading-tight">{program.title}</h3>
-              <p className="text-[10px] text-white/80 font-medium mt-1 uppercase tracking-wider flex items-center gap-1">
-                <MapPin className="size-3" /> {program.location ?? "Offline in CSN"}
-              </p>
-            </div>
+            {!hasCardImage && (
+              <div className="relative z-10">
+                <h3 className="font-montserrat text-base font-extrabold leading-tight">{program.title}</h3>
+                <p className="text-[10px] text-white/80 font-medium mt-1 uppercase tracking-wider flex items-center gap-1">
+                  <MapPin className="size-3" /> {program.location ?? "Offline in CSN"}
+                </p>
+              </div>
+            )}
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-black text-slate-900 font-montserrat">{inr(program.discounted_price)}</span>
-            {program.base_price > program.discounted_price && (
-              <span className="text-xs font-semibold text-slate-400 line-through">{inr(program.base_price)}</span>
-            )}
-            {discount && (
-              <span className="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2 py-0.5 rounded">{discount}</span>
+            {showPrice ? (
+              <>
+                <span className="text-2xl font-black text-slate-900 font-montserrat">{inr(discountedPrice)}</span>
+                {basePrice > discountedPrice && (
+                  <span className="text-xs font-semibold text-slate-400 line-through">{inr(basePrice)}</span>
+                )}
+                {discount && (
+                  <span className="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2 py-0.5 rounded">{discount}</span>
+                )}
+              </>
+            ) : (
+              <Link
+                href="/enquiry"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#004aad] hover:underline"
+              >
+                Enquire for fees
+                <ArrowRight className="size-3" />
+              </Link>
             )}
           </div>
           <div className={syllabus ? "grid grid-cols-2 gap-3" : "grid grid-cols-1 gap-3"}>
-            <Link href={`/courses/${program.slug}/enroll`}>
-              <button className="bg-[#004aad] text-white py-3 rounded-full text-xs font-bold w-full">
-                Enroll Now
-              </button>
-            </Link>
+            {canEnroll ? (
+              <Link href={`/courses/${program.slug}/enroll`}>
+                <button className="bg-[#004aad] text-white py-3 rounded-full text-xs font-bold w-full">
+                  Enroll Now
+                </button>
+              </Link>
+            ) : (
+              <Link href="/enquiry">
+                <button className="bg-[#004aad] text-white py-3 rounded-full text-xs font-bold w-full">
+                  Enquire
+                </button>
+              </Link>
+            )}
             {syllabus && (
               <a
                 href={syllabus.downloadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                download={isLocalSyllabus ? "" : undefined}
+                target={isLocalSyllabus ? undefined : "_blank"}
+                rel={isLocalSyllabus ? undefined : "noopener noreferrer"}
                 className="bg-white border border-slate-200 hover:border-slate-800 text-slate-700 py-3 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Download className="size-3.5" /> Syllabus
@@ -375,7 +449,7 @@ export default function CourseDetailPage() {
 
         {/* Mobile sticky nav */}
         <div id="mobile-nav-bar" className="lg:hidden sticky top-0 z-30 w-full overflow-x-auto no-scrollbar bg-white/95 backdrop-blur-md border-b border-slate-200 flex items-center gap-1 py-3 px-4 shadow-sm">
-          {sections.map((sect) => (
+          {visibleSections.map((sect) => (
             <button key={`mob-${sect.id}`} onClick={() => handleNavClick(sect.id)}
               className={`whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition-all ${activeSection === sect.id ? "bg-[#004aad] text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}>
@@ -445,28 +519,7 @@ export default function CourseDetailPage() {
 
               {/* PROGRAM SUMMARY */}
               {activeSection === "program-summary" && (
-                <section className="space-y-6">
-                  <h2 className="text-lg md:text-xl font-extrabold font-montserrat text-[#004aad] border-b border-slate-200/80 pb-2">
-                    Program Summary Details
-                  </h2>
-                  {summaryCards.length > 0 ? (
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      {summaryCards.map((card) => (
-                        <div key={card.id} className="bg-white border border-slate-100 rounded-xl p-4 flex gap-4 items-start shadow-sm">
-                          <div className="flex size-10 items-center justify-center rounded-lg bg-[#e0f2fe] shrink-0 text-[#004aad]">
-                            <SummaryIcon icon={card.icon} label={card.label} />
-                          </div>
-                          <div>
-                            <h4 className="text-[9px] font-bold uppercase tracking-wider text-slate-400">{card.label}</h4>
-                            <p className="text-xs font-bold text-slate-800 mt-1 leading-snug">{card.value}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-sm text-slate-400 font-medium italic">No summary cards added yet.</p>
-                  )}
-                </section>
+                <ProgramSummarySection summaryCards={summaryCards} />
               )}
 
               {/* DEMO VIDEO */}
@@ -556,6 +609,29 @@ export default function CourseDetailPage() {
                                     </div>
                                   </div>
                                 )}
+
+                                {/* Monthly Project / Deliverable (when present for this month) */}
+                                {projects.length > 0 && (() => {
+                                  const monthProject = projects.find(
+                                    (proj) => proj.sort_order === mod.sort_order
+                                  )
+                                  if (!monthProject) return null
+                                  return (
+                                    <div className="rounded-xl border border-[#004aad]/15 bg-[#f0f7ff] p-3.5 space-y-1">
+                                      <span className="text-[9px] font-extrabold uppercase tracking-widest text-[#004aad]">
+                                        Monthly Project / Deliverable
+                                      </span>
+                                      <p className="text-xs md:text-sm font-bold text-slate-900">
+                                        {monthProject.title}
+                                      </p>
+                                      {monthProject.description && monthProject.description !== monthProject.title && (
+                                        <p className="text-xs text-slate-600 leading-relaxed">
+                                          {monthProject.description}
+                                        </p>
+                                      )}
+                                    </div>
+                                  )
+                                })()}
                               </div>
                             )}
                           </div>
@@ -598,7 +674,7 @@ export default function CourseDetailPage() {
               )}
 
               {/* PROJECTS */}
-              {activeSection === "projects" && (
+              {activeSection === "projects" && projects.length > 0 && (
                 <section className="space-y-6">
                   <h2 className="text-lg md:text-xl font-extrabold font-montserrat text-[#004aad] border-b border-slate-200/80 pb-2">
                     Production Grade Capstones
@@ -878,36 +954,61 @@ export default function CourseDetailPage() {
 
               {/* Thumbnail */}
               <div className={`h-32 ${bg} rounded-xl relative flex flex-col justify-between p-4 text-white overflow-hidden shadow-md`}>
-                <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full blur-xl transform translate-x-8 -translate-y-8" />
-                <div className="flex justify-between items-start">
+                {hasCardImage && cardImageUrl ? (
+                  <img
+                    src={cardImageUrl}
+                    alt={program.title}
+                    onError={() => setCardImageFailed(true)}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full blur-xl transform translate-x-8 -translate-y-8" />
+                )}
+                <div className="relative z-10 flex justify-between items-start">
                   <span className="bg-white/20 backdrop-blur-md px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase">
-                    {program.duration_weeks} Weeks
+                    {program.duration_weeks >= 8 && program.duration_weeks % 4 === 0
+                      ? `${program.duration_weeks / 4} Months (${program.duration_weeks}w)`
+                      : `${program.duration_weeks} Weeks`}
                   </span>
                   {program.is_popular && (
                     <span className="bg-[#f5c518] text-[#004aad] font-black px-2 py-0.5 rounded text-[9px] uppercase tracking-wider">Most Popular</span>
                   )}
                 </div>
-                <div>
-                  <h3 className="font-montserrat text-sm font-extrabold tracking-tight leading-tight">{program.title}</h3>
-                  <p className="text-[10px] text-white/80 font-medium mt-1 uppercase tracking-wider flex items-center gap-1">
-                    <MapPin className="size-3" /> {program.location ?? "Offline in CSN"}
-                  </p>
-                </div>
+                {!hasCardImage && (
+                  <div className="relative z-10">
+                    <h3 className="font-montserrat text-sm font-extrabold tracking-tight leading-tight">{program.title}</h3>
+                    <p className="text-[10px] text-white/80 font-medium mt-1 uppercase tracking-wider flex items-center gap-1">
+                      <MapPin className="size-3" /> {program.location ?? "Offline in CSN"}
+                    </p>
+                  </div>
+                )}
               </div>
 
-              {/* Pricing */}
-              <div className="space-y-0.5">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-xl font-black text-slate-900 font-montserrat">{inr(program.discounted_price)}</span>
-                  {program.base_price > program.discounted_price && (
-                    <span className="text-xs font-semibold text-slate-400 line-through">{inr(program.base_price)}</span>
-                  )}
-                  {discount && (
-                    <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-1.5 py-0.5 rounded">{discount}</span>
-                  )}
-                </div>
-                {saveAmt > 0 && (
-                  <p className="text-[10px] font-bold text-emerald-600 tracking-wide uppercase">Save {inr(saveAmt)} offline</p>
+              {/* Pricing or neutral Enquire CTA */}
+              <div className="min-h-[28px] flex flex-col justify-center">
+                {showPrice ? (
+                  <div className="space-y-0.5">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-xl font-black text-slate-900 font-montserrat">{inr(discountedPrice)}</span>
+                      {basePrice > discountedPrice && (
+                        <span className="text-xs font-semibold text-slate-400 line-through">{inr(basePrice)}</span>
+                      )}
+                      {discount && (
+                        <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-1.5 py-0.5 rounded">{discount}</span>
+                      )}
+                    </div>
+                    {saveAmt > 0 && (
+                      <p className="text-[10px] font-bold text-emerald-600 tracking-wide uppercase">Save {inr(saveAmt)} offline</p>
+                    )}
+                  </div>
+                ) : (
+                  <Link
+                    href="/enquiry"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#004aad] hover:underline"
+                  >
+                    Enquire for fees
+                    <ArrowRight className="size-3" />
+                  </Link>
                 )}
               </div>
 
@@ -942,22 +1043,37 @@ export default function CourseDetailPage() {
 
             {/* Actions */}
             <div className="space-y-2 mt-auto pt-4">
-              <Link
-                href={`/courses/${program.slug}/enroll`}
-                className="block w-full"
-              >
-                <button
-                  className="w-full bg-[#004aad] text-white py-2 rounded-full text-xs font-bold tracking-wide transition-all duration-300 hover:bg-[#003c8c] flex items-center justify-center gap-2"
+              {canEnroll ? (
+                <Link
+                  href={`/courses/${program.slug}/enroll`}
+                  className="block w-full"
                 >
-                  Enroll In Cohort
-                  <ArrowRight className="size-3.5" />
-                </button>
-              </Link>
+                  <button
+                    className="w-full bg-[#004aad] text-white py-2 rounded-full text-xs font-bold tracking-wide transition-all duration-300 hover:bg-[#003c8c] flex items-center justify-center gap-2"
+                  >
+                    Enroll In Cohort
+                    <ArrowRight className="size-3.5" />
+                  </button>
+                </Link>
+              ) : (
+                <Link
+                  href="/enquiry"
+                  className="block w-full"
+                >
+                  <button
+                    className="w-full bg-[#004aad] text-white py-2 rounded-full text-xs font-bold tracking-wide transition-all duration-300 hover:bg-[#003c8c] flex items-center justify-center gap-2"
+                  >
+                    Enquire
+                    <ArrowRight className="size-3.5" />
+                  </button>
+                </Link>
+              )}
               {syllabus && (
                 <a
                   href={syllabus.downloadUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  download={isLocalSyllabus ? "" : undefined}
+                  target={isLocalSyllabus ? undefined : "_blank"}
+                  rel={isLocalSyllabus ? undefined : "noopener noreferrer"}
                   className="w-full bg-white border border-slate-200 text-slate-800 hover:border-slate-800 py-2 rounded-full text-xs font-bold transition-all duration-300 flex items-center justify-center gap-2"
                 >
                   <Download className="size-3.5" /> Download Syllabus
@@ -973,18 +1089,32 @@ export default function CourseDetailPage() {
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-200/80 p-4 shadow-[0_-8px_30px_rgba(0,0,0,0.06)] flex items-center justify-between">
         <div>
           <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate max-w-[150px]">{program.title}</h4>
-          <div className="flex items-baseline gap-1.5 mt-0.5">
-            <span className="text-lg font-black text-slate-900 leading-none">{inr(program.discounted_price)}</span>
-            {program.base_price > program.discounted_price && (
-              <span className="text-[10px] font-medium text-slate-400 line-through">{inr(program.base_price)}</span>
-            )}
-          </div>
+          {showPrice ? (
+            <div className="flex items-baseline gap-1.5 mt-0.5">
+              <span className="text-lg font-black text-slate-900 leading-none">{inr(discountedPrice)}</span>
+              {basePrice > discountedPrice && (
+                <span className="text-[10px] font-medium text-slate-400 line-through">{inr(basePrice)}</span>
+              )}
+            </div>
+          ) : (
+            <Link href="/enquiry" className="text-xs font-bold text-[#004aad] hover:underline">
+              Enquire for fees
+            </Link>
+          )}
         </div>
-        <Link href={`/courses/${program.slug}/enroll`}>
-          <button className="bg-[#004aad] text-white text-xs font-bold px-6 py-3 rounded-full">
-            Enroll Now
-          </button>
-        </Link>
+        {canEnroll ? (
+          <Link href={`/courses/${program.slug}/enroll`}>
+            <button className="bg-[#004aad] text-white text-xs font-bold px-6 py-3 rounded-full">
+              Enroll Now
+            </button>
+          </Link>
+        ) : (
+          <Link href="/enquiry">
+            <button className="bg-[#004aad] text-white text-xs font-bold px-6 py-3 rounded-full">
+              Enquire
+            </button>
+          </Link>
+        )}
       </div>
 
       {/* VIDEO MODAL */}

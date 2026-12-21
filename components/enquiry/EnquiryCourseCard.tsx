@@ -4,10 +4,7 @@ import type { PublicEnquiryCourse } from "@/services/enquiry.service";
 import { CourseCatalogCard } from "@/components/courses/CourseCatalogCard";
 
 interface EnquiryCourseCardProps {
-  course: PublicEnquiryCourse & {
-    base_price?: number;
-    discounted_price?: number;
-  };
+  course: PublicEnquiryCourse;
   recommended: boolean;
 }
 

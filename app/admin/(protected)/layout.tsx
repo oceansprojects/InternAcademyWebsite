@@ -18,6 +18,9 @@ import {
   Building2,
   Briefcase,
   Inbox,
+  Sparkles,
+  FileText,
+  Settings,
 } from "lucide-react";
 import { useState } from "react";
 import { ToastProvider } from "@/components/ui/toast";
@@ -90,6 +93,21 @@ export default function AdminLayout({
       href: "/admin/faqs",
       label: "Global FAQs",
       icon: HelpCircle,
+    },
+    {
+      href: "/admin/success-stories",
+      label: "Success Stories",
+      icon: Sparkles,
+    },
+    {
+      href: "/admin/blogs",
+      label: "Blogs",
+      icon: FileText,
+    },
+    {
+      href: "/admin/settings",
+      label: "Site Settings",
+      icon: Settings,
     },
   ];
 

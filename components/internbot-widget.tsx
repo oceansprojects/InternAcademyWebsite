@@ -15,8 +15,15 @@ const starterMessages: ChatMessage[] = [
   {
     id: 1,
     role: "assistant",
-    text: "Hi! I'm InternBot. I can guide you through InternAcademy courses, internships, fees, and admissions.",
+    text: "Hey there! 👋 I'm **InternBot**—happy to help you pick a course, check fees & internships, or connect you with a counsellor!",
   },
+]
+
+const QUICK_REPLIES = [
+  "Suggest a course",
+  "Fees",
+  "Internships",
+  "Talk to counsellor",
 ]
 
 export function InternBotWidget() {
@@ -31,13 +38,13 @@ export function InternBotWidget() {
     scrollRef.current.scrollTop = scrollRef.current.scrollHeight
   }, [messages, open, loading])
 
-  const sendMessage = async () => {
-    const trimmed = input.trim()
+  const sendMessage = async (overrideText?: string) => {
+    const trimmed = (overrideText ?? input).trim()
     if (!trimmed || loading) return
 
     const userMessage: ChatMessage = { id: Date.now(), role: "user", text: trimmed }
     setMessages((prev) => [...prev, userMessage])
-    setInput("")
+    if (!overrideText) setInput("")
     setLoading(true)
 
     try {
@@ -48,7 +55,9 @@ export function InternBotWidget() {
       })
 
       const data = await response.json()
-      const replyText = data?.answer || "I’m not able to help with that beyond InternAcademy website topics."
+      const replyText =
+        data?.answer ||
+        "Uhh ahh, sorry, I missed that one 😅 Ask me about InternAcademy courses, fees, or internships!"
 
       setMessages((prev) => [
         ...prev,
@@ -134,13 +143,29 @@ export function InternBotWidget() {
             )}
           </div>
 
-          <div className="flex items-center gap-2 border-t border-slate-200 bg-white px-3 py-3">
+          {/* Quick-reply chips */}
+          <div className="flex flex-wrap gap-1.5 border-t border-slate-100 bg-white px-3 pt-2.5 pb-1">
+            {QUICK_REPLIES.map((chip) => (
+              <button
+                key={chip}
+                type="button"
+                disabled={loading}
+                onClick={() => void sendMessage(chip)}
+                className="rounded-full border border-[#004aad]/20 bg-[#004aad]/5 px-2.5 py-1 text-[11px] font-semibold text-[#004aad] transition hover:bg-[#004aad]/10 disabled:opacity-50"
+              >
+                {chip}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2 bg-white px-3 py-2.5">
             <input
               type="text"
               value={input}
+              maxLength={1200}
               onChange={(event) => setInput(event.target.value)}
               onKeyDown={(event) => {
-                if (event.key === "Enter") sendMessage()
+                if (event.key === "Enter") void sendMessage()
               }}
               placeholder="Ask about internships, programs, fees..."
               className="w-full rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#004aad] focus:bg-white"
@@ -149,7 +174,7 @@ export function InternBotWidget() {
             />
             <button
               type="button"
-              onClick={sendMessage}
+              onClick={() => void sendMessage()}
               aria-label="Send message"
               disabled={loading || !input.trim()}
               className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#004aad] text-white transition hover:bg-[#003d96] disabled:cursor-not-allowed disabled:opacity-60"

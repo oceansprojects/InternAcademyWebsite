@@ -69,15 +69,45 @@ export function formatCourseInr(n: number): string {
   return "₹" + n.toLocaleString("en-IN");
 }
 
+export function formatCourseDuration(weeks?: number | null): string | null {
+  if (!weeks || weeks <= 0) return null;
+  if (weeks % 4 === 0) {
+    const months = weeks / 4;
+    return `${months} ${months === 1 ? "month" : "months"}`;
+  }
+  return `${weeks} weeks`;
+}
+
+export function extractCourseLevel(
+  subtitle: string | null | undefined,
+  fallback: string
+): string {
+  const s = (subtitle ?? "").trim();
+  const m = s.match(
+    /^(Beginner to Intermediate|Beginner|Intermediate|Advanced)\b/i
+  );
+  return m ? m[1] : fallback;
+}
+
 export interface CourseCatalogCardProgram {
   id: string;
   slug: string;
   title: string;
   subtitle: string | null;
   category: string | null;
+  card_image_url?: string | null;
   duration_weeks?: number;
+  batch_mode?: string | null;
+  is_popular?: boolean;
+  technologies?: Array<{ label: string }>;
+  price_visible?: boolean;
+  can_enroll?: boolean;
   base_price?: number;
   discounted_price?: number;
+  syllabus?: {
+    viewUrl: string;
+    downloadUrl: string;
+  } | null;
 }
 
 interface CourseCatalogCardProps {
@@ -93,16 +123,48 @@ export function CourseCatalogCard({
   syllabusDownloadUrl = null,
   testId,
 }: CourseCatalogCardProps) {
+  const [imageFailed, setImageFailed] = React.useState(false);
+
+  React.useEffect(() => {
+    setImageFailed(false);
+  }, [program.card_image_url]);
+
   const { gradient, icon: IconComponent, level } = getCourseCategoryVisuals(
     program.category
   );
+  const cardImageUrl = program.card_image_url?.trim() || null;
+  const hasCardImage = Boolean(cardImageUrl) && !imageFailed;
   const overlayHeader = program.title.toUpperCase();
-  const hasDiscountedPrice =
-    typeof program.discounted_price === "number" && program.discounted_price > 0;
-  const hasBasePrice =
-    typeof program.base_price === "number" &&
+  const resolvedSyllabusDownloadUrl =
+    syllabusDownloadUrl ?? program.syllabus?.downloadUrl ?? null;
+  const isLocalSyllabusDownload = Boolean(
+    resolvedSyllabusDownloadUrl &&
+      resolvedSyllabusDownloadUrl.startsWith("/api/syllabus/")
+  );
+  const showPrice =
+    program.price_visible === true &&
     typeof program.discounted_price === "number" &&
-    program.base_price > program.discounted_price;
+    program.discounted_price > 0;
+  const hasBasePrice =
+    showPrice &&
+    typeof program.base_price === "number" &&
+    program.base_price > program.discounted_price!;
+  const discountPercent = hasBasePrice
+    ? Math.round(
+        ((program.base_price! - program.discounted_price!) /
+          program.base_price!) *
+          100
+      )
+    : 0;
+  const durationLabel = formatCourseDuration(program.duration_weeks);
+  const levelLabel = extractCourseLevel(program.subtitle, level);
+  const modeLabel = program.batch_mode
+    ? program.batch_mode.charAt(0).toUpperCase() +
+      program.batch_mode.slice(1).toLowerCase()
+    : null;
+  const techChips = Array.isArray(program.technologies)
+    ? program.technologies.slice(0, 4)
+    : [];
 
   return (
     <div
@@ -120,35 +182,51 @@ export function CourseCatalogCard({
         <div
           className={`h-40 rounded-[18px] bg-gradient-to-br ${gradient} p-4.5 relative overflow-hidden flex flex-col justify-between text-white group`}
         >
-          {/* Background subtle light radial overlay */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.12),transparent_50%)]" />
+          {hasCardImage && cardImageUrl ? (
+            <img
+              src={cardImageUrl}
+              alt={program.title}
+              onError={() => setImageFailed(true)}
+              className="absolute inset-0 h-full w-full object-fit transition-transform duration-300 group-hover:scale-105"
+            />
+          ) : (
+            /* Background subtle light radial overlay */
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.12),transparent_50%)]" />
+          )}
+
+          {program.is_popular && (
+            <div className="pointer-events-none absolute right-[-32px] top-4 z-30 rotate-[35deg] bg-[#f5c518] px-10 py-1 text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-[#004aad] shadow-sm">
+              Popular
+            </div>
+          )}
 
           {/* Top capsule badges and Mini Logo */}
           <div className="flex justify-between items-start gap-2 z-10 w-full">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="bg-[#004aad] text-white text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                {level}
-              </span>
               {recommended && (
-                <span className="inline-flex items-center gap-1 bg-white text-[#004aad] text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1 bg-white text-[#004aad] text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-sm">
                   <Sparkles className="size-2.5" aria-hidden="true" />
                   Recommended for You
                 </span>
               )}
             </div>
 
-            {/* Small Logo Badge */}
-            <div className="bg-white/15 backdrop-blur-md border border-white/20 p-1 rounded-lg text-white select-none shrink-0">
-              <IconComponent className="size-3.5" />
-            </div>
+            {!hasCardImage && (
+              /* Small Logo Badge */
+              <div className="bg-white/15 backdrop-blur-md border border-white/20 p-1 rounded-lg text-white select-none shrink-0">
+                <IconComponent className="size-3.5" />
+              </div>
+            )}
           </div>
 
-          {/* Overlay Course Title */}
-          <div className="flex justify-between items-end mt-auto z-10 w-full pr-16">
-            <h4 className="font-montserrat text-sm sm:text-base font-extrabold uppercase tracking-tight leading-none text-left line-clamp-2">
-              {overlayHeader}
-            </h4>
-          </div>
+          {!hasCardImage && (
+            /* Overlay Course Title */
+            <div className="flex justify-between items-end mt-auto z-10 w-full pr-16">
+              <h4 className="font-montserrat text-sm sm:text-base font-extrabold uppercase tracking-tight leading-none text-left line-clamp-2">
+                {overlayHeader}
+              </h4>
+            </div>
+          )}
         </div>
       </div>
 
@@ -175,6 +253,34 @@ export function CourseCatalogCard({
               </span>
             )}
           </p>
+
+          {(durationLabel || modeLabel) && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              {durationLabel && (
+                <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-700 capitalize">
+                  {durationLabel}
+                </span>
+              )}
+              {modeLabel && (
+                <span className="rounded-md bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-[#004aad]">
+                  {modeLabel}
+                </span>
+              )}
+            </div>
+          )}
+
+          {techChips.length > 0 && (
+            <div className="flex flex-wrap gap-1 pt-1">
+              {techChips.map((tech) => (
+                <span
+                  key={tech.label}
+                  className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-medium text-slate-600"
+                >
+                  {tech.label}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Bottom Row containing ratings and pricing */}
@@ -195,13 +301,13 @@ export function CourseCatalogCard({
                 ))}
               </div>
               <span className="text-[11px] font-bold text-slate-600 ml-1">
-                New
+                4.5
               </span>
             </div>
 
-            {/* Price Display (falls back cleanly to Duration when pricing unavailable) */}
-            <div className="flex flex-col items-end">
-              {hasDiscountedPrice ? (
+            {/* Price Display or neutral Enquire CTA when hidden */}
+            {showPrice ? (
+              <div className="flex flex-col items-end">
                 <div className="flex items-baseline gap-1">
                   <span className="font-sans text-sm font-semibold text-slate-800 leading-none">
                     {formatCourseInr(program.discounted_price!)}
@@ -212,21 +318,30 @@ export function CourseCatalogCard({
                     </span>
                   )}
                 </div>
-              ) : program.duration_weeks && program.duration_weeks > 0 ? (
-                <span className="font-sans text-xs font-semibold text-slate-700 leading-none">
-                  {program.duration_weeks} Weeks
-                </span>
-              ) : null}
-            </div>
+                {discountPercent > 0 && (
+                  <span className="text-[9px] font-bold text-emerald-600">
+                    {discountPercent}% OFF
+                  </span>
+                )}
+              </div>
+            ) : (
+              <Link
+                href="/enquiry"
+                className="text-xs font-semibold text-[#004aad] hover:underline whitespace-nowrap"
+              >
+                Enquire for fees
+              </Link>
+            )}
           </div>
 
           {/* CTA Action(s) */}
           <div className="flex flex-wrap items-center gap-2">
-            {syllabusDownloadUrl && (
+            {resolvedSyllabusDownloadUrl && (
               <a
-                href={syllabusDownloadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={resolvedSyllabusDownloadUrl}
+                download={isLocalSyllabusDownload ? "" : undefined}
+                target={isLocalSyllabusDownload ? undefined : "_blank"}
+                rel={isLocalSyllabusDownload ? undefined : "noopener noreferrer"}
                 className="flex-1 bg-white hover:bg-slate-50/50 border border-slate-200/80 text-slate-700 py-2 px-3 rounded-full text-xs font-semibold transition-all duration-150 text-center flex items-center justify-center gap-1 hover:border-slate-400 whitespace-nowrap"
               >
                 <Download className="size-3.5 text-[#004aad]" aria-hidden="true" />

@@ -13,10 +13,7 @@ interface EnquiryCourseDiscoveryProps {
   interestDomain: InterestDomain | "";
 }
 
-interface EnrichedEnquiryCourse extends PublicEnquiryCourse {
-  base_price?: number;
-  discounted_price?: number;
-}
+interface EnrichedEnquiryCourse extends PublicEnquiryCourse {}
 
 export function EnquiryCourseDiscovery({
   enquiryType,
@@ -30,52 +27,17 @@ export function EnquiryCourseDiscovery({
     setLoading(true);
     setError(null);
     try {
-      const [enquiryRes, programsRes] = await Promise.allSettled([
-        fetch("/api/enquiry/courses", { method: "GET", signal }),
-        fetch("/api/programs", { method: "GET", signal }),
-      ]);
-
-      if (enquiryRes.status !== "fulfilled") {
-        throw enquiryRes.reason;
-      }
-
-      const json = await enquiryRes.value.json();
-      if (!enquiryRes.value.ok || !json?.success || !Array.isArray(json?.data)) {
+      const enquiryRes = await fetch("/api/enquiry/courses", {
+        method: "GET",
+        signal,
+      });
+      const json = await enquiryRes.json();
+      if (!enquiryRes.ok || !json?.success || !Array.isArray(json?.data)) {
         throw new Error(json?.message || "Failed to load courses.");
       }
 
-      const priceMap = new Map<
-        string,
-        { base_price?: number; discounted_price?: number }
-      >();
-      if (programsRes.status === "fulfilled" && programsRes.value.ok) {
-        try {
-          const pJson = await programsRes.value.json();
-          if (pJson?.success && Array.isArray(pJson?.data)) {
-            for (const p of pJson.data) {
-              if (p?.slug) {
-                priceMap.set(String(p.slug), {
-                  base_price:
-                    typeof p.base_price === "number" ? p.base_price : undefined,
-                  discounted_price:
-                    typeof p.discounted_price === "number"
-                      ? p.discounted_price
-                      : undefined,
-                });
-              }
-            }
-          }
-        } catch {
-          // Pricing enrichment is optional; continue with core course catalog
-        }
-      }
-
       if (!signal?.aborted) {
-        const merged = (json.data as PublicEnquiryCourse[]).map((c) => {
-          const prices = priceMap.get(c.slug);
-          return prices ? { ...c, ...prices } : c;
-        });
-        setCourses(merged);
+        setCourses(json.data as PublicEnquiryCourse[]);
       }
     } catch (err) {
       if ((err as Error)?.name === "AbortError") return;
@@ -121,11 +83,11 @@ export function EnquiryCourseDiscovery({
               ? `Recommended Tracks for ${selectedDomainLabel}`
               : "Explore Our Training Programs"}
           </h2>
-          <p className="mt-1.5 text-sm text-muted-foreground">
+          {/* <p className="mt-1.5 text-sm text-muted-foreground">
             {mode === "prioritized"
               ? `Showing ${recommendedCount} matching program${recommendedCount === 1 ? "" : "s"} first based on your preferences — all other active courses follow below.`
               : "Browse our hands-on cohorts, inspect syllabi, or select your preferences above for tailored recommendations."}
-          </p>
+          </p> */}
         </div>
 
         <Link

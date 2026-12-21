@@ -27,7 +27,10 @@ export interface PrioritizedCoursesResult {
 }
 
 const DOMAIN_STRUCTURED_PATTERNS: Record<MappableInterestDomain, RegExp[]> = {
-  "python-full-stack": [/\bpython[\s_-]*full[\s_-]*stack\b/i],
+  "full-stack": [
+    /\bfull[\s_-]*stack\b/i,
+    /\bpython[\s_-]*full[\s_-]*stack\b/i,
+  ],
   "java-full-stack": [/\bjava[\s_-]*full[\s_-]*stack\b/i],
   "web-development": [/\bweb[\s_-]*dev(?:elopment)?\b/i],
   "data-science": [/\bdata[\s_-]*science\b/i],
@@ -40,10 +43,14 @@ const DOMAIN_STRUCTURED_PATTERNS: Record<MappableInterestDomain, RegExp[]> = {
   "ui-ux-design": [/\bui[\s/_-]*ux(?:\s*design)?\b/i],
 };
 
-function isMappableDomain(
+function normalizeMappableDomain(
   domain: InterestDomain | ""
-): domain is MappableInterestDomain {
-  return (MAPPABLE_INTEREST_DOMAINS as readonly string[]).includes(domain);
+): MappableInterestDomain | null {
+  if (domain === "python-full-stack") return "full-stack";
+  if ((MAPPABLE_INTEREST_DOMAINS as readonly string[]).includes(domain)) {
+    return domain as MappableInterestDomain;
+  }
+  return null;
 }
 
 /**
@@ -55,15 +62,20 @@ export function matchesCourseDomain(
   course: PublicEnquiryCourse,
   domain: MappableInterestDomain
 ): boolean {
+  const normalizedDomain =
+    (domain as string) === "python-full-stack" ? "full-stack" : domain;
   const mappedKeys = Array.isArray(course.domain_keys)
-    ? course.domain_keys.map((k) => k.trim().toLowerCase()).filter(Boolean)
+    ? course.domain_keys
+        .map((k) => k.trim().toLowerCase())
+        .filter(Boolean)
+        .map((k) => (k === "python-full-stack" ? "full-stack" : k))
     : [];
 
   if (mappedKeys.length > 0) {
-    return mappedKeys.includes(domain);
+    return mappedKeys.includes(normalizedDomain);
   }
 
-  const patterns = DOMAIN_STRUCTURED_PATTERNS[domain] || [];
+  const patterns = DOMAIN_STRUCTURED_PATTERNS[normalizedDomain] || [];
   const structuredFields = [course.slug, course.category || ""]
     .map((v) => v.trim())
     .filter(Boolean)
@@ -96,9 +108,10 @@ export function prioritizeEnquiryCourses(
   }
 
   // Case 4 & Case 5: Exploring / Not Sure / Other / Unselected -> neutral display
+  const targetDomain = normalizeMappableDomain(interestDomain);
   const shouldPrioritize =
     (enquiryType === "training" || enquiryType === "both") &&
-    isMappableDomain(interestDomain);
+    targetDomain !== null;
 
   if (!shouldPrioritize) {
     return {
@@ -114,7 +127,7 @@ export function prioritizeEnquiryCourses(
   const remaining: PrioritizedEnquiryCourse[] = [];
 
   for (const course of courses) {
-    if (matchesCourseDomain(course, interestDomain)) {
+    if (matchesCourseDomain(course, targetDomain)) {
       matched.push({ course, recommended: true });
     } else {
       remaining.push({ course, recommended: false });

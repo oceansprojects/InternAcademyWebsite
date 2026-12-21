@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import BasicInformationEditor from "./editors/BasicInformationEditor";
 import ProgramSidebar from "./ProgramSidebar";
 import { EDITORS } from "./editors";
 
@@ -44,7 +45,14 @@ export default function ProgramDashboard({ program }: Props) {
 
           <div className="border-b mb-8" />
 
-          {CurrentEditor ? (
+          {activeSection === "basic-information" ||
+          activeSection === "seo" ||
+          activeSection === "publishing" ? (
+            <BasicInformationEditor
+              program={program}
+              focusSection={activeSection}
+            />
+          ) : CurrentEditor ? (
             <CurrentEditor program={program} />
           ) : (
             <div className="py-12 text-center">

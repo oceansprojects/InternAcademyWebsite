@@ -4,9 +4,19 @@ import { useEffect, useState } from "react";
 import {
   getPrograms,
   deleteProgram,
+  duplicateProgramApi,
 } from "@/services/program.api";
 import { useRouter } from "next/navigation";
-import { Plus, Edit2, Trash2, Search, Filter, ArrowUpDown } from "lucide-react";
+import {
+  Plus,
+  Edit2,
+  Trash2,
+  Copy,
+  Search,
+  Filter,
+  ArrowUpDown,
+  Loader2,
+} from "lucide-react";
 import { toast } from "sonner";
 import ConfirmDialog from "@/components/admin/ConfirmDialog";
 
@@ -22,6 +32,16 @@ type Program = {
   location: string;
   base_price: number;
   discounted_price: number;
+  show_price?: boolean | null;
+  is_published?: boolean;
+  is_popular?: boolean;
+  detected_local_syllabus?: string | null;
+  detected_folder_image?: string | null;
+  resolved_card_image?: {
+    url: string | null;
+    source: "folder" | "url" | "fallback";
+    fileName: string | null;
+  } | null;
 };
 
 export default function ProgramTable() {
@@ -32,9 +52,9 @@ export default function ProgramTable() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
-   // NEW: state for delete confirmation
   const [programToDelete, setProgramToDelete] = useState<Program | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [duplicatingId, setDuplicatingId] = useState<string | null>(null);
 
 
   async function loadPrograms() {
@@ -91,6 +111,24 @@ export default function ProgramTable() {
     } finally {
       setDeleting(false);
       setProgramToDelete(null);
+    }
+  };
+
+  const handleDuplicate = async (program: Program) => {
+    setDuplicatingId(program.id);
+    try {
+      const res = await duplicateProgramApi(program.id);
+      if (!res.success) {
+        toast.error(res.message || "Failed to duplicate program");
+        return;
+      }
+      toast.success(`Duplicated "${program.title}" as draft`);
+      await loadPrograms();
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to duplicate program");
+    } finally {
+      setDuplicatingId(null);
     }
   };
 
@@ -185,11 +223,55 @@ export default function ProgramTable() {
                 {filteredPrograms.map((program) => (
                   <tr key={program.id} className="hover:bg-gray-50 transition-colors">
                     <td className="py-4 px-6">
-                      <div>
-                        <div className="font-semibold text-gray-900">{program.title}</div>
-                        {program.subtitle && (
-                          <div className="text-sm text-gray-500 mt-1">{program.subtitle}</div>
+                      <div className="flex items-start gap-3">
+                        {program.resolved_card_image?.url ? (
+                          <img
+                            src={program.resolved_card_image.url}
+                            alt={program.title}
+                            className="h-10 w-24 shrink-0 rounded-md border border-slate-200 object-cover bg-slate-100"
+                          />
+                        ) : (
+                          <div className="h-10 w-24 shrink-0 rounded-md border border-dashed border-slate-200 bg-slate-50 flex items-center justify-center text-[10px] text-slate-400 font-medium">
+                            No cover
+                          </div>
                         )}
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-semibold text-gray-900">
+                              {program.title}
+                            </span>
+                            <span
+                              className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                                program.is_published
+                                  ? "bg-emerald-100 text-emerald-800"
+                                  : "bg-amber-100 text-amber-800"
+                              }`}
+                            >
+                              {program.is_published ? "Published" : "Draft"}
+                            </span>
+                            {(Number(program.base_price) <= 0 ||
+                              Number(program.discounted_price) <= 0) && (
+                              <span className="inline-flex items-center rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-medium text-rose-700 border border-rose-200">
+                                ₹0 fee
+                              </span>
+                            )}
+                            {program.show_price === true && (
+                              <span className="inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700 border border-blue-200">
+                                Price forced ON
+                              </span>
+                            )}
+                            {program.show_price === false && (
+                              <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 border border-slate-200">
+                                Price forced OFF
+                              </span>
+                            )}
+                          </div>
+                          {program.subtitle && (
+                            <div className="text-sm text-gray-500 mt-1 line-clamp-1">
+                              {program.subtitle}
+                            </div>
+                          )}
+                        </div>
                       </div>
                     </td>
                     <td className="py-4 px-6">
@@ -222,18 +304,36 @@ export default function ProgramTable() {
                       </span>
                     </td>
                     <td className="py-4 px-6">
-                      <div className="flex items-center justify-end gap-2">
+                      <div className="flex items-center justify-end gap-1.5">
                         <button
+                          type="button"
+                          onClick={() => handleDuplicate(program)}
+                          disabled={duplicatingId === program.id}
+                          className="p-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors disabled:opacity-50"
+                          title="Duplicate program as draft"
+                          aria-label={`Duplicate ${program.title}`}
+                        >
+                          {duplicatingId === program.id ? (
+                            <Loader2 size={18} className="animate-spin" />
+                          ) : (
+                            <Copy size={18} />
+                          )}
+                        </button>
+                        <button
+                          type="button"
                           onClick={() => router.push(`/admin/programs/${program.id}`)}
                           className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
                           title="Edit program"
+                          aria-label={`Edit ${program.title}`}
                         >
                           <Edit2 size={18} />
                         </button>
                         <button
+                          type="button"
                           onClick={() => handleDeleteClick(program)}
                           className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                           title="Delete program"
+                          aria-label={`Delete ${program.title}`}
                         >
                           <Trash2 size={18} />
                         </button>

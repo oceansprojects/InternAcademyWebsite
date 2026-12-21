@@ -65,6 +65,7 @@ export function SearchCombobox<T>({
   extraOption,
 }: SearchComboboxProps<T>) {
   const [open, setOpen] = React.useState(false);
+  const [openUpward, setOpenUpward] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const [items, setItems] = React.useState<T[]>([]);
   const [loading, setLoading] = React.useState(false);
@@ -194,13 +195,31 @@ export function SearchCombobox<T>({
             setOpen(false);
             onBlur?.();
           } else {
+            if (typeof window !== "undefined" && triggerRef.current) {
+              const rect = triggerRef.current.getBoundingClientRect();
+              const vv = window.visualViewport;
+              let boundTop = vv ? vv.offsetTop : 0;
+              let boundBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+              let parent: HTMLElement | null = triggerRef.current.parentElement;
+              while (parent && parent !== document.body) {
+                const style = window.getComputedStyle(parent);
+                if (style.overflowY === "auto" || style.overflowY === "scroll") {
+                  const pr = parent.getBoundingClientRect();
+                  boundTop = Math.max(boundTop, pr.top);
+                  boundBottom = Math.min(boundBottom, pr.bottom);
+                  break;
+                }
+                parent = parent.parentElement;
+              }
+              setOpenUpward(boundBottom - rect.bottom < 260 && rect.top - boundTop > boundBottom - rect.bottom);
+            }
             setOpen(true);
           }
         }}
         className={cn(
-          "flex h-11 min-h-11 w-full min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 text-left text-base transition-colors outline-none md:text-sm",
-          "hover:border-slate-300 focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15",
-          selectedLabel ? "text-slate-900" : "text-slate-400",
+          "flex h-11 min-h-11 w-full min-w-0 items-center justify-between gap-2 rounded-xl border border-[#E4EAF2] bg-[#F7F9FC] px-3.5 text-left text-base transition-colors outline-none md:text-sm",
+          "hover:border-[#CBD7E6] focus-visible:bg-white focus-visible:border-[#0755B8] focus-visible:ring-2 focus-visible:ring-[#0755B8]/12",
+          selectedLabel ? "text-[#101D38]" : "text-[#8A98AD]",
           error && "border-destructive bg-white focus-visible:border-destructive focus-visible:ring-destructive/15"
         )}
       >
@@ -215,7 +234,10 @@ export function SearchCombobox<T>({
         <div
           id={listboxId}
           data-combobox-panel="true"
-          className="absolute left-0 right-0 top-full z-30 mt-1.5 w-full max-w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg"
+          className={cn(
+            "absolute left-0 right-0 z-30 w-full max-w-full overflow-hidden rounded-xl border border-[#E4EAF2] bg-white shadow-lg",
+            openUpward ? "bottom-full mb-1.5" : "top-full mt-1.5"
+          )}
         >
           <Command shouldFilter={false} className="bg-white text-slate-900">
             <CommandInput

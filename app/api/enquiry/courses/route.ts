@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { extractDbErrorCause } from "@/lib/db";
 import { getPublishedEnquiryCourses } from "@/services/enquiry.service";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   try {
     const courses = await getPublishedEnquiryCourses();
@@ -13,7 +15,7 @@ export async function GET() {
       {
         status: 200,
         headers: {
-          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+          "Cache-Control": "no-store",
         },
       }
     );

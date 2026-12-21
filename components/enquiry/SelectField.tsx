@@ -62,10 +62,23 @@ export function SelectField<T extends string = string>({
     if (typeof window === "undefined" || !triggerRef.current) return false;
     const rect = triggerRef.current.getBoundingClientRect();
     const vv = window.visualViewport;
-    const viewportTop = vv ? vv.offsetTop : 0;
-    const viewportBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
-    const spaceBelow = viewportBottom - rect.bottom;
-    const spaceAbove = rect.top - viewportTop;
+    let boundTop = vv ? vv.offsetTop : 0;
+    let boundBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+
+    let parent: HTMLElement | null = triggerRef.current.parentElement;
+    while (parent && parent !== document.body) {
+      const style = window.getComputedStyle(parent);
+      if (style.overflowY === "auto" || style.overflowY === "scroll") {
+        const pr = parent.getBoundingClientRect();
+        boundTop = Math.max(boundTop, pr.top);
+        boundBottom = Math.min(boundBottom, pr.bottom);
+        break;
+      }
+      parent = parent.parentElement;
+    }
+
+    const spaceBelow = boundBottom - rect.bottom;
+    const spaceAbove = rect.top - boundTop;
     return spaceBelow < 220 && spaceAbove > spaceBelow;
   }, []);
 
@@ -198,7 +211,7 @@ export function SelectField<T extends string = string>({
 
   return (
     <div ref={containerRef} className={cn("relative min-w-0 w-full space-y-1.5", className)}>
-      <Label htmlFor={id} className="text-sm font-medium text-foreground">
+      <Label htmlFor={id} className="text-sm font-medium text-[#101D38]">
         <span>{label}</span>
         {required && (
           <span className="text-destructive" aria-hidden="true">
@@ -234,10 +247,10 @@ export function SelectField<T extends string = string>({
           onBlur?.();
         }}
         className={cn(
-          "flex h-11 min-h-11 w-full min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 text-left text-base transition-colors outline-none md:text-sm",
-          "hover:border-slate-300 focus-visible:bg-white focus-visible:border-[#004aad] focus-visible:ring-2 focus-visible:ring-[#004aad]/15",
-          selectedOption ? "text-slate-900" : "text-slate-400",
-          open && "border-[#004aad] bg-white ring-2 ring-[#004aad]/15",
+          "flex h-11 min-h-11 w-full min-w-0 items-center justify-between gap-2 rounded-xl border border-[#E4EAF2] bg-[#F7F9FC] px-3.5 text-left text-base transition-colors outline-none md:text-sm",
+          "hover:border-[#CBD7E6] focus-visible:bg-white focus-visible:border-[#0755B8] focus-visible:ring-2 focus-visible:ring-[#0755B8]/12",
+          selectedOption ? "text-[#101D38]" : "text-[#8A98AD]",
+          open && "border-[#0755B8] bg-white ring-2 ring-[#0755B8]/12",
           disabled && "cursor-not-allowed bg-slate-100/80 text-slate-400",
           error &&
             "border-destructive bg-white focus-visible:border-destructive focus-visible:ring-destructive/15"
@@ -248,8 +261,8 @@ export function SelectField<T extends string = string>({
         </span>
         <ChevronDown
           className={cn(
-            "size-4 shrink-0 text-slate-500 transition-transform duration-150",
-            open && "rotate-180 text-[#004aad]"
+            "size-4 shrink-0 text-[#53647D] transition-transform duration-150",
+            open && "rotate-180 text-[#0755B8]"
           )}
           aria-hidden="true"
         />
@@ -263,7 +276,7 @@ export function SelectField<T extends string = string>({
           aria-label={label}
           data-combobox-panel="true"
           className={cn(
-            "absolute left-0 right-0 z-30 w-full max-w-full max-h-52 overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white p-1 shadow-lg sm:max-h-60",
+            "absolute left-0 right-0 z-30 w-full max-w-full max-h-52 overflow-y-auto overscroll-contain rounded-xl border border-[#E4EAF2] bg-white p-1 shadow-lg sm:max-h-60",
             openUpward ? "bottom-full mb-1.5" : "top-full mt-1.5"
           )}
         >
@@ -283,16 +296,16 @@ export function SelectField<T extends string = string>({
                 className={cn(
                   "flex min-h-10 w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors",
                   isSelected
-                    ? "bg-[#EFF6FF] font-semibold text-[#004aad]"
+                    ? "bg-[#EAF3FF] font-semibold text-[#0755B8]"
                     : isHighlighted
-                    ? "bg-slate-100 text-slate-900"
-                    : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                    ? "bg-[#F7F9FC] text-[#101D38]"
+                    : "text-[#53647D] hover:bg-[#F7F9FC] hover:text-[#101D38]"
                 )}
               >
                 <span className="truncate">{opt.label}</span>
                 {isSelected && (
                   <Check
-                    className="size-4 shrink-0 text-[#004aad]"
+                    className="size-4 shrink-0 text-[#0755B8]"
                     aria-hidden="true"
                   />
                 )}

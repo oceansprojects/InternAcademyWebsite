@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { InternBotWidget } from "@/components/internbot-widget";
@@ -32,7 +33,20 @@ export default function JobsListingPage() {
         });
         if (res.ok && !controller.signal.aborted) {
           const data = await res.json();
-          setOpportunities(Array.isArray(data) ? data : []);
+          const now = Date.now();
+          const openOnly = (Array.isArray(data) ? data : []).filter((opp) => {
+            if (!opp || opp.status !== "active" || opp.is_active === false) {
+              return false;
+            }
+            if (opp.application_deadline) {
+              const deadlineMs = new Date(opp.application_deadline).getTime();
+              if (!Number.isNaN(deadlineMs) && deadlineMs <= now) {
+                return false;
+              }
+            }
+            return true;
+          });
+          setOpportunities(openOnly);
         }
       } catch (err) {
         if ((err as Error)?.name !== "AbortError") {
@@ -218,22 +232,33 @@ export default function JobsListingPage() {
                   <Briefcase className="size-7" />
                 </div>
                 <h2 className="font-sans text-lg font-bold text-[#172554] mb-2">
-                  No Opportunities Found
+                  No Open Opportunities Found
                 </h2>
                 <p className="font-inter text-xs text-[#475569] mb-6 leading-relaxed">
-                  We couldn&apos;t find any opportunities matching your current search or filter criteria. Try adjusting your keywords or filters.
+                  {searchQuery.trim() || selectedType !== "all" || selectedWorkMode !== "all"
+                    ? "We couldn't find any active opportunities matching your current search or filter criteria. Try adjusting your keywords or filters."
+                    : "There are currently no active openings accepting applications. Please check back soon or explore our training programs!"}
                 </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery("");
-                    setSelectedType("all");
-                    setSelectedWorkMode("all");
-                  }}
-                  className="font-sans text-xs font-bold px-4 py-2 rounded-lg bg-[#1769D2] text-white hover:bg-[#1557B0] transition-colors cursor-pointer"
-                >
-                  Clear All Filters
-                </button>
+                {(searchQuery.trim() || selectedType !== "all" || selectedWorkMode !== "all") ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery("");
+                      setSelectedType("all");
+                      setSelectedWorkMode("all");
+                    }}
+                    className="font-sans text-xs font-bold px-4 py-2 rounded-lg bg-[#1769D2] text-white hover:bg-[#1557B0] transition-colors cursor-pointer"
+                  >
+                    Clear All Filters
+                  </button>
+                ) : (
+                  <Link
+                    href="/courses"
+                    className="inline-block font-sans text-xs font-bold px-4 py-2 rounded-lg bg-[#1769D2] text-white hover:bg-[#1557B0] transition-colors"
+                  >
+                    Explore Programs
+                  </Link>
+                )}
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">

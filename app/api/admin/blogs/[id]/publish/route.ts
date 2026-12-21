@@ -1,3 +1,4 @@
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { verifyAdminSession } from "@/lib/admin-auth";
 import { sql } from "@/lib/db";
@@ -57,6 +58,10 @@ export async function POST(
       cover_image_url: updatedPost.cover_image_url,
       published_at: updatedPost.published_at,
     });
+
+    revalidateTag("blog-posts", { expire: 0 });
+    revalidatePath("/api/blogs");
+    revalidatePath("/blog");
 
     return NextResponse.json({
       success: true,

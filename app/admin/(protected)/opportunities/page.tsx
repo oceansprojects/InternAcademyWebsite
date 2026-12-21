@@ -222,7 +222,15 @@ export default async function AdminOpportunitiesPage({ searchParams }: Props) {
                     </td>
                   </tr>
                 ) : (
-                  opportunities.map((opp: any) => (
+                  opportunities.map((opp: any) => {
+                    const effectiveDeadline =
+                      opp.effective_deadline || opp.application_deadline || opp.deadline;
+                    const deadlinePassed = Boolean(
+                      effectiveDeadline &&
+                        new Date(effectiveDeadline).getTime() < Date.now()
+                    );
+
+                    return (
                     <tr key={opp.id} className="hover:bg-slate-50/80 transition-colors">
                       {/* Title & Role */}
                       <td className="py-4 px-6">
@@ -284,24 +292,42 @@ export default async function AdminOpportunitiesPage({ searchParams }: Props) {
 
                       {/* Status */}
                       <td className="py-4 px-6">
-                        {opp.status === "active" && (
-                          <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1">
-                            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                            Active
-                          </span>
-                        )}
-                        {opp.status === "expired" && (
-                          <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 inline-flex items-center gap-1">
-                            <span className="size-1.5 rounded-full bg-amber-500" />
-                            Expired
-                          </span>
-                        )}
-                        {opp.status === "closed" && (
-                          <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200 inline-flex items-center gap-1">
-                            <span className="size-1.5 rounded-full bg-slate-400" />
-                            Closed
-                          </span>
-                        )}
+                        <div className="flex flex-col items-start gap-1">
+                          {opp.status === "active" && !deadlinePassed && (
+                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1">
+                              <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                              Active
+                            </span>
+                          )}
+                          {opp.status === "active" && deadlinePassed && (
+                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-300 inline-flex items-center gap-1">
+                              <span className="size-1.5 rounded-full bg-amber-500" />
+                              Expired (deadline passed)
+                            </span>
+                          )}
+                          {opp.status === "expired" && (
+                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 inline-flex items-center gap-1">
+                              <span className="size-1.5 rounded-full bg-amber-500" />
+                              {deadlinePassed ? "Expired (deadline passed)" : "Expired"}
+                            </span>
+                          )}
+                          {opp.status === "closed" && (
+                            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200 inline-flex items-center gap-1">
+                              <span className="size-1.5 rounded-full bg-slate-400" />
+                              Closed
+                            </span>
+                          )}
+                          {effectiveDeadline && (
+                            <span className="text-[10px] text-slate-500">
+                              Due{" "}
+                              {new Date(effectiveDeadline).toLocaleDateString("en-IN", {
+                                day: "numeric",
+                                month: "short",
+                                year: "numeric",
+                              })}
+                            </span>
+                          )}
+                        </div>
                       </td>
 
                       {/* Posted On */}
@@ -338,7 +364,8 @@ export default async function AdminOpportunitiesPage({ searchParams }: Props) {
                         </div>
                       </td>
                     </tr>
-                  ))
+                  );
+                  })
                 )}
               </tbody>
             </table>

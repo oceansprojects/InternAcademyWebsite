@@ -1,9 +1,12 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import { permanentRedirect, redirect } from "next/navigation";
 import { CheckCircle2, Clock, ArrowRight, BookOpen, Sparkles, Calendar, User } from "lucide-react";
 
 import { auth } from "@/auth";
-import { getProgramBySlug } from "@/services/program.service";
+import {
+  getProgramBySlug,
+  resolveProgramSlugAlias,
+} from "@/services/program.service";
 import SiteHeader from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -25,6 +28,10 @@ export default async function EnrollmentSuccessPage({ params }: Props) {
   const program = await getProgramBySlug(slug);
 
   if (!program) {
+    const canonicalSlug = await resolveProgramSlugAlias(slug);
+    if (canonicalSlug && canonicalSlug !== slug) {
+      permanentRedirect(`/courses/${canonicalSlug}/enroll/success`);
+    }
     redirect("/courses");
   }
 

@@ -1,5 +1,5 @@
 import { auth } from "@/auth";
-import { redirect } from "next/navigation";
+import { permanentRedirect, redirect } from "next/navigation";
 import Link from "next/link";
 
 import EnrollmentHero from "@/components/enrollment/EnrollmentHero";
@@ -8,7 +8,10 @@ import ConfirmationStep from "@/components/enrollment/ConfirmationStep";
 import StudentProfileForm from "@/components/student/StudentProfileForm";
 
 import { getStudentProfile } from "@/services/student.service";
-import { getProgramBySlug } from "@/services/program.service";
+import {
+  getProgramBySlug,
+  resolveProgramSlugAlias,
+} from "@/services/program.service";
 import { getEnrollmentByUserAndProgram } from "@/services/enrollment.service";
 
 import SiteHeader from "@/components/site-header";
@@ -35,7 +38,16 @@ export default async function EnrollPage({ params }: Props) {
   const program = await getProgramBySlug(slug);
 
   if (!program) {
+    const canonicalSlug = await resolveProgramSlugAlias(slug);
+    if (canonicalSlug && canonicalSlug !== slug) {
+      permanentRedirect(`/courses/${canonicalSlug}/enroll`);
+    }
     redirect("/courses");
+  }
+
+  // Payment safety: zero-price or unpublished courses must route via /enquiry, never checkout
+  if (!program.is_published || Number(program.discounted_price) <= 0) {
+    redirect("/enquiry");
   }
 
   const enrollment = await getEnrollmentByUserAndProgram(

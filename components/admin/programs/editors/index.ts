@@ -18,4 +18,6 @@ export const EDITORS = {
   curriculum: CurriculumEditor,
   faqs: FAQEditor,
   faculty: FacultyEditor,
+  seo: BasicInformationEditor,
+  publishing: BasicInformationEditor,
 };

@@ -1,28 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { Briefcase, Code2, Users } from "lucide-react";
 import type { EnquiryType, InterestDomain } from "@/constants/enquiry";
 import { EnquiryForm } from "./EnquiryForm";
 import { EnquiryCourseDiscovery } from "./EnquiryCourseDiscovery";
-
-const VALUE_POINTS = [
-  {
-    icon: Code2,
-    title: "Hands-on Cohorts",
-    description: "Structured Python, Data, Web, and UI/UX tracks built around real projects.",
-  },
-  {
-    icon: Briefcase,
-    title: "Portfolio Internships",
-    description: "Practical industry exposure and verified project work to launch your career.",
-  },
-  {
-    icon: Users,
-    title: "Local & Online Mentorship",
-    description: "Guided counselling in Chhatrapati Sambhajinagar and online.",
-  },
-] as const;
 
 export function EnquiryExperience() {
   const [selectedEnquiryType, setSelectedEnquiryType] = React.useState<
@@ -32,57 +13,91 @@ export function EnquiryExperience() {
     InterestDomain | ""
   >("");
 
+  const sectionRef = React.useRef<HTMLElement | null>(null);
+  const leftPanelRef = React.useRef<HTMLDivElement | null>(null);
+
+  // Forward wheel scroll from the sticky left visual into the right form while
+  // the split section is in view and the form has remaining scroll room; once
+  // the form reaches its top/bottom edge, let native document scroll take over.
+  React.useEffect(() => {
+    const leftEl = leftPanelRef.current;
+    const sectionEl = sectionRef.current;
+    if (!leftEl || !sectionEl) return;
+
+    const handleLeftWheel = (event: WheelEvent) => {
+      if (window.innerWidth < 768) return;
+      if (Math.abs(event.deltaY) < 0.5) return;
+
+      const formEl = sectionEl.querySelector<HTMLElement>(
+        'form[data-enquiry-form="true"]'
+      );
+      if (!formEl) return;
+
+      const style = window.getComputedStyle(formEl);
+      const isScrollable =
+        (style.overflowY === "auto" || style.overflowY === "scroll") &&
+        formEl.scrollHeight > formEl.clientHeight + 2;
+      if (!isScrollable) return;
+
+      const sectionRect = sectionEl.getBoundingClientRect();
+      const inSplitViewport =
+        sectionRect.top <= 136 && sectionRect.bottom >= window.innerHeight - 100;
+      if (!inSplitViewport) return;
+
+      const delta = event.deltaY;
+      const atTop = formEl.scrollTop <= 1;
+      const atBottom =
+        formEl.scrollTop + formEl.clientHeight >= formEl.scrollHeight - 1;
+
+      if (delta > 0 && !atBottom) {
+        event.preventDefault();
+        formEl.scrollTop = Math.min(
+          formEl.scrollHeight - formEl.clientHeight,
+          formEl.scrollTop + delta
+        );
+      } else if (delta < 0 && !atTop && sectionRect.top >= 84) {
+        event.preventDefault();
+        formEl.scrollTop = Math.max(0, formEl.scrollTop + delta);
+      }
+    };
+
+    leftEl.addEventListener("wheel", handleLeftWheel, { passive: false });
+    return () => {
+      leftEl.removeEventListener("wheel", handleLeftWheel);
+    };
+  }, []);
+
   return (
     <div
       data-enquiry-type={selectedEnquiryType || "none"}
       data-interest-domain={selectedInterestDomain || "none"}
-      className="mx-auto w-full max-w-7xl overflow-x-clip px-4 pb-16 pt-[92px] sm:px-6 sm:pt-28 lg:px-8"
+      className="mx-auto w-full max-w-[1360px] overflow-x-clip px-4 pb-16 pt-[92px] sm:px-6 sm:pt-28 lg:px-8"
     >
-      {/* Hero + Enquiry Form Two-Column Section */}
+      {/* Clean Two-Column Hero Visual (~42%) + Enquiry Form (~58%) */}
       <section
+        ref={sectionRef}
         aria-labelledby="enquiry-page-heading"
-        className="grid min-w-0 grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12"
+        className="grid min-w-0 grid-cols-1 items-center gap-6 sm:gap-8 md:grid-cols-12 md:items-start md:gap-5 lg:gap-8 xl:gap-10"
       >
-        {/* Left Column: Minimal Value Proposition */}
-        <div className="min-w-0 space-y-6 lg:col-span-5 lg:sticky lg:top-24">
-          <div className="space-y-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-3.5 py-1 text-xs font-semibold tracking-wide text-[#004aad]">
-              <span className="size-1.5 rounded-full bg-[#004aad]" aria-hidden="true" />
-              Admissions & Career Guidance
-            </span>
-            <h1
-              id="enquiry-page-heading"
-              className="font-heading text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl leading-tight"
-            >
-              Find your right tech training or internship track.
-            </h1>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600">
-              Share your background and goals so our team can match you with the right cohort, syllabus, and internship pathway.
-            </p>
-          </div>
+        <h1 id="enquiry-page-heading" className="sr-only">
+          Intern Academy Enquiry &amp; Career Guidance
+        </h1>
 
-          <ul className="space-y-3.5 pt-1">
-            {VALUE_POINTS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li key={item.title} className="flex items-start gap-3.5">
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#004aad]">
-                    <Icon className="size-4.5" aria-hidden="true" />
-                  </div>
-                  <div className="space-y-0.5">
-                    <h2 className="text-sm font-semibold text-slate-900">
-                      {item.title}
-                    </h2>
-                    <p className="text-xs sm:text-sm leading-relaxed text-slate-600">
-                      {item.description}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+        {/* Left Column (~42%): Sticky on tablet/desktop while form scrolls, then moves with section */}
+        <div
+          ref={leftPanelRef}
+          className="min-w-0 flex items-center justify-center md:col-span-5 md:sticky md:top-24 md:min-h-[calc(100vh-8.5rem)]"
+        >
+          <img
+            src="/images/enquiry/enquiry_hs.png"
+            alt="Student thinking about Jobs, Courses, Career Growth, and Internship opportunities at Intern Academy"
+            width={1536}
+            height={1024}
+            loading="eager"
+            decoding="async"
+            className="pointer-events-none mx-auto block h-auto w-full max-w-[380px] sm:max-w-[480px] md:w-[108%] md:max-w-none lg:w-[122%] object-contain select-none"
+          />
 
-          {/* Dev-only placeholder container */}
           {process.env.NODE_ENV !== "production" && (
             <div
               data-testid="hero-placeholder"
@@ -92,8 +107,8 @@ export function EnquiryExperience() {
           )}
         </div>
 
-        {/* Right Column: Primary Enquiry Form */}
-        <div className="min-w-0 lg:col-span-7">
+        {/* Right Column (~58%): Primary Enquiry Form */}
+        <div className="min-w-0 md:col-span-7">
           <EnquiryForm
             onEnquiryTypeChange={setSelectedEnquiryType}
             onInterestDomainChange={setSelectedInterestDomain}
@@ -106,20 +121,6 @@ export function EnquiryExperience() {
         enquiryType={selectedEnquiryType}
         interestDomain={selectedInterestDomain}
       />
-
-      {/* Small footer attribution per spec (not under city combobox) */}
-      <div className="mt-8 border-t border-border pt-4 text-xs text-muted-foreground">
-        <span>Data sources: City and town gazetteer data includes </span>
-        <a
-          href="https://www.geonames.org/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline underline-offset-2 hover:text-foreground"
-        >
-          GeoNames
-        </a>
-        <span> (CC BY 4.0).</span>
-      </div>
     </div>
   );
 }

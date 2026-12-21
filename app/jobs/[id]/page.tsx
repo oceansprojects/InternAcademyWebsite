@@ -163,9 +163,10 @@ export default function OpportunityDetailPage() {
   }
 
   const isExpired =
-    opportunity.status === "expired" ||
-    (opportunity.application_deadline &&
-      new Date(opportunity.application_deadline) < new Date());
+    opportunity.status !== "active" ||
+    opportunity.is_active === false ||
+    (Boolean(opportunity.application_deadline) &&
+      new Date(opportunity.application_deadline as string) <= new Date());
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
@@ -228,6 +229,38 @@ export default function OpportunityDetailPage() {
                 Your professional profile and details were successfully sent to the company.
               </p>
             </div>
+          </div>
+        )}
+
+        {/* Closed / Expired Position Banner */}
+        {isExpired && (
+          <div
+            role="status"
+            className="rounded-2xl border border-rose-200 bg-rose-50 p-4 sm:p-5 flex items-start sm:items-center justify-between gap-4 shadow-sm"
+          >
+            <div className="flex items-start gap-3">
+              <div className="size-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+                <AlertCircle className="size-5" />
+              </div>
+              <div>
+                <h2 className="text-sm font-bold text-rose-900">
+                  This position is closed
+                </h2>
+                <p className="text-xs text-rose-700 mt-0.5">
+                  Applications for this role are no longer being accepted
+                  {opportunity.application_deadline
+                    ? ` (deadline: ${new Date(opportunity.application_deadline).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })})`
+                    : ""}
+                  . You can still review the role details below or browse other active openings.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/jobs"
+              className="shrink-0 text-xs font-bold px-3.5 py-2 rounded-xl bg-white border border-rose-200 text-rose-800 hover:bg-rose-100 transition-colors"
+            >
+              Browse Open Jobs
+            </Link>
           </div>
         )}
 
@@ -307,9 +340,10 @@ export default function OpportunityDetailPage() {
               ) : isExpired ? (
                 <button
                   disabled
-                  className="px-6 py-3 rounded-2xl bg-slate-100 text-slate-400 font-bold text-sm cursor-not-allowed border border-slate-200"
+                  aria-disabled="true"
+                  className="px-6 py-3 rounded-2xl bg-slate-100 text-slate-500 font-bold text-sm cursor-not-allowed border border-slate-200"
                 >
-                  Opportunity Expired
+                  This Position is Closed
                 </button>
               ) : (
                 <button

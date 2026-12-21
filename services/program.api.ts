@@ -1,34 +1,44 @@
-type ProgramFormData = {
+export type ProgramFormData = {
   slug: string;
   title: string;
-  subtitle: string;
-  category: string;
+  subtitle?: string | null;
+  category?: string | null;
   duration_weeks: number;
   batch_mode: string;
-  schedule: string;
-  location: string;
+  schedule?: string | null;
+  location?: string | null;
 
   base_price: number;
   discounted_price: number;
 
-  syllabus_url: string;
-  demo_video_url: string;
-  demo_video_duration_mins: number;
-  demo_video_description: string;
+  syllabus_url?: string | null;
+  syllabus_source?: "none" | "url" | "local";
+  demo_video_url?: string | null;
+  demo_video_duration_mins?: number | null;
+  demo_video_description?: string | null;
+  card_image_url?: string | null;
+  show_price?: boolean | null;
 
-  meta_title: string;
-  meta_description: string;
+  meta_title?: string | null;
+  meta_description?: string | null;
 
-  is_published: boolean;
-  is_popular: boolean;
+  is_published?: boolean;
+  is_popular?: boolean;
 
-  cohort_start: string;
+  cohort_start?: string | null;
 };
 
-type ApiResponse = {
+export type ApiResponse = {
   success: boolean;
   message: string;
   data?: any;
+  errors?: Record<string, string[] | undefined>;
+};
+
+export type SlugCheckResponse = {
+  available: boolean;
+  validFormat: boolean;
+  detected_local_syllabus: string | null;
 };
 
 export async function getProgramById(id: string) {
@@ -62,6 +72,7 @@ export async function updateProgram(
       return {
         success: false,
         message: data.message || "Failed to update program",
+        errors: data.errors,
       };
     }
 
@@ -140,6 +151,7 @@ export async function createProgram(
       return {
         success: false,
         message: data.message || "Failed to create program",
+        errors: data.errors,
       };
     }
 
@@ -153,6 +165,73 @@ export async function createProgram(
     return {
       success: false,
       message: "An error occurred while creating the program",
+    };
+  }
+}
+
+export async function checkProgramSlugApi(
+  slug: string,
+  excludeId?: string,
+  title?: string
+): Promise<SlugCheckResponse> {
+  try {
+    const params = new URLSearchParams({ slug });
+    if (excludeId) params.set("excludeId", excludeId);
+    if (title) params.set("title", title);
+
+    const response = await fetch(`/api/admin/programs/check-slug?${params.toString()}`, {
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      return {
+        available: true,
+        validFormat: /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug),
+        detected_local_syllabus: null,
+      };
+    }
+
+    const json = await response.json();
+    const payload = json?.data ?? json;
+    return {
+      available: Boolean(payload?.available),
+      validFormat: payload?.validFormat !== false,
+      detected_local_syllabus: payload?.detected_local_syllabus ?? null,
+    };
+  } catch {
+    return {
+      available: true,
+      validFormat: /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug),
+      detected_local_syllabus: null,
+    };
+  }
+}
+
+export async function duplicateProgramApi(id: string): Promise<ApiResponse> {
+  try {
+    const response = await fetch(`/api/admin/programs/${id}/duplicate`, {
+      method: "POST",
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return {
+        success: false,
+        message: data.message || "Failed to duplicate program",
+      };
+    }
+
+    return {
+      success: true,
+      message: data.message || "Program duplicated as draft",
+      data: data.data,
+    };
+  } catch (error) {
+    console.error("Error duplicating program:", error);
+    return {
+      success: false,
+      message: "An error occurred while duplicating the program",
     };
   }
 }

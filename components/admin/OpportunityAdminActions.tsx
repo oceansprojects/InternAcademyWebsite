@@ -95,11 +95,11 @@ export default function OpportunityAdminActions({
             type="button"
             onClick={() => setActionType("activate")}
             disabled={loading}
-            title="Reactivate this posting"
+            title="Reopen this posting"
             className={`${btnClasses} bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition-colors inline-flex items-center gap-1 disabled:opacity-50`}
           >
             <CheckCircle className="size-3 text-emerald-600" />
-            <span>Reactivate</span>
+            <span>Reopen</span>
           </button>
         )}
       </div>
@@ -125,7 +125,7 @@ export default function OpportunityAdminActions({
                     ? "Expire Posting"
                     : actionType === "remove"
                     ? "Remove & Delist Posting"
-                    : "Reactivate Posting"}
+                    : "Reopen Posting"}
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   {actionType === "expire" && (

@@ -26,7 +26,7 @@ export function SubmitButton({
       disabled={loading || disabled}
       aria-busy={loading}
       className={cn(
-        "h-12 w-full rounded-xl bg-[#004aad] px-6 text-sm font-semibold text-white hover:bg-[#00357f] transition-colors focus-visible:ring-2 focus-visible:ring-[#004aad]/30 focus-visible:ring-offset-2 cursor-pointer",
+        "h-12 w-full rounded-xl bg-[#0755B8] px-6 text-sm font-semibold text-white shadow-sm hover:bg-[#06469A] transition-colors focus-visible:ring-2 focus-visible:ring-[#0755B8]/25 focus-visible:ring-offset-2 cursor-pointer",
         className
       )}
     >

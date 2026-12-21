@@ -3,16 +3,23 @@ import { OpenRouter } from "@openrouter/sdk"
 
 import {
   buildInternBotPrompt,
+  callGroqChat,
   findRelevantPrograms,
+  formatProgramLineForBot,
+  getDeterministicChatReply,
   getFallbackAnswer,
+  getHiddenPriceReply,
   getWebsiteKnowledge,
+  sanitizeBotAnswer,
 } from "@/lib/internbot"
 
 const MODELS = [
   "google/gemma-4-26b-a4b-it:free",
   "nvidia/nemotron-3.5-lightning:free",
-  "inclusionai/ling-3.0-tiny:free"
+  "inclusionai/ling-3.0-tiny:free",
 ]
+
+const MAX_INPUT_CHARS = 1200
 
 type StreamResult = {
   answer: string
@@ -32,8 +39,8 @@ async function collectOpenRouterStream(
     chatRequest: {
       model,
       messages: prompt,
-      stream: true,
-      temperature: 0.4,
+      stream: true as const,
+      temperature: 0.45,
       provider: {
         allowFallbacks: true,
       },
@@ -53,7 +60,7 @@ async function collectOpenRouterStream(
   }
 
   return {
-    answer: answer.trim(),
+    answer: sanitizeBotAnswer(answer),
     ...(reasoningTokens === undefined ? {} : { reasoningTokens }),
   }
 }
@@ -61,89 +68,121 @@ async function collectOpenRouterStream(
 export async function POST(request: Request) {
   try {
     const body = await request.json()
-    const message = typeof body?.message === "string" ? body.message.trim() : ""
+    const rawMessage = typeof body?.message === "string" ? body.message.trim() : ""
 
-    if (!message) {
+    if (!rawMessage) {
       return NextResponse.json(
         {
           ok: false,
-          message: "Please enter a message.",
+          message: "Hey! Type a quick message so I know how to help 😊",
         },
         { status: 400 }
       )
     }
 
-    const knowledge = await getWebsiteKnowledge()
-    const relevantPrograms = findRelevantPrograms(message, knowledge.programs)
-    const context = relevantPrograms.length
-      ? relevantPrograms
-          .map(
-            (program) =>
-              `- ${program.title} (${program.category}) | ${program.duration_weeks} weeks | ${program.batch_mode} | ${program.location} | ₹${program.discounted_price || program.base_price} | ${program.is_popular ? "Popular" : "Standard"}`
-          )
-          .join("\n")
-      : knowledge.context
-    const prompt = buildInternBotPrompt(message, context)
-
-    const openRouterKey =
-      process.env.OPENROUTER_API_KEY || process.env.OPEN_ROUTER_API_KEY
-
-    if (!openRouterKey) {
+    if (rawMessage.length > MAX_INPUT_CHARS) {
       return NextResponse.json({
         ok: true,
         answer:
-          getFallbackAnswer(message, knowledge.context) ||
-          "I'm not able to help with that beyond InternAcademy website topics.",
+          "Whoa, that's a lot to take in at once! 😅 Could you share the key part in a shorter message (under 1,200 characters)? Meanwhile, I can help with courses, fees, internships, or `/enquiry` guidance!",
         source: "local",
       })
     }
 
-    const openRouter = new OpenRouter({
-      apiKey: openRouterKey,
-    })
+    const message = rawMessage
 
-    let result: StreamResult | null = null
+    // 1. Deterministic intent layer (greetings, thanks, bye, small talk, stressed/confused)
+    const deterministicReply = getDeterministicChatReply(message)
+    if (deterministicReply) {
+      return NextResponse.json({
+        ok: true,
+        answer: deterministicReply,
+        source: "local",
+      })
+    }
 
-    for (const model of MODELS) {
-      try {
-        result = await collectOpenRouterStream(openRouter, model, prompt)
-        if (result.answer) break
-      } catch (modelError) {
-        console.warn(
-          `OpenRouter model '${model}' unavailable; trying next backup:`,
-          getSafeErrorMessage(modelError)
-        )
+    const knowledge = await getWebsiteKnowledge()
+    const relevantPrograms = findRelevantPrograms(message, knowledge.programs)
+    const context = relevantPrograms.length
+      ? relevantPrograms.map(formatProgramLineForBot).join("\n")
+      : knowledge.context
+    const relevantHasPrice = relevantPrograms.length
+      ? relevantPrograms.some((p) => p.price_visible)
+      : knowledge.anyPriceVisible
+    const asksFeeQuery = /(fee|fees|cost|price|pricing|kitna|kitni|फीस|कीमत|पैसे)/i.test(message)
+    const prompt = buildInternBotPrompt(message, context)
+
+    const guardFeeLeak = (text: string): string => {
+      if (!relevantHasPrice && (asksFeeQuery || /₹\s*\d/.test(text))) {
+        return getHiddenPriceReply(/[\u0900-\u097F]/.test(message))
+      }
+      return text
+    }
+
+    // 2. OpenRouter (3 existing models), only if key is configured
+    const openRouterKey =
+      process.env.OPENROUTER_API_KEY || process.env.OPEN_ROUTER_API_KEY
+
+    if (openRouterKey) {
+      const openRouter = new OpenRouter({
+        apiKey: openRouterKey,
+      })
+
+      let result: StreamResult | null = null
+
+      for (const model of MODELS) {
+        try {
+          result = await collectOpenRouterStream(openRouter, model, prompt)
+          if (result.answer) break
+        } catch (modelError) {
+          console.warn(
+            `OpenRouter model '${model}' unavailable; trying next backup:`,
+            getSafeErrorMessage(modelError)
+          )
+        }
+      }
+
+      const cleanAnswer = sanitizeBotAnswer(result?.answer || "")
+      if (cleanAnswer) {
+        return NextResponse.json({
+          ok: true,
+          answer: guardFeeLeak(cleanAnswer),
+          source: "openrouter",
+          ...(result?.reasoningTokens === undefined
+            ? {}
+            : { reasoningTokens: result.reasoningTokens }),
+        })
       }
     }
 
-    const cleanAnswer = result?.answer || ""
-
-    if (!cleanAnswer) {
-      return NextResponse.json(
-        {
-          ok: true,
-          answer: getFallbackAnswer(message, knowledge.context),
-          source: "local",
-        },
-        { status: 200 }
-      )
+    // 3. Groq LLM fallback (native fetch, OpenAI-compatible)
+    const groqAnswer = await callGroqChat(prompt)
+    if (groqAnswer) {
+      return NextResponse.json({
+        ok: true,
+        answer: guardFeeLeak(groqAnswer),
+        source: "groq",
+      })
     }
 
-    return NextResponse.json({
-      ok: true,
-      answer: cleanAnswer,
-      source: "openrouter",
-      ...(result.reasoningTokens === undefined
-        ? {}
-        : { reasoningTokens: result.reasoningTokens }),
-    })
+    // 4. Local friendly fallback (final safety net)
+    return NextResponse.json(
+      {
+        ok: true,
+        answer: guardFeeLeak(
+          getFallbackAnswer(message, knowledge.context, knowledge.programs)
+        ),
+        source: "local",
+      },
+      { status: 200 }
+    )
   } catch (error) {
     console.error("Chat API error:", getSafeErrorMessage(error))
     return NextResponse.json(
       {
         ok: true,
         answer:
-          "I’m not able to answer that beyond InternAcademy website topics right now. Please ask me about courses, internships, fees, admissions, or support.",
+          "Uhh ahh, sorry, something hiccuped on my end 😅 Try asking again in a second, or explore `/courses` and `/enquiry`!",
         source: "local",
       },
       { status: 200 }

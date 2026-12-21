@@ -1,5 +1,11 @@
 import { sql, withPreConnectRetry, withReadRetry } from "../lib/db";
-import { normalizeSyllabusUrl, type NormalizedSyllabus } from "../lib/syllabus";
+import type { NormalizedSyllabus } from "../lib/syllabus";
+import { resolveSyllabusForProgram } from "../lib/syllabus-files";
+import { resolveCourseImageForProgram } from "../lib/course-images";
+import {
+  getGlobalShowCoursePrices,
+  sanitizePublicProgramPricing,
+} from "../lib/price-visibility";
 import type { NormalizedEnquiryPayload } from "../validators/enquiry.validator";
 import type { EnquiryStatus } from "../constants/enquiry";
 
@@ -16,6 +22,10 @@ export interface PublicEnquiryCourse {
   cohort_start: string | null;
   card_image_url: string | null;
   is_popular: boolean;
+  price_visible: boolean;
+  can_enroll: boolean;
+  base_price?: number;
+  discounted_price?: number;
   technologies: Array<{ label: string; icon_url: string | null }>;
   domain_keys: string[];
   syllabus: NormalizedSyllabus | null;
@@ -56,8 +66,9 @@ function normalizeLookupQuery(raw: string): string {
 export async function getPublishedEnquiryCourses(): Promise<
   PublicEnquiryCourse[]
 > {
-  const rows = await withPreConnectRetry("GET /api/enquiry/courses preconnect", () =>
-    withReadRetry("GET /api/enquiry/courses", () => sql`
+  const [rows, globalShowPrices] = await Promise.all([
+    withPreConnectRetry("GET /api/enquiry/courses preconnect", () =>
+      withReadRetry("GET /api/enquiry/courses", () => sql`
     SELECT
       p.id,
       p.slug,
@@ -72,6 +83,10 @@ export async function getPublishedEnquiryCourses(): Promise<
       p.card_image_url,
       p.syllabus_url,
       p.is_popular,
+      p.is_published,
+      p.base_price,
+      p.discounted_price,
+      p.show_price,
       COALESCE(
         (
           SELECT json_agg(t_obj ORDER BY t_sort, t_label)
@@ -93,41 +108,77 @@ export async function getPublishedEnquiryCourses(): Promise<
           WHERE ped.program_id = p.id
         ),
         '[]'::json
-      ) AS domain_keys
+      ) AS domain_keys,
+      COALESCE(
+        (
+          SELECT json_agg(psa.old_slug ORDER BY psa.old_slug)
+          FROM program_slug_aliases psa
+          WHERE psa.program_id = p.id
+        ),
+        '[]'::json
+      ) AS aliases
     FROM programs p
     WHERE p.is_published = TRUE
     ORDER BY p.is_popular DESC, p.created_at ASC
   `)
-  );
-
-  return rows.map((row) => ({
-    id: String(row.id),
-    slug: String(row.slug),
-    title: String(row.title),
-    subtitle: row.subtitle ? String(row.subtitle) : null,
-    description: row.description ? String(row.description) : null,
-    category: row.category ? String(row.category) : null,
-    duration_weeks: Number(row.duration_weeks),
-    batch_mode: (row.batch_mode || "offline") as "online" | "offline" | "hybrid",
-    location: row.location ? String(row.location) : null,
-    cohort_start: row.cohort_start
-      ? new Date(row.cohort_start as string).toISOString()
-      : null,
-    card_image_url: row.card_image_url ? String(row.card_image_url) : null,
-    is_popular: Boolean(row.is_popular),
-    technologies: Array.isArray(row.technologies)
-      ? row.technologies.map((t: any) => ({
-          label: String(t.label ?? ""),
-          icon_url: t.icon_url ? String(t.icon_url) : null,
-        }))
-      : [],
-    domain_keys: Array.isArray(row.domain_keys)
-      ? row.domain_keys.map((d: any) => String(d))
-      : [],
-    syllabus: normalizeSyllabusUrl(
-      row.syllabus_url ? String(row.syllabus_url) : null
     ),
-  }));
+    getGlobalShowCoursePrices(),
+  ]);
+
+  return rows.map((row) => {
+    const aliases = Array.isArray(row.aliases)
+      ? row.aliases.map((a: any) => String(a))
+      : [];
+    const resolvedImage = resolveCourseImageForProgram({
+      id: String(row.id),
+      slug: String(row.slug),
+      title: row.title ? String(row.title) : null,
+      card_image_url: row.card_image_url ? String(row.card_image_url) : null,
+      aliases,
+    });
+    const pricing = sanitizePublicProgramPricing(row, globalShowPrices);
+
+    return {
+      id: String(row.id),
+      slug: String(row.slug),
+      title: String(row.title),
+      subtitle: row.subtitle ? String(row.subtitle) : null,
+      description: row.description ? String(row.description) : null,
+      category: row.category ? String(row.category) : null,
+      duration_weeks: Number(row.duration_weeks),
+      batch_mode: (row.batch_mode || "offline") as "online" | "offline" | "hybrid",
+      location: row.location ? String(row.location) : null,
+      cohort_start: row.cohort_start
+        ? new Date(row.cohort_start as string).toISOString()
+        : null,
+      card_image_url: resolvedImage.url,
+      is_popular: Boolean(row.is_popular),
+      price_visible: pricing.price_visible,
+      can_enroll: pricing.can_enroll,
+      ...(pricing.price_visible
+        ? {
+            base_price: pricing.base_price,
+            discounted_price: pricing.discounted_price,
+          }
+        : {}),
+      technologies: Array.isArray(row.technologies)
+        ? row.technologies.map((t: any) => ({
+            label: String(t.label ?? ""),
+            icon_url: t.icon_url ? String(t.icon_url) : null,
+          }))
+        : [],
+      domain_keys: Array.isArray(row.domain_keys)
+        ? row.domain_keys.map((d: any) => String(d))
+        : [],
+      syllabus: resolveSyllabusForProgram({
+        id: String(row.id),
+        slug: String(row.slug),
+        title: row.title ? String(row.title) : null,
+        syllabus_url: row.syllabus_url ? String(row.syllabus_url) : null,
+        aliases,
+      }),
+    };
+  });
 }
 
 /**

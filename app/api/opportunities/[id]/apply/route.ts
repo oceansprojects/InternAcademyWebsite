@@ -51,10 +51,19 @@ export async function POST(
 
   const { id } = await params;
   const opportunity = await getOpportunityById(id);
-  if (!opportunity || opportunity.status !== "active") {
+  const isDeadlinePassed = Boolean(
+    opportunity?.application_deadline &&
+      new Date(opportunity.application_deadline) <= new Date()
+  );
+  if (
+    !opportunity ||
+    opportunity.status !== "active" ||
+    opportunity.is_active === false ||
+    isDeadlinePassed
+  ) {
     return NextResponse.json(
-      { error: "This opportunity is no longer active or accepting applications." },
-      { status: 404 }
+      { error: "This position is closed and no longer accepting applications." },
+      { status: 400 }
     );
   }
 
