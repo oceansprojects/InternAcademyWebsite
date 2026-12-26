@@ -147,7 +147,7 @@ export default function ProgramForm({
               name="title"
               value={formData.title}
               onChange={handleChange}
-              placeholder="Full Stack Development"
+              placeholder="Full Stack MERN"
               className="border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
               required
             />
@@ -162,7 +162,7 @@ export default function ProgramForm({
               name="slug"
               value={formData.slug}
               onChange={handleChange}
-              placeholder="full-stack-development"
+              placeholder="full-stack-mern"
               className="border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
               required
             />

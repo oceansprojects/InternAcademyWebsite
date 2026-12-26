@@ -253,7 +253,7 @@ function isHindiOrHinglish(text: string): boolean {
 }
 
 function hasDomainQuestionIntent(lower: string): boolean {
-  return /(course|program|curriculum|syllabus|fee|fees|cost|price|pricing|duration|week|month|batch|mentor|job|jobs|internship|internships|placement|location|admission|enroll|track|stack|react|fastapi|python|java|data|analyst|analytics|engineering|ml|ai|genai|llm|agent|dsa|weather|news|score|counsellor|counselor|guidance|कोर्स|फीस|प्रोग्राम|इंटर्नशिप|नौकरी|बैच|सिलेबस|एडमिशन|एआई|डेटा|वेब)/.test(
+  return /(course|program|curriculum|syllabus|fee|fees|cost|price|pricing|duration|week|month|batch|mentor|job|jobs|internship|internships|placement|location|admission|enroll|track|stack|react|fastapi|django|flask|mern|mongo|express|node|python|java|data|analyst|analytics|engineering|ml|ai|genai|llm|agent|dsa|leetcode|codeforces|weather|news|score|counsellor|counselor|guidance|कोर्स|फीस|प्रोग्राम|इंटर्नशिप|नौकरी|बैच|सिलेबस|एडमिशन|एआई|डेटा|वेब)/.test(
     lower
   )
 }
@@ -432,11 +432,14 @@ export function getFallbackAnswer(
 
   const asksFee =
     /(fee|fees|cost|price|pricing|kitna|kitni|फीस|कीमत|पैसे)/.test(lower)
+  const asksMern = /(\bmern\b|mongo|mongodb|express|node\.?js)/.test(lower)
+  const asksPythonFs =
+    /(flask|django|fastapi|python\s*full\s*stack)/.test(lower)
   const asksWebOrCoding =
-    /(full\s*stack|web dev|react|fastapi|frontend|backend|coding|software|वेब|फुल स्टैक)/.test(
+    /(full\s*stack|web dev|react|fastapi|frontend|backend|coding|software|\bmern\b|django|flask|वेब|फुल स्टैक)/.test(
       lower
     )
-  const asksDsa = /(dsa|data structure|algorithm|problem solving|डीएसए)/.test(lower)
+  const asksDsa = /(dsa|data structure|algorithm|problem solving|leetcode|codeforces|डीएसए)/.test(lower)
   const asksDataMl =
     /(data science|machine learning|\bml\b|analytics|analyst|data engineer|डेटा|मशीन लर्निंग)/.test(
       lower
@@ -448,7 +451,11 @@ export function getFallbackAnswer(
 
   // If specifically asking about fees when pricing is hidden publicly
   if (asksFee) {
-    const matchedCourse = asksWebOrCoding
+    const matchedCourse = asksMern
+      ? findPublishedMatch(/full-stack-mern|\bmern\b/i)
+      : asksPythonFs
+      ? findPublishedMatch(/full-stack-python|django|flask/i)
+      : asksWebOrCoding
       ? findPublishedMatch(/full[\s-]*stack/i)
       : asksDataMl
       ? findPublishedMatch(/data|analytics/i)
@@ -495,7 +502,7 @@ export function getFallbackAnswer(
       const list = fallbackLive.length
         ? `\n\nRight now, you can explore these published cohorts:\n${formatCourseSuggestionList(fallbackLive)}`
         : ""
-      return `Our **DSA with Python** track is **coming soon**! 🚀 Drop your interest on \`/enquiry\` so our team notifies you first.${list}`
+      return `Our **DSA with Python, Java & C** track is **coming soon**! 🚀 Drop your interest on \`/enquiry\` so our team notifies you first.${list}`
     }
 
     if (asksDataMl) {
@@ -514,12 +521,19 @@ export function getFallbackAnswer(
     }
 
     if (asksWebOrCoding) {
-      const fullStackLive = findPublishedMatch(/full[\s-]*stack/i)
-      if (fullStackLive) {
-        const feeLine = fullStackLive.price_visible
-          ? `\n- **Fee:** ${fullStackLive.fee_label}`
-          : `\n- **Fees:** Shared by our counsellors — tap **Talk to counsellor** or fill \`/enquiry\``
-        return `For web & full-stack roles, **${fullStackLive.title}** is our flagship pick! 💻\n\n- **Duration:** ${fullStackLive.duration_label} (${fullStackLive.batch_mode})${feeLine}\n\nCheck the full roadmap on \`/courses/${fullStackLive.slug}\` or ask us on \`/enquiry\`!`
+      const mernLive = findPublishedMatch(/full-stack-mern|\bmern\b/i)
+      const pyLive = findPublishedMatch(/full-stack-python/i)
+      if (asksMern && mernLive) {
+        const feeLine = mernLive.price_visible ? `\n- **Fee:** ${mernLive.fee_label}` : ""
+        return `For JavaScript end-to-end web apps, check out **${mernLive.title}**! 💻\n\n- **Duration:** ${mernLive.duration_label} (${mernLive.batch_mode})${feeLine}\n\nSee the full roadmap on \`/courses/${mernLive.slug}\` or chat on \`/enquiry\`!`
+      }
+      if (asksPythonFs && pyLive) {
+        const feeLine = pyLive.price_visible ? `\n- **Fee:** ${pyLive.fee_label}` : ""
+        return `For React + Python backend roles (Flask, Django & FastAPI), check out **${pyLive.title}**! 💻\n\n- **Duration:** ${pyLive.duration_label} (${pyLive.batch_mode})${feeLine}\n\nSee the full roadmap on \`/courses/${pyLive.slug}\` or chat on \`/enquiry\`!`
+      }
+      const fsMatches = [mernLive, pyLive].filter(Boolean) as BotProgram[]
+      if (fsMatches.length > 0) {
+        return `For web & full-stack roles, we offer two dedicated 6-month tracks! 💻\n\n${formatCourseSuggestionList(fsMatches)}\n\nCompare both on \`/courses?track=full-stack\` or ask us on \`/enquiry\`!`
       }
     }
   }

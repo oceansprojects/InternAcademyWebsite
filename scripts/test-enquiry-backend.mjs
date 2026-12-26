@@ -1182,25 +1182,31 @@ async function runHttpTests(hashIp, hashEmail) {
       assert.equal(saved[0].utm_source, 'zz-test-ui');
       assert.ok(saved[0].consent_given_at);
 
-      const legacyRedirectRes = await fetch(`${BASE}/courses/python-full-stack-development`, {
+      const legacyRedirectRes = await fetch(`${BASE}/courses/full-stack-development`, {
         redirect: 'manual',
       });
       assert.equal(legacyRedirectRes.status, 301);
-      assert.ok((legacyRedirectRes.headers.get('location') || '').includes('/courses/full-stack-development'));
+      assert.ok((legacyRedirectRes.headers.get('location') || '').includes('/courses?track=full-stack'));
 
-      const apiRedirectRes = await fetch(`${BASE}/api/programs/python-full-stack-development`, {
+      const dsaRedirectRes = await fetch(`${BASE}/courses/dsa-with-python`, {
+        redirect: 'manual',
+      });
+      assert.equal(dsaRedirectRes.status, 301);
+      assert.ok((dsaRedirectRes.headers.get('location') || '').includes('/courses/dsa-with-python-java-c'));
+
+      const apiRedirectRes = await fetch(`${BASE}/api/programs/dsa-with-python`, {
         redirect: 'manual',
       });
       assert.equal(apiRedirectRes.status, 301);
-      assert.ok((apiRedirectRes.headers.get('location') || '').includes('/api/programs/full-stack-development'));
+      assert.ok((apiRedirectRes.headers.get('location') || '').includes('/api/programs/dsa-with-python-java-c'));
 
-      const coursePageRes = await fetch(`${BASE}/courses/python-full-stack-development`);
+      const coursePageRes = await fetch(`${BASE}/courses/dsa-with-python`);
       assert.equal(coursePageRes.status, 200);
       const { normalizeSyllabusUrl: normSyl } = loadTsModule('lib/syllabus.ts');
       assert.equal(normSyl('#'), null);
       const progRes = await fetch(`${BASE}/api/programs`);
       const progJson = await progRes.json();
-      assert.ok(Array.isArray(progJson.data) && progJson.data.length === 3);
+      assert.ok(Array.isArray(progJson.data) && progJson.data.length === 7);
       assert.equal(progJson.data.every((p) => normSyl(p.syllabus_url) === null), true);
     });
   } finally {

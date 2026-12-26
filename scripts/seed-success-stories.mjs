@@ -49,7 +49,7 @@ const STARTER_STORIES = [
     name: "Aarav Sharma",
     role_title: "SDE Intern",
     company: "TechNova Labs",
-    program_slug: "full-stack-development",
+    program_slug: "full-stack-mern",
     quote:
       "During the cohort, our mentor pushed us through real GitHub PR reviews, FastAPI services, and deployment pipelines.",
     image_url: "/images/students/student-aarav.jpg",
@@ -69,7 +69,7 @@ const STARTER_STORIES = [
     name: "Rohan Nair",
     role_title: "Backend Developer Intern",
     company: "CloudScale",
-    program_slug: "full-stack-development",
+    program_slug: "full-stack-mern",
     quote:
       "Building REST APIs with proper auth and debugging edge cases with mentors felt just like shipping inside a real product team.",
     image_url: "/images/students/student-rohan.jpg",
@@ -89,7 +89,7 @@ const STARTER_STORIES = [
     name: "Tanvi Malhotra",
     role_title: "Frontend Intern",
     company: "Craftworks Studio",
-    program_slug: "full-stack-development",
+    program_slug: "full-stack-mern",
     quote:
       "Turning real design systems into responsive React components alongside backend teammates was pure gold for interviews.",
     image_url: "/images/students/student-tanvi.jpg",
@@ -119,7 +119,7 @@ const STARTER_STORIES = [
     name: "Karthik Sundaram",
     role_title: "Software Engineer Intern",
     company: "Vertex Systems",
-    program_slug: "full-stack-development",
+    program_slug: "full-stack-mern",
     quote:
       "Mock technical rounds and practical capstones gave me the clarity and confidence to clear campus placements.",
     image_url: "/images/students/student-karthik.jpg",

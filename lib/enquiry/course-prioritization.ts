@@ -27,12 +27,12 @@ export interface PrioritizedCoursesResult {
 }
 
 const DOMAIN_STRUCTURED_PATTERNS: Record<MappableInterestDomain, RegExp[]> = {
-  "full-stack": [
-    /\bfull[\s_-]*stack\b/i,
-    /\bpython[\s_-]*full[\s_-]*stack\b/i,
-  ],
+  "mern-full-stack": [/\bmongo|express|node|mern\b/i],
+  "python-full-stack": [/\bfull[\s_-]*stack[\s_-]*python\b/i, /\bpython[\s_-]*full[\s_-]*stack\b/i],
+  "dsa": [/\bdsa\b/i, /\bdata[\s_-]*structures\b/i, /\balgorithms\b/i],
+  "full-stack": [/\bfull[\s_-]*stack\b/i],
   "java-full-stack": [/\bjava[\s_-]*full[\s_-]*stack\b/i],
-  "web-development": [/\bweb[\s_-]*dev(?:elopment)?\b/i],
+  "web-development": [/\bweb[\s_-]*dev(?:elopment)?\b/i, /\bfull[\s_-]*stack\b/i],
   "data-science": [/\bdata[\s_-]*science\b/i],
   "data-engineering": [/\bdata[\s_-]*engineering\b/i],
   "ai-ml": [
@@ -46,7 +46,6 @@ const DOMAIN_STRUCTURED_PATTERNS: Record<MappableInterestDomain, RegExp[]> = {
 function normalizeMappableDomain(
   domain: InterestDomain | ""
 ): MappableInterestDomain | null {
-  if (domain === "python-full-stack") return "full-stack";
   if ((MAPPABLE_INTEREST_DOMAINS as readonly string[]).includes(domain)) {
     return domain as MappableInterestDomain;
   }
@@ -62,20 +61,26 @@ export function matchesCourseDomain(
   course: PublicEnquiryCourse,
   domain: MappableInterestDomain
 ): boolean {
-  const normalizedDomain =
-    (domain as string) === "python-full-stack" ? "full-stack" : domain;
   const mappedKeys = Array.isArray(course.domain_keys)
     ? course.domain_keys
         .map((k) => k.trim().toLowerCase())
         .filter(Boolean)
-        .map((k) => (k === "python-full-stack" ? "full-stack" : k))
     : [];
 
   if (mappedKeys.length > 0) {
-    return mappedKeys.includes(normalizedDomain);
+    if (mappedKeys.includes(domain)) return true;
+    // Backward compatibility: legacy single full-stack record with only 'full-stack'
+    if (
+      domain === "python-full-stack" &&
+      !mappedKeys.includes("mern-full-stack") &&
+      mappedKeys.includes("full-stack")
+    ) {
+      return true;
+    }
+    return false;
   }
 
-  const patterns = DOMAIN_STRUCTURED_PATTERNS[normalizedDomain] || [];
+  const patterns = DOMAIN_STRUCTURED_PATTERNS[domain] || [];
   const structuredFields = [course.slug, course.category || ""]
     .map((v) => v.trim())
     .filter(Boolean)

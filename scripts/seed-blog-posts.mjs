@@ -167,7 +167,7 @@ Backtracking explores all valid choices by choosing, recursing, and undoing stat
 - Write invariants before loops and verify edge cases (empty inputs, duplicates, single elements) every time.
 - Explain your thought process out loud while coding to prepare for live interviews.
 
-Ready to pair structured engineering fundamentals with real project work? Explore our [programs catalog](/courses), inspect the [Full Stack Development track](/courses/full-stack-development), or talk with a mentor via our [enquiry page](/enquiry).`,
+Ready to pair structured engineering fundamentals with real project work? Explore our [programs catalog](/courses), inspect the [Full Stack Development track](/courses?track=full-stack), or talk with a mentor via our [enquiry page](/enquiry).`,
   },
   {
     slug: "full-stack-react-fastapi-roadmap",
@@ -268,7 +268,7 @@ Before calling any full-stack project finished, test every critical failure mode
 - Design relational schemas with proper indexes and parameterized queries from day one.
 - Ship at least one complete app with loading states, edge-case validation, and live deployment.
 
-Want a guided path through modern React, backend APIs, databases, and deployment? Check out our [Full Stack Development program](/courses/full-stack-development), browse [all courses](/courses), or request guidance on our [enquiry page](/enquiry).`,
+Want a guided path through modern React, backend APIs, databases, and deployment? Check out our [Full Stack Development program](/courses?track=full-stack), browse [all courses](/courses), or request guidance on our [enquiry page](/enquiry).`,
   },
   {
     slug: "data-science-and-ml-roadmap",
@@ -475,7 +475,7 @@ Instead of eyeballing three lucky chat runs, keep a small evaluation checklist c
 - Master RAG fundamentals—chunking, hybrid retrieval, and grounding—before jumping into complex multi-agent architectures.
 - Build a small evaluation suite early so you know whether changes actually improve accuracy and safety.
 
-Looking to strengthen your backend and full-stack skills alongside modern AI workflows? Browse [all programs](/courses), see our [Full Stack Development curriculum](/courses/full-stack-development), or ask for personalized guidance on the [enquiry page](/enquiry).`,
+Looking to strengthen your backend and full-stack skills alongside modern AI workflows? Browse [all programs](/courses), see our [Full Stack Development curriculum](/courses?track=full-stack), or ask for personalized guidance on the [enquiry page](/enquiry).`,
   },
   {
     slug: "rag-explained-retrieval-augmented-generation",
@@ -571,7 +571,7 @@ Remember to re-index stale chunks whenever documentation changes—stale vector 
 - Preserve headings and metadata during chunking, and prefer hybrid search when exact keywords or IDs matter.
 - Inspect retrieved chunks directly and test out-of-scope questions to verify your fallback path.
 
-Want to build solid software engineering fundamentals for backend services and AI integrations? Explore [our courses](/courses), inspect [Full Stack Development](/courses/full-stack-development), or reach out via our [enquiry page](/enquiry).`,
+Want to build solid software engineering fundamentals for backend services and AI integrations? Explore [our courses](/courses), inspect [Full Stack Development](/courses?track=full-stack), or reach out via our [enquiry page](/enquiry).`,
   },
   {
     slug: "langgraph-basics-stateful-ai-workflows",
@@ -679,7 +679,7 @@ Once your compiled graph works cleanly in a script, wrap \`graph.invoke(...)\` o
 - Always enforce explicit retry or iteration limits whenever cycles exist in an agent graph.
 - Reserve stateful graphs for branching, verification loops, or tool orchestration—keep simple single-turn tasks simple.
 
-Ready to pair Python backend engineering with structured product development? Visit [our courses catalog](/courses), explore [Full Stack Development](/courses/full-stack-development), or ask a question via [our enquiry page](/enquiry).`,
+Ready to pair Python backend engineering with structured product development? Visit [our courses catalog](/courses), explore [Full Stack Development](/courses?track=full-stack), or ask a question via [our enquiry page](/enquiry).`,
   },
   {
     slug: "fastapi-vs-nodejs-for-beginners",
@@ -790,7 +790,7 @@ Whichever option fits your current goal best, stick with it through authenticati
 - Node.js with TypeScript excels when sharing types and schemas across React/Next.js full-stack apps.
 - Mastering HTTP, PostgreSQL modeling, and auth matters far more than switching backend frameworks prematurely.
 
-Explore full-stack project engineering on [our courses page](/courses), check the [Full Stack Development track](/courses/full-stack-development), or ask our advisors on the [enquiry page](/enquiry).`,
+Explore full-stack project engineering on [our courses page](/courses), check the [Full Stack Development track](/courses?track=full-stack), or ask our advisors on the [enquiry page](/enquiry).`,
   },
   {
     slug: "python-for-beginners-practical-guide",
@@ -891,7 +891,7 @@ Mastering these built-in modules makes everyday automation clean, fast, and depe
 - Read tracebacks from the bottom line up and inspect variable types whenever output looks wrong.
 - Build small utility scripts immediately so syntax turns into working problem-solving intuition.
 
-Ready to take Python into full-stack web engineering or structured programs? Explore [all courses](/courses), view [Full Stack Development](/courses/full-stack-development), or reach out on [our enquiry page](/enquiry).`,
+Ready to take Python into full-stack web engineering or structured programs? Explore [all courses](/courses), view [Full Stack Development](/courses?track=full-stack), or reach out on [our enquiry page](/enquiry).`,
   },
   {
     slug: "resume-and-github-portfolio-tips",
@@ -978,7 +978,7 @@ Put yourself in the seat of an engineer skimming ten student profiles between st
 - Document pinned GitHub repositories with clear READMEs, screenshots, setup steps, and clean \`.gitignore\` hygiene.
 - Verify every project URL and demo link before applying so reviewers never hit a 404 or crash page.
 
-Looking for guided project work you can proudly put on your resume and GitHub? Explore [our programs](/courses), see [Full Stack Development](/courses/full-stack-development), or ask for guidance via [our enquiry page](/enquiry).`,
+Looking for guided project work you can proudly put on your resume and GitHub? Explore [our programs](/courses), see [Full Stack Development](/courses?track=full-stack), or ask for guidance via [our enquiry page](/enquiry).`,
   },
   {
     slug: "how-to-find-your-first-internship",
@@ -1063,7 +1063,7 @@ Keeping a steady, structured weekly cadence protects your energy for college cla
 - Combine curated job boards, direct startup pages, and concise project-backed outreach instead of blind mass-clicking.
 - Log every interview question and screening gap so each round makes you measurably sharper for the next.
 
-Want structured hands-on project guidance before applying? Browse [all programs](/courses), inspect [Full Stack Development](/courses/full-stack-development), or talk with us via the [enquiry page](/enquiry).`,
+Want structured hands-on project guidance before applying? Browse [all programs](/courses), inspect [Full Stack Development](/courses?track=full-stack), or talk with us via the [enquiry page](/enquiry).`,
   },
   {
     slug: "technical-interview-preparation-guide",
@@ -1147,7 +1147,7 @@ Avoid asking questions whose answers sit in the first paragraph of the job listi
 - Clarify constraints and dry-run edge cases aloud during coding rounds instead of rushing into silent typing.
 - Revisit your own project architecture before every interview so trade-offs and security choices are crisp.
 
-Explore structured skill-building programs on [our courses page](/courses), check [Full Stack Development](/courses/full-stack-development), or ask for guidance at [the enquiry form](/enquiry).`,
+Explore structured skill-building programs on [our courses page](/courses), check [Full Stack Development](/courses?track=full-stack), or ask for guidance at [the enquiry form](/enquiry).`,
   },
   {
     slug: "month-wise-project-ideas-roadmap",
@@ -1243,7 +1243,7 @@ Look back at your GitHub commit graph after four consecutive monthly builds—ea
 - Keep scopes tight enough to finish, deploy, and document cleanly within four weeks.
 - Design real database constraints and error paths instead of only coding the "happy path."
 
-Want mentor-reviewed monthly milestones? Inspect [Full Stack Development](/courses/full-stack-development), view [all courses](/courses), or ask questions on [our enquiry page](/enquiry).`,
+Want mentor-reviewed monthly milestones? Inspect [Full Stack Development](/courses?track=full-stack), view [all courses](/courses), or ask questions on [our enquiry page](/enquiry).`,
   },
   {
     slug: "kaggle-for-beginners-practical-guide",
@@ -1331,7 +1331,7 @@ When publishing a Kaggle notebook publicly, structure it like a crisp technical 
 - Keep an experiment log comparing single changes against local CV scores rather than guessing.
 - Package your best findings into clean GitHub repos with clear assumptions and error analysis.
 
-Build stronger Python and engineering habits with [our programs](/courses), check out [Full Stack Development](/courses/full-stack-development), or ask for guidance on [our enquiry page](/enquiry).`,
+Build stronger Python and engineering habits with [our programs](/courses), check out [Full Stack Development](/courses?track=full-stack), or ask for guidance on [our enquiry page](/enquiry).`,
   },
   {
     slug: "git-and-github-basics-guide",
@@ -1432,7 +1432,7 @@ Good Git history reads like a short logbook for future teammates (and your futur
 - Merge conflicts are normal coordination checks—resolve markers carefully and test before committing.
 - Protect \`.gitignore\` early so secrets and generated build directories never enter commit history.
 
-Practice team-style workflows while building real apps: explore [Full Stack Development](/courses/full-stack-development), view [all courses](/courses), or connect through our [enquiry page](/enquiry).`,
+Practice team-style workflows while building real apps: explore [Full Stack Development](/courses?track=full-stack), view [all courses](/courses), or connect through our [enquiry page](/enquiry).`,
   },
   {
     slug: "learn-consistently-while-in-college",
@@ -1515,7 +1515,7 @@ Every college semester throws curveballs: sudden lab submissions, travel, group 
 - Spend most of your study time writing, debugging, and explaining code rather than passively watching tutorials.
 - Leave one clear next-step note at the end of every session to eliminate tomorrow's friction.
 
-Looking for structured mentorship and accountability alongside college classes? Explore [our courses](/courses), view [Full Stack Development](/courses/full-stack-development), or talk with a mentor via [our enquiry form](/enquiry).`,
+Looking for structured mentorship and accountability alongside college classes? Explore [our courses](/courses), view [Full Stack Development](/courses?track=full-stack), or talk with a mentor via [our enquiry form](/enquiry).`,
   },
 ];
 
@@ -1523,7 +1523,7 @@ async function main() {
   // Validate content rules & word counts before touching DB
   const report = [];
   const bannedSlugs = [
-    "/courses/dsa-with-python",
+    "/courses/dsa-with-python-java-c",
     "/courses/data-science-machine-learning",
     "/courses/generative-ai-agentic-ai",
   ];

@@ -43,24 +43,24 @@ export const ENQUIRY_TYPE_OPTIONS: ReadonlyArray<{
  * The 7 mappable technical domains that can be linked to programs in `program_enquiry_domains`.
  */
 export const MAPPABLE_INTEREST_DOMAINS = [
-  "full-stack",
-  "java-full-stack",
+  "mern-full-stack",
+  "python-full-stack",
+  "dsa",
   "web-development",
   "data-science",
   "data-engineering",
   "ai-ml",
   "ui-ux-design",
+  "full-stack",
+  "java-full-stack",
 ] as const;
 
 export type MappableInterestDomain = (typeof MAPPABLE_INTEREST_DOMAINS)[number];
 
-export const LEGACY_INTEREST_DOMAIN_VALUES = [
-  "python-full-stack",
-] as const;
+export const LEGACY_INTEREST_DOMAIN_VALUES = [] as const;
 
 export const INTEREST_DOMAIN_VALUES = [
   ...MAPPABLE_INTEREST_DOMAINS,
-  ...LEGACY_INTEREST_DOMAIN_VALUES,
   "not-sure",
   "other",
 ] as const;
@@ -71,8 +71,9 @@ export const INTEREST_DOMAIN_OPTIONS: ReadonlyArray<{
   value: InterestDomain;
   label: string;
 }> = [
-  { value: "full-stack", label: "Full Stack Development" },
-  { value: "java-full-stack", label: "Java Full Stack Development" },
+  { value: "mern-full-stack", label: "Full Stack MERN" },
+  { value: "python-full-stack", label: "Full Stack Python" },
+  { value: "dsa", label: "DSA with Python, Java & C" },
   { value: "web-development", label: "Web Development" },
   { value: "data-science", label: "Data Science" },
   { value: "data-engineering", label: "Data Engineering" },
@@ -85,10 +86,18 @@ export const INTEREST_DOMAIN_OPTIONS: ReadonlyArray<{
 export const MAPPABLE_DOMAIN_OPTIONS: ReadonlyArray<{
   value: MappableInterestDomain;
   label: string;
-}> = INTEREST_DOMAIN_OPTIONS.filter(
-  (opt): opt is { value: MappableInterestDomain; label: string } =>
-    opt.value !== "not-sure" && opt.value !== "other" && opt.value !== "python-full-stack"
-);
+}> = [
+  { value: "mern-full-stack", label: "Full Stack MERN" },
+  { value: "python-full-stack", label: "Full Stack Python" },
+  { value: "dsa", label: "DSA with Python, Java & C" },
+  { value: "web-development", label: "Web Development" },
+  { value: "data-science", label: "Data Science" },
+  { value: "data-engineering", label: "Data Engineering" },
+  { value: "ai-ml", label: "AI/ML" },
+  { value: "ui-ux-design", label: "UI/UX Design" },
+  { value: "full-stack", label: "Full Stack Development (General)" },
+  { value: "java-full-stack", label: "Java Full Stack Development" },
+];
 
 export const ACADEMIC_YEAR_VALUES = [
   "first",
@@ -199,10 +208,16 @@ export function getOptionLabel<T extends string>(
   value: string | null | undefined
 ): string {
   if (!value) return "";
-  if (value === "python-full-stack") {
+  if (value === "full-stack") {
     return (
       options.find((opt) => (opt.value as string) === "full-stack")?.label ??
       "Full Stack Development"
+    );
+  }
+  if (value === "java-full-stack") {
+    return (
+      options.find((opt) => (opt.value as string) === "java-full-stack")?.label ??
+      "Java Full Stack Development"
     );
   }
   return options.find((opt) => opt.value === value)?.label ?? value;

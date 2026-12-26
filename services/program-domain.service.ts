@@ -15,10 +15,7 @@ export async function getProgramEnquiryDomains(
   return Array.from(
     new Set(
       rows
-        .map((r) => {
-          const raw = String(r.domain_key);
-          return raw === "python-full-stack" ? "full-stack" : raw;
-        })
+        .map((r) => String(r.domain_key))
         .filter((k): k is MappableInterestDomain => ALLOWED_SET.has(k))
     )
   ).sort();

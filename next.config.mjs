@@ -21,13 +21,33 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/courses/full-stack-development",
+        destination: "/courses?track=full-stack",
+        statusCode: 301,
+      },
+      {
+        source: "/courses/full-stack-development/:path*",
+        destination: "/courses?track=full-stack",
+        statusCode: 301,
+      },
+      {
         source: "/courses/python-full-stack-development",
-        destination: "/courses/full-stack-development",
+        destination: "/courses?track=full-stack",
         statusCode: 301,
       },
       {
         source: "/courses/python-full-stack-development/:path*",
-        destination: "/courses/full-stack-development/:path*",
+        destination: "/courses?track=full-stack",
+        statusCode: 301,
+      },
+      {
+        source: "/courses/dsa-with-python",
+        destination: "/courses/dsa-with-python-java-c",
+        statusCode: 301,
+      },
+      {
+        source: "/courses/dsa-with-python/:path*",
+        destination: "/courses/dsa-with-python-java-c/:path*",
         statusCode: 301,
       },
     ];

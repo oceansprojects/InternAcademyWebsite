@@ -470,10 +470,10 @@ const currentPosts = allApiPosts.slice(indexOfFirstPost, indexOfLastPost)
                         </div>
                         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                           <a
-                            href="/courses/full-stack-development"
+                            href="/courses?track=full-stack"
                             className="px-4 py-2 rounded-full bg-[#004aad] text-white text-xs font-bold hover:bg-[#003882] transition-colors"
                           >
-                            Full Stack Track
+                            Full Stack Tracks
                           </a>
                           <a
                             href="/enquiry"

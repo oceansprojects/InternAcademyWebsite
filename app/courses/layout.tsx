@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Explore Programs & Cohorts",
   description:
-    "Browse in-person offline training cohorts in CSN. Master Full Stack Development, UI/UX Design, and AI with guaranteed internships and verifiable certifications.",
+    "Browse hybrid training cohorts at InternAcademy. Master Full Stack MERN, Full Stack Python, DSA with Python, Java & C, Data Science, Data Engineering, and Generative AI.",
 };
 
 export default function CoursesLayout({

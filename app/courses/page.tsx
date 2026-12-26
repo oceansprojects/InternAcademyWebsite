@@ -37,9 +37,18 @@ export default function CoursesPage() {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedCategory, setSelectedCategory] = useState<string>("All")
   const [selectedLevel, setSelectedLevel] = useState<string>("All")
+  const [selectedTrack, setSelectedTrack] = useState<string>("")
   const [sortBy, setSortBy] = useState<"popular" | "rating" | "price-asc" | "price-desc">("popular")
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const sp = new URLSearchParams(window.location.search)
+      const track = sp.get("track")?.trim().toLowerCase() || ""
+      const q = sp.get("search")?.trim() || sp.get("q")?.trim() || ""
+      if (track) setSelectedTrack(track)
+      if (q) setSearchQuery(q)
+    }
+
     fetch("/api/programs")
       .then((r) => r.json())
       .then((res) => {
@@ -63,15 +72,25 @@ export default function CoursesPage() {
   const filteredPrograms = programs
     .filter((p) => {
       const visuals = getCourseCategoryVisuals(p.category)
+      const q = searchQuery.trim().toLowerCase()
       const matchesSearch =
-        p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (p.subtitle ?? "").toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (p.category ?? "").toLowerCase().includes(searchQuery.toLowerCase())
+        !q ||
+        p.title.toLowerCase().includes(q) ||
+        (p.subtitle ?? "").toLowerCase().includes(q) ||
+        (p.category ?? "").toLowerCase().includes(q) ||
+        (p.technologies ?? []).some((t) => t.label.toLowerCase().includes(q))
+
+      const matchesTrack =
+        !selectedTrack ||
+        (selectedTrack === "full-stack" &&
+          (p.slug === "full-stack-mern" ||
+            p.slug === "full-stack-python" ||
+            p.slug.includes("full-stack")))
 
       const matchesCategory = selectedCategory === "All" || p.category === selectedCategory
       const matchesLevel = selectedLevel === "All" || visuals.level === selectedLevel
 
-      return matchesSearch && matchesCategory && matchesLevel
+      return matchesSearch && matchesTrack && matchesCategory && matchesLevel
     })
     .sort((a, b) => {
       if (anyPriceVisible && sortBy === "price-asc") {
@@ -95,13 +114,13 @@ export default function CoursesPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
                 <span className="inline-block bg-[#004aad]/10 text-[#004aad] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 ml-2">
-                  In-Person Cohorts
+                  Hybrid Cohorts
                 </span>
                 <h1 className="font-montserrat text-3xl sm:text-4xl ml-2 font-bold tracking-tight text-slate-900 leading-none">
                   Explore Programs
                 </h1>
                 <p className="mt-3 text-slate-500 max-w-xl text-sm ml-2 leading-relaxed font-medium">
-                  Select a training cohort, master job-ready skills offline in CSN, and jumpstart your career with guaranteed internships.
+                  Select a training cohort, master job-ready skills in our hybrid cohorts, and jumpstart your career with internships.
                 </p>
               </div>
 
@@ -214,17 +233,28 @@ export default function CoursesPage() {
         </section>
 
         {/* Results Info */}
-        <section className="mx-auto max-w-[1280px] px-6 md:px-10 mt-6 flex justify-between items-center text-[11px] font-semibold text-slate-400">
-          <div>
-            Showing <span className="text-slate-600 font-bold">{filteredPrograms.length}</span> of{" "}
-            <span className="text-slate-600 font-bold">{programs.length}</span> courses
+        <section className="mx-auto max-w-[1280px] px-6 md:px-10 mt-6 flex flex-wrap justify-between items-center gap-3 text-[11px] font-semibold text-slate-400">
+          <div className="flex flex-wrap items-center gap-2">
+            <span>
+              Showing <span className="text-slate-600 font-bold">{filteredPrograms.length}</span> of{" "}
+              <span className="text-slate-600 font-bold">{programs.length}</span> courses
+            </span>
+            {selectedTrack === "full-stack" && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e0f2fe] px-2.5 py-0.5 text-[10px] font-bold text-[#004aad]">
+                Full Stack Tracks (MERN &amp; Python)
+              </span>
+            )}
           </div>
-          {(selectedCategory !== "All" || selectedLevel !== "All" || searchQuery) && (
+          {(selectedCategory !== "All" || selectedLevel !== "All" || searchQuery || selectedTrack) && (
             <button
               onClick={() => {
                 setSelectedCategory("All")
                 setSelectedLevel("All")
+                setSelectedTrack("")
                 setSearchQuery("")
+                if (typeof window !== "undefined" && window.location.search) {
+                  window.history.replaceState(null, "", "/courses")
+                }
               }}
               className="text-[#004aad] hover:underline font-bold"
             >
